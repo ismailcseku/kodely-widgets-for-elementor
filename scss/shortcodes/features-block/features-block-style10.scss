@@ -1,0 +1,113 @@
+@import "../../bootstrap-loader";
+@import "features-common";
+
+[data-widget_type="tm-ele-features-block.default"],
+[data-widget_type="tm-ele-features-block.skin-style10"] {
+  .feature-layout > *:last-child,
+  .isotope-item:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.features-block-style10 {
+  .inner-block {
+    border: 1px solid rgba(206, 237, 178, 1);
+    border-radius: 10px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    transition: all .4s ease-in-out;
+
+    @include media-breakpoint-down(xxl) {
+      gap: 15px;
+    }
+
+    @include media-breakpoint-down(sm) {
+      flex-wrap: wrap;
+    }
+
+    .icon-block {
+      border-radius: 50%;
+      text-align: center;
+      max-width: 92px;
+      width: 100%;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      background-color: #F4F8F1;
+      -webkit-transition: all 0.4s ease-in-out;
+      transition: all 0.4s ease-in-out;
+      position: relative;
+      z-index: 9;
+
+      &::before {
+        background-color: var(--theme-color2);
+        border-radius: 50%;
+        height: 100%;
+        content: "";
+        left: 50%;
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        z-index: -1;
+        -webkit-transform: translate(-50%, -50%) scale(0);
+        transform: translate(-50%, -50%) scale(0);
+        -webkit-transition: all 0.3s ease;
+        transition: all 0.3s ease;
+      }
+
+      i,
+      svg,
+      img {
+        display: flex;
+        line-height: 1;
+        color: var(--theme-color2);
+        transition: all .4s ease-in-out;
+      }
+
+    }
+
+    .content-block {
+      .features-title {
+        margin-top: 0;
+        margin-bottom: 6px;
+      }
+    }
+
+    &:hover {
+      background: #F4F8F1;
+
+      .icon-block {
+        &::before {
+          -webkit-transform: translate(-50%, -50%) scale(1);
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        i,
+        img,
+        svg {
+          animation: wobble 1.5s ease-in-out;
+        }
+
+        i {
+          color: var(--theme-color1);
+        }
+
+        svg path {
+          fill: var(--theme-color1);
+        }
+      }
+    }
+
+    .content-block {
+      .title {
+        @include media-breakpoint-down(xxl) {
+          font-size: 21px;
+        }
+      }
+    }
+  }
+}

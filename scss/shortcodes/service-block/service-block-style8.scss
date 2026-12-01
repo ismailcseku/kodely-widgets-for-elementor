@@ -1,0 +1,116 @@
+@import "../../bootstrap-loader";
+@import "service-common";
+
+.service-block-style8 {
+  position: relative;
+  height: 100%;
+  border-top: 1px solid #e5e5e5;
+  border-right: 1px solid #e5e5e5;
+  .service-item:last-child &,
+  .isotope-item:last-child & {
+    border-right: 0;
+  }
+  .inner-box {
+    position: relative;
+    @include transition(all 300ms ease);
+    &:hover {
+      .image-box {
+        &:before {
+          opacity: 1;
+        }
+        .image {
+          img {
+            transform: scale(1.08);
+          }
+        }
+        .icon {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+    }
+  }
+  .image-box {
+    position: relative;
+    overflow: hidden;
+    margin: 25px 25px 0;
+    &:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+      @include transition(all 300ms ease);
+    }
+    .image {
+      position: relative;
+      margin-bottom: 0;
+      overflow: hidden;
+      @include transition(all 300ms ease);
+      a {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        @include transition(all 300ms ease);
+      }
+    }
+    .icon {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      height: 80px;
+      width: 80px;
+      border-radius: 50%;
+      @include flex-center;
+      color: #1a1a1a;
+      background-color: var(--theme-color1);
+      font-size: 26px;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      z-index: 2;
+      @include transition(all 300ms ease);
+      &:hover {
+        i {
+          transform: rotate(362deg);
+        }
+      }
+      i {
+        transform: rotate(320deg);
+        @include transition(all 300ms ease);
+      }
+    }
+  }
+  .content-box {
+    background-color: transparent;
+    padding: 45px 25px 45px;
+    border: 0;
+    text-align: center;
+    .service-title {
+      display: block;
+      margin-top: 0;
+      margin-bottom: 0;
+      text-align: center;
+      a:hover,
+      a:focus {
+        color: var(--theme-color1);
+      }
+      br {
+        @include media-breakpoint-down(xl) {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+

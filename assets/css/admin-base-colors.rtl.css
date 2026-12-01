@@ -1,0 +1,90 @@
+/**
+ * Kodely Widgets — Base default colors admin page.
+ */
+
+.kodely-base-colors__intro {
+	max-width: 720px;
+	color: #50575e;
+}
+
+.kodely-base-colors__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 16px;
+	max-width: 1120px;
+	margin: 20px 0;
+}
+
+.kodely-base-colors__card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 18px 18px 14px;
+	box-sizing: border-box;
+}
+
+.kodely-base-colors__label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 14px;
+	font-weight: 600;
+	font-size: 14px;
+	color: #1d2327;
+}
+
+.kodely-base-colors__swatch {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	flex: 0 0 auto;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.kodely-base-colors__field-label {
+	margin: 0 0 6px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #50575e;
+}
+
+.kodely-base-colors__source,
+.kodely-base-colors__global {
+	width: 100%;
+	max-width: 100%;
+	margin-bottom: 12px;
+}
+
+.kodely-base-colors__global-wrap,
+.kodely-base-colors__custom-wrap {
+	margin-bottom: 4px;
+}
+
+.kodely-base-colors__global-wrap[hidden],
+.kodely-base-colors__custom-wrap[hidden] {
+	display: none !important;
+}
+
+.kodely-base-colors__card .wp-picker-container {
+	display: block;
+}
+
+.kodely-base-colors__card .description {
+	margin: 10px 0 6px;
+}
+
+.kodely-base-colors__global-hint {
+	margin-top: 4px !important;
+}
+
+.kodely-base-colors__var {
+	margin: 0;
+	color: #646970;
+	font-size: 12px;
+}
+
+.kodely-base-colors__var code,
+.kodely-base-colors__global-hint code {
+	font-size: 11px;
+}

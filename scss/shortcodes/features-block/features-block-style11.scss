@@ -1,0 +1,109 @@
+@import "../../bootstrap-loader";
+@import "features-common";
+
+[data-widget_type="tm-ele-features-block.skin-style11"] {
+  .tm-features-basic {
+    background-size: cover;
+    border-radius: 23px;
+    min-height: 690px;
+    padding: 100px 0 6px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    .feature-layout {
+      display: grid;
+      justify-content: center;
+      grid-template-columns: auto auto auto;
+      max-width: 1320px;
+      gap: 24px;
+    }
+  }
+}
+
+.features-block-style11 {
+  .inner-block {
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 27px 30px 28px;
+    gap: 20px;
+    position: relative;
+    display: flex;
+    z-index: 0;
+    @include media-breakpoint-down(sm) {
+      display: block;
+    }
+    &:before {
+      background-color: var(--theme-color2);
+      border-radius: 20px;
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 0;
+      width: 100%;
+      z-index: -1;
+      @include transition(all 300ms ease);
+    }
+    &.active,
+    &:hover {
+      &:before {
+        height: 100%;
+      }
+      .content-box {
+        .features-title {
+          color: var(--theme-color3-text-color);
+        }
+        .features-details {
+          color: #F4F8F1;
+        }
+      }
+      .icon-block {
+        background-color: var(--theme-color1);
+        i,
+        img {
+          animation: wobble 1.5s ease-in-out;
+        }
+      }
+    }
+    .icon-block {
+      background-color: #F4F8F1;
+      border-radius: 50%;
+      height: 60px;
+      line-height: 1;
+      width: 60px;
+      min-width: 60px;
+      font-size: 30px;
+      color: var(--theme-color2);
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+      margin-bottom: 23px;
+      position: relative;
+      top: 5px;
+      @include transition(all 300ms ease);
+      .icon {
+        position: relative;
+        display: flex;
+        line-height: 1;
+      }
+      i,
+      img {
+        display: flex;
+        line-height: 1;
+        position: relative;
+        @include transition(all 300ms ease);
+      }
+    }
+    .content-box {
+      .features-title {
+        margin-top: 0;
+        margin-bottom: 6px;
+        @include transition(all 300ms ease);
+      }
+      .features-details {
+        @include transition(all 300ms ease);
+      }
+    }
+  }
+}

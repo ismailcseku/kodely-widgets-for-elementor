@@ -1,0 +1,211 @@
+@import "../../bootstrap-loader";
+@import "service-common";
+.service-block-style9 {
+  padding: 25px;
+  border-radius: 20px;
+  z-index: 0;
+  margin-bottom: 30px;
+  position: relative;
+  &::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    content: "";
+    z-index: -1;
+    transition: 0.4s;
+    border-radius: 20px;
+    background-color: #fff;
+    -webkit-mask-image: url(../../../images/current-theme/service-block-style9-image-mask.png);
+    -webkit-mask-size: cover;
+    -webkit-mask-position: top right;
+    -webkit-mask-repeat: no-repeat;
+    body.rtl & {
+      @include transform(scaleX(-1));
+    }
+  }
+  &:hover {
+    &::after {
+      background-color: var(--theme-color3);
+    }
+    .service-title, .service-title a {
+      color: #fff;
+    }
+    .service-details {
+      .ks-service-list-box {
+        color: #DAD6DE;
+      }
+    }
+    .ks-service-more {
+      color: #fff;
+      &::before {
+        background-color: rgba(255, 255, 255, 0.3);
+      }
+
+      &::after {
+      }
+    }
+
+    .ks-service-link {
+      & a {
+        color: #fff;
+        &::after {
+          transform: scale(1);
+        }
+      }
+    }
+    .ks-service-thumb {
+      & img {
+        transform: scale(1.1);
+      }
+    }
+  }
+  .ks-service-list-box {
+    margin-bottom: 15px;
+    li {
+      &:not(:last-child) {
+        margin-bottom: 6px;
+      }
+    }
+  }
+  .service-title {
+    margin-bottom: 15px;
+    position: relative;
+    color: var(--theme-color2);
+    display: inline;
+    background-repeat: no-repeat;
+    background-size:
+      0% 1px,
+      0 1px;
+    background-position:
+      100% 100%,
+      0 100%;
+    transition: background-size 0.3s linear;
+    background-image: linear-gradient(currentcolor, currentcolor), linear-gradient(currentcolor, currentcolor);
+    &:hover {
+      background-size:
+        0% 1px,
+        100% 1px;
+      &:before {
+        right: unset;
+        left: 0;
+        width: 100%;
+      }
+    }
+    a {
+      color: var(--theme-color2);
+      &:hover,
+      &:focus {
+        color: #fff;
+      }
+    }
+
+    @include media-breakpoint-down(xl) {
+      font-size: 22px;
+    }
+    @include media-breakpoint-only(sm) {
+      font-size: 19px;
+    }
+  }
+  .ks-service-thumb {
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    & img {
+      width: 100%;
+      border-radius: 20px;
+      transition: 1.3s all ease;
+    }
+  }
+  .ks-service-icon {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    margin-bottom: 0;
+    .service-icon {
+      position: relative;
+      display: inline-block;
+      height: 62px;
+      width: 62px;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+      border-color: var(--theme-color1);
+      background-color: var(--theme-color1);
+      i {
+        display: flex;
+        line-height: 1;
+      }
+    }
+  }
+  .ks-service-more {
+    font-weight: 700;
+    font-size: 12px;
+    color: #9393a9;
+    &::before {
+      content: "";
+      display: inline-block;
+      height: 1px;
+      width: 70%;
+      transform: translateY(-3px);
+      margin-right: 20px;
+      background-color: rgba($color: #9393a9, $alpha: 0.3);
+      @include media-breakpoint-down(xl) {
+        width: 80%;
+      }
+    }
+
+    &:hover {
+      color: var(--theme-color-white);
+    }
+  }
+  .ks-service-more::before {
+    @include media-breakpoint-only(sm) {
+      width: 80%;
+    }
+  }
+  .ks-service-link {
+    position: absolute;
+    top: 0;
+    right: 0;
+    a {
+      display: inline-block;
+      border-radius: 200px;
+      padding: 10px 15px;
+      width: 48px;
+      height: 62px;
+      line-height: 41px;
+      text-align: center;
+      transition: 0.3s;
+      color: #fff;
+      background-color: var(--theme-color1);
+      @include media-breakpoint-down(xl) {
+        height: 55px;
+        width: 42px;
+        line-height: 2;
+      }
+      svg {
+        position: relative;
+        z-index: 1;
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        border-radius: 200px;
+        transform: scale(0);
+        transition: 0.3s;
+        background-color: var(--theme-color3);
+      }
+    }
+  }
+}
