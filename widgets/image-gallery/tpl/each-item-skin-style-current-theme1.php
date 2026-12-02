@@ -2,6 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 ?>
 <div class="tm-image-gallery tm-gallery-item-currenty-style1">
 	<div class="tm-gallery-inner">
@@ -39,3 +43,5 @@ if ( ! defined( 'ABSPATH' ) ) {
         <?php kodely_widgets_get_shortcode_template_part( 'part-title', null, 'image-gallery/tpl', $gallery_item, false );?>
 	</div>
 </div>
+<?php
+};

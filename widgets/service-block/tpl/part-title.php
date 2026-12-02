@@ -2,7 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-	//link url
+	return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+//link url
 	$target = ( $feature_link && $feature_link['is_external'] ) ? ' target="_blank"' : '';
 	$url = ( $feature_link && $feature_link['url'] ) ? $feature_link['url'] : '';
 ?>
@@ -20,3 +24,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php endif ?>
 	</<?php echo esc_attr( $title_tag );?>>
 	<?php endif; ?>
+<?php
+};

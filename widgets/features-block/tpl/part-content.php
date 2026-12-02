@@ -2,6 +2,12 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
- if ( $settings['show_paragraph'] == 'yes' ) { ?>
+ return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+if ( $settings['show_paragraph'] == 'yes' ) { ?>
 <?php echo wp_kses( $content, 'post' ); ?>
 <?php } ?>
+<?php
+};

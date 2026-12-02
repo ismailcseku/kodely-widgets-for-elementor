@@ -2,7 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-    $social_links = array();
+    return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+$social_links = array();
     if(isset($facebook) && !empty($facebook)) {
         $social_links['facebook'] = $facebook;
     }
@@ -45,3 +49,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php
     }
 ?>
+<?php
+};

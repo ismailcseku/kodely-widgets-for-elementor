@@ -2,6 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 ?>
 <!-- Service Block Style1-->
 <?php $service_item['settings'] = $settings; ?>
@@ -49,3 +53,5 @@ $url = ( $feature_link && $feature_link['url'] ) ? $feature_link['url'] : '';
 		<?php endif; ?>
 	</div>
 </div>
+<?php
+};

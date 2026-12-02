@@ -2,6 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 ?>
 <!-- Service Block Style16 (from Skin 23 / greenland) -->
 <?php
@@ -40,3 +44,5 @@ $featured_image_size           = isset( $service_item['featured_image_size'] ) ?
     </div>
   </div>
 </div>
+<?php
+};

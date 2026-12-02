@@ -2,4 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
- echo wp_kses( $content, 'post' ); ?>
+ return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+echo wp_kses( $content, 'post' ); ?>
+<?php
+};

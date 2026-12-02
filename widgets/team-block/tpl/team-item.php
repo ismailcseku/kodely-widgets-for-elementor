@@ -2,6 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 ?>
 <!-- Team Block Default -->
 <?php $team_item['settings'] = $settings; ?>
@@ -20,3 +24,5 @@ $team_item['subtitle_tag'] = $subtitle_tag;
 		<span class="team-share fa fa-share-alt" aria-hidden="true"></span>
 	</div>
 </div>
+<?php
+};

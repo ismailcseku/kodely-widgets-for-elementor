@@ -3,6 +3,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 ?>
 
 <?php
@@ -30,3 +34,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 	}
 ?>
 <img src="<?php echo esc_url( $image_url ); ?>"<?php if ( $image_width ) : ?> width="<?php echo esc_attr( $image_width ); ?>"<?php endif; ?><?php if ( $image_height ) : ?> height="<?php echo esc_attr( $image_height ); ?>"<?php endif; ?> alt="<?php echo esc_attr( $image_alt ); ?>">
+<?php
+};

@@ -95,10 +95,6 @@ if(!function_exists('kodely_widgets_get_template_part')) {
 
 		$output_html = '';
 
-		if( is_array($params) && count($params) ) {
-			extract($params);
-		}
-
 		$templates = array();
 		$name = (string) $name;
 		if ( '' !== $name )
@@ -108,17 +104,34 @@ if(!function_exists('kodely_widgets_get_template_part')) {
 
 		$located = kodely_widgets_locate_template($templates);
 
-		if($located) {
-			if( $shortcode_ob_start ) {
+		if ( $located ) {
+			if ( $shortcode_ob_start ) {
 				ob_start();
-				include($located);
+				kodely_widgets_load_template_file( $located, $params );
 				$output_html = ob_get_clean();
 			} else {
-				include($located);
+				kodely_widgets_load_template_file( $located, $params );
 			}
 		}
 
 		return $output_html;
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_load_template_file' ) ) {
+	/**
+	 * Include a template.
+	 *
+	 * Wrapped templates return a callback so their variables stay in local scope.
+	 *
+	 * @param string $located Template path.
+	 * @param array  $params  Template arguments.
+	 */
+	function kodely_widgets_load_template_file( $located, $params ) {
+		$kodely_widgets_template = include $located;
+		if ( is_callable( $kodely_widgets_template ) ) {
+			$kodely_widgets_template( is_array( $params ) ? $params : array() );
+		}
 	}
 }
 

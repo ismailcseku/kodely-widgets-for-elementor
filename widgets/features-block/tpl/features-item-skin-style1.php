@@ -2,6 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 ?>
 <!-- Features Block Style6 -->
 <?php
@@ -33,3 +37,5 @@ $image = ! empty( $featured_image['id'] ) ? wp_get_attachment_image_src( $featur
     </div>
   </div>
 </div>
+<?php
+};

@@ -2,7 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
- if ( $gallery_images_array ) : ?>
+ return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+if ( $gallery_images_array ) : ?>
 	<div class="tm-sc-gallery tm-sc-gallery-grid <?php if( !empty($classes) ) echo esc_attr(implode(' ', $classes)); ?>">
 		<!-- Isotope Gallery Grid -->
 		<div id="<?php echo esc_attr( $holder_id ) ?>" class="isotope-layout grid-<?php echo esc_attr( $columns );?> <?php echo esc_attr( $gutter );?> lightgallery-lightbox">
@@ -24,3 +28,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<!-- End Isotope Gallery Grid -->
 	</div>
 <?php endif; ?>
+<?php
+};

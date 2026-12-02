@@ -3,6 +3,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 ?>
 
 <?php
@@ -25,3 +29,5 @@ $url = ( $features_link && $features_link['url'] ) ? $features_link['url'] : '';
     <?php kodely_widgets_get_shortcode_template_part( 'button', null, 'features-block/tpl', $features_item, false );?>
   <?php endif; ?>
 </div>
+<?php
+};

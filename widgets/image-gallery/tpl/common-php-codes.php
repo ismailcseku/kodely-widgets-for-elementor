@@ -2,7 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-	$masonry_tiles_image_size_class = '';
+	return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+$masonry_tiles_image_size_class = '';
 	$full_image_url = wp_get_attachment_image_src( get_post_thumbnail_id(), 'full' );
 	$full_image_url = $full_image_url[0];
 
@@ -61,3 +65,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 		}
 	endif;
 ?>
+<?php
+};

@@ -10,6 +10,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 $kodely_groups = $manager->get_groups();
 $kodely_counts = $manager->get_counts();
 ?>
@@ -122,3 +126,5 @@ $kodely_counts = $manager->get_counts();
 		</p>
 	</form>
 </div>
+<?php
+};

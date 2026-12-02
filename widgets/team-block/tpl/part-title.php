@@ -2,7 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-	// Link only when a real URL is set (blank / # = no link).
+	return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+// Link only when a real URL is set (blank / # = no link).
 	$feature_link = ( isset( $feature_link ) && is_array( $feature_link ) ) ? $feature_link : array();
 	$raw_url      = isset( $feature_link['url'] ) ? trim( (string) $feature_link['url'] ) : '';
 	$url          = ( '' !== $raw_url && '#' !== $raw_url ) ? $raw_url : '';
@@ -23,3 +27,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php endif; ?>
 	</<?php echo esc_attr( $title_tag ); ?>>
 	<?php endif; ?>
+<?php
+};

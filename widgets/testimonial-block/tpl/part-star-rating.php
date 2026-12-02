@@ -2,7 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
- if ( $settings['show_rating'] == 'yes' ) { ?>
+ return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+if ( $settings['show_rating'] == 'yes' ) { ?>
 <?php
 	$rating = $rating['size'];
 	if( is_numeric( $rating ) && $rating > 0) {
@@ -17,3 +21,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<span style="width: <?php echo esc_attr( ( $rating / 5 ) * 100 ); ?>%"></span>
 </div>
 <?php } ?>
+<?php
+};

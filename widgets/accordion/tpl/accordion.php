@@ -2,6 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 ?>
   <div class="card <?php if($expand == 'yes') { echo esc_html( 'active' ); }?>">
     <div class="card-header p-0" id="heading<?php echo esc_attr($rand); ?>">
@@ -16,3 +20,5 @@ if ( ! defined( 'ABSPATH' ) ) {
       </div>
     </div>
   </div>
+<?php
+};

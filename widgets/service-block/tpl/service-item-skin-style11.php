@@ -2,6 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 ?>
 <!-- Service Block Style2-->
 <?php
@@ -30,3 +34,5 @@ $url = ( $feature_link && $feature_link['url'] ) ? $feature_link['url'] : '';
 		<img class="shape-hover" src="<?php echo esc_url( KODELY_WIDGETS_ASSETS_URI . '/images/current-theme/service-block-style11-shape-hover.png' ); ?>" alt="<?php esc_attr_e( 'Service Shape', 'kodely-widgets-for-elementor' ); ?>">
 	</div>
 </div>
+<?php
+};

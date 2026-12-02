@@ -2,7 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
- if ( $settings['show_author_position'] == 'yes' ) { ?>
+ return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+if ( $settings['show_author_position'] == 'yes' ) { ?>
 	<?php if( !empty( $position ) ) : ?>
 	<<?php echo esc_attr( $position_tag );?> class="testimonial-designation">
 		<?php if( !empty( $url ) ): ?>
@@ -17,3 +21,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</<?php echo esc_attr( $position_tag );?>>
 	<?php endif; ?>
 <?php } ?>
+<?php
+};

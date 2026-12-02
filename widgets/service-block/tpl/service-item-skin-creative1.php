@@ -2,6 +2,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
 ?>
 <!-- Service Block Style1-->
 <?php
@@ -55,3 +59,5 @@ $service_item['subtitle_tag'] = $subtitle_tag;
 <?php else : ?>
   <?php kodely_widgets_no_posts_match_criteria_text(); ?>
 <?php endif; ?>
+<?php
+};

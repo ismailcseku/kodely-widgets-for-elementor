@@ -9,9 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$ns = 'KodelyAddons\\Widgets\\';
+return ( static function () {
+	$ns = 'KodelyAddons\\Widgets\\';
 
-return array(
+	return array(
 
 	'general' => array(
 		'label'       => esc_html__( 'Content Widgets', 'kodely-widgets-for-elementor' ),
@@ -57,4 +58,5 @@ return array(
 		),
 	),
 
-);
+	);
+} )();

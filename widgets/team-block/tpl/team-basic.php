@@ -2,7 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
- $settings['settings'] = $settings; ?>
+ return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+$settings['settings'] = $settings; ?>
 <?php if ( $team_items_array ) : ?>
 	<div class="tm-sc-team tm-team-basic">
 		<!-- Isotope Gallery Grid -->
@@ -32,3 +36,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php else : ?>
 	<?php kodely_widgets_no_posts_match_criteria_text(); ?>
 <?php endif; ?>
+<?php
+};

@@ -232,8 +232,10 @@ if ( ! class_exists( 'Kodely_Widgets_Widgets_Manager' ) ) {
 			if ( ! current_user_can( 'manage_options' ) ) {
 				wp_die( esc_html__( 'You are not allowed to access this page.', 'kodely-widgets-for-elementor' ) );
 			}
-			$manager = $this;
-			include __DIR__ . '/tpl/settings-page.php';
+			$kodely_widgets_template = include __DIR__ . '/tpl/settings-page.php';
+			if ( is_callable( $kodely_widgets_template ) ) {
+				$kodely_widgets_template( array( 'manager' => $this ) );
+			}
 		}
 
 		/**
