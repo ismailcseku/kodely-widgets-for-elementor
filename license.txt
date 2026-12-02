@@ -11,5 +11,4 @@ You should have received a copy of the GNU General Public License along with
 this program. If not, see https://www.gnu.org/licenses/gpl-2.0.html.
 
 Third-party libraries bundled with this plugin keep their own licenses:
-LightGallery 1.6.10 (GPLv3), Isotope 3.0.6 (GPLv3), Swiper 14.5.0 (MIT),
-and jQuery Mousewheel 3.1.13 (MIT).
+LightGallery 1.6.10 (GPLv3), Isotope 3.0.6 (GPLv3), and Swiper 14.5.0 (MIT).

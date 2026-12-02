@@ -48,7 +48,7 @@
 					keyPress: true, // Enable keyboard navigation.
 					hideBarsDelay: 5000, // Delay for hiding gallery controls (in ms).
 					controls: true, // If false, prev/next buttons will not be displayed.
-					mousewheel: true, // Chane slide on mousewheel.
+					mousewheel: false,
 					download: false, // Enable download button. By default download url will be taken from data-src/href attribute but it supports only for modern browsers. If you want you can provide another url for download via data-download-url.
 					counter: true, // Whether to show total number of images and index number of currently displayed image.
 					swipeThreshold: 50, // By setting the swipeThreshold (in px) you can set how far the user must swipe for the next/prev image.

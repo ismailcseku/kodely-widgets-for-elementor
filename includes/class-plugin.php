@@ -160,7 +160,6 @@ if ( ! class_exists( 'Kodely_Widgets_Plugin' ) ) {
 
 			wp_register_script( 'lightgallery', KODELY_WIDGETS_ASSETS_URI . '/js/plugins/lightgallery/js/lightgallery.min.js', array( 'jquery' ), '1.6.10', true );
 			wp_register_style( 'lightgallery', KODELY_WIDGETS_ASSETS_URI . '/js/plugins/lightgallery/css/lightgallery.min.css', array(), '1.6.10' );
-			wp_register_script( 'jquery-mousewheel', KODELY_WIDGETS_ASSETS_URI . '/js/plugins/jquery.mousewheel.min.js', array( 'jquery' ), '3.1.13', true );
 			wp_register_script( 'mediko-custom-lightgallery', KODELY_WIDGETS_ASSETS_URI . '/js/custom-lightgallery.js', array( 'jquery', 'lightgallery' ), $ver, true );
 			wp_register_script(
 				'tm-accordion',

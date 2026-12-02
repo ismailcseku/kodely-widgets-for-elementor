@@ -210,17 +210,40 @@ if ( ! class_exists( 'Kodely_Widgets_Converter_Page' ) ) {
 				return wp_kses_post( $raw );
 			}
 
-			array_walk_recursive(
-				$decoded,
-				static function ( &$value ) {
-					if ( is_string( $value ) ) {
-						$value = wp_kses_post( $value );
-					}
-				}
-			);
-
-			$encoded = wp_json_encode( $decoded );
+			$encoded = wp_json_encode( self::sanitize_layout_node( $decoded ) );
 			return is_string( $encoded ) ? $encoded : '';
+		}
+
+		/**
+		 * Sanitize decoded layout values and their array keys.
+		 *
+		 * @param mixed $node Decoded JSON node.
+		 * @return mixed
+		 */
+		private static function sanitize_layout_node( $node ) {
+			if ( is_array( $node ) ) {
+				$clean = array();
+				foreach ( $node as $key => $value ) {
+					if ( is_string( $key ) ) {
+						$key = sanitize_text_field( $key );
+						if ( ! preg_match( '/^[A-Za-z0-9_-]+$/', $key ) ) {
+							continue;
+						}
+					}
+					$clean[ $key ] = self::sanitize_layout_node( $value );
+				}
+				return $clean;
+			}
+
+			if ( is_string( $node ) ) {
+				return wp_kses_post( $node );
+			}
+
+			if ( is_int( $node ) || is_float( $node ) || is_bool( $node ) || null === $node ) {
+				return $node;
+			}
+
+			return '';
 		}
 
 		public static function handle_convert() {

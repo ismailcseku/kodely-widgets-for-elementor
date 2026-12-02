@@ -30,7 +30,6 @@ Third-party libraries included with this plugin:
 * LightGallery 1.6.10, GPLv3, for the image gallery lightbox.
 * Isotope 3.0.6 (https://isotope.metafizzy.co) by Metafizzy, GPLv3, for grid and masonry layouts.
 * Swiper 14.5.0, MIT, for carousels.
-* jQuery Mousewheel 3.1.13 (latest release), MIT, for the gallery lightbox.
 
 Saved Elementor sections that use these widgets can be copied between sites. **Kodely Widgets → Layout Converter** turns exported Elementor JSON into a layout this plugin can import. Widgets this plugin does not include are replaced or removed.
 

@@ -1028,7 +1028,6 @@ if ( ! function_exists( 'kodely_widgets_wp_enqueue_script_lightgallery' ) ) {
 	function kodely_widgets_wp_enqueue_script_lightgallery() {
 		wp_enqueue_script( 'lightgallery' );
 		wp_enqueue_style( 'lightgallery' );
-		wp_enqueue_script( 'jquery-mousewheel' );
 		wp_enqueue_script( 'mediko-custom-lightgallery' );
 	}
 }
