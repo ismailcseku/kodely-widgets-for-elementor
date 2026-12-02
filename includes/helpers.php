@@ -94,56 +94,6 @@ if(!function_exists('kodely_widgets_text_transform_list')) {
 	}
 }
 
-if(!function_exists('kodely_widgets_get_btn_design_style')) {
-	/**
-	 * Return Design Style
-	 */
-	function kodely_widgets_get_btn_design_style() {
-		$array = array(
-			'theme-btn-style-one'	=>	esc_html__( 'Theme Button 1', 'kodely-widgets-for-elementor'),
-			'theme-btn-style-two'	=>	esc_html__( 'Theme Button 2', 'kodely-widgets-for-elementor'),
-			'btn-circle-arrow'	=>	esc_html__( 'Circle With Arrow', 'kodely-widgets-for-elementor'),
-			'btn-plain-text'	=>	esc_html__( 'Plain Text', 'kodely-widgets-for-elementor'),
-			'btn-plain-text-with-arrow'	=>	esc_html__( 'Plain Text + Arrow Left', 'kodely-widgets-for-elementor'),
-			'btn-plain-text-with-arrow-right'	=>	esc_html__( 'Plain Text + Arrow Right', 'kodely-widgets-for-elementor'),
-			'btn-dark'	=>	esc_html__( 'Button Dark', 'kodely-widgets-for-elementor'),
-			'btn-light'	=>	esc_html__( 'Button Light', 'kodely-widgets-for-elementor'),
-			'btn-modern-white'	=>	esc_html__( 'Button Modern White', 'kodely-widgets-for-elementor'),
-			'btn-modern-theme-colored'	=>	esc_html__( 'Button Modern Theme Colored', 'kodely-widgets-for-elementor'),
-			'btn-primary'	=>	esc_html__( 'Button Primary', 'kodely-widgets-for-elementor'),
-			'btn-secondary'	=>	esc_html__( 'Button Secondary', 'kodely-widgets-for-elementor'),
-			'btn-success'	=>	esc_html__( 'Button Success', 'kodely-widgets-for-elementor'),
-			'btn-danger'	=>	esc_html__( 'Button Danger', 'kodely-widgets-for-elementor'),
-			'btn-warning'	=>	esc_html__( 'Button Warning', 'kodely-widgets-for-elementor'),
-			'btn-info'	=>	esc_html__( 'Button Info', 'kodely-widgets-for-elementor'),
-			'btn-gray'	=>	esc_html__( 'Button Gray', 'kodely-widgets-for-elementor'),
-		);
-
-		$array_theme_color = array();
-		for ($i=1; $i <= kodely_widgets_number_of_theme_colors(); $i++) {
-			$array_theme_color[ 'btn-theme-colored' . $i ] = esc_html__( 'Button Theme Colored', 'kodely-widgets-for-elementor') . ' ' . $i;
-		}
-
-		$array = array_merge($array_theme_color, $array);
-		return $array;
-	}
-}
-
-if(!function_exists('kodely_widgets_get_button_size')) {
-	/**
-	 * Return Button Size
-	 */
-	function kodely_widgets_get_button_size() {
-		$array = array(
-			''	=>	esc_html__( 'Default', 'kodely-widgets-for-elementor'),
-			'btn-lg'	=>	esc_html__( 'Large', 'kodely-widgets-for-elementor'),
-			'btn-sm'	=>	esc_html__( 'Small', 'kodely-widgets-for-elementor'),
-			'btn-xs'	=>	esc_html__( 'Extra Small', 'kodely-widgets-for-elementor')
-		);
-		return $array;
-	}
-}
-
 
 if ( ! function_exists( 'kodely_widgets_get_available_image_sizes' ) ) {
 	/**

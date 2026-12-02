@@ -35,9 +35,7 @@ class Skin_Style12 extends Elementor_Skin_Base {
 		}
 		$settings['classes'] = $classes;
 		$settings['icon_classes'] = array();
-		if ( function_exists( 'kodely_widgets_prepare_button_classes_from_params' ) ) {
-			$settings['btn_classes'] = kodely_widgets_prepare_button_classes_from_params( $settings );
-		}
+
 		$settings['holder_id'] = \kodely_widgets_get_isotope_holder_ID( 'service-block' );
 		$settings['settings'] = $settings;
 		$html = kodely_widgets_get_shortcode_template_part( 'service', $settings['display_type'], 'service-block/tpl', $settings, true );

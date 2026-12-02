@@ -369,31 +369,6 @@ if ( ! function_exists( 'kodely_widgets_load_styles' ) ) {
 	}
 }
 
-if(!function_exists('kodely_widgets_get_btn_design_style')) {
-	/**
-	 * Return Design Style
-	 */
-	function kodely_widgets_get_btn_design_style() {
-		if( kodely_widgets_theme_installed() ) {
-			return evolta_get_btn_design_style();
-		} else {
-			return array();
-		}
-	}
-}
-
-if(!function_exists('kodely_widgets_get_button_size')) {
-	/**
-	 * Return Button Size
-	 */
-	function kodely_widgets_get_button_size() {
-		if( kodely_widgets_theme_installed() ) {
-			return evolta_get_button_size();
-		} else {
-			return array();
-		}
-	}
-}
 
 if(!function_exists('kodely_widgets_get_post_list_array_by_post_type_old')) {
 	/**
@@ -851,89 +826,6 @@ if(!function_exists('kodely_widgets_wp_admin_dashicons_list')) {
 
 
 
-
-if ( ! function_exists( 'kodely_widgets_prepare_button_classes_from_params' ) ) {
-	/**
-	 * Return Button Classes Collecting From Params
-	 */
-	function kodely_widgets_prepare_button_classes_from_params( $params = array(), $prefix = '' ) {
-		$btn_classes = array();
-
-		$btn_classes[] = 'btn';
-		if( filter_var( $params[$prefix . 'btn_outlined'], FILTER_VALIDATE_BOOLEAN ) == true ) {
-			$oldstr = $params[$prefix . 'btn_design_style'];
-			$newstr = substr_replace($oldstr, 'outline-', 4, 0);
-			$btn_classes[] = $newstr;
-			$btn_classes[] = 'btn-outline';
-		} else if( filter_var( $params[$prefix . 'btn_gradient_effect'], FILTER_VALIDATE_BOOLEAN ) == true ) {
-			$oldstr = $params[$prefix . 'btn_design_style'];
-			$newstr = substr_replace($oldstr, 'gradient-', 4, 0);
-			$btn_classes[] = $newstr;
-			$btn_classes[] = 'btn-outline';
-		} else if ( $params[$prefix . 'btn_design_style'] ) {
-			$btn_classes[] = $params[$prefix . 'btn_design_style'];
-		}
-
-		if( $params[$prefix . 'button_size'] != "" ) {
-			$btn_classes[] = $params[$prefix . 'button_size'];
-		}
-		if( filter_var( $params[$prefix . 'btn_round'], FILTER_VALIDATE_BOOLEAN ) == true ) {
-			$btn_classes[] = 'btn-round';
-		}
-		if( filter_var( $params[$prefix . 'btn_flat'], FILTER_VALIDATE_BOOLEAN ) == true ) {
-			$btn_classes[] = 'btn-flat';
-		}
-		if( isset($params[$prefix . 'btn_block']) && filter_var( $params[$prefix . 'btn_block'], FILTER_VALIDATE_BOOLEAN ) == true ) {
-			$btn_classes[] = 'btn-block';
-		}
-		if( filter_var( $params[$prefix . 'btn_threed_effect'], FILTER_VALIDATE_BOOLEAN ) == true ) {
-			$btn_classes[] = 'btn-3d';
-		}
-		if( $params[$prefix . 'button_hover_animation_effect'] != "" ) {
-			$btn_classes[] = $params[$prefix . 'button_hover_animation_effect'];
-		}
-		if( $params[$prefix . 'btn_class'] != "" ) {
-			$btn_classes[] = $params[$prefix . 'btn_class'];
-		}
-
-		return $btn_classes;
-	}
-}
-
-
-if ( ! function_exists( 'kodely_widgets_prepare_header_button_classes_from_params' ) ) {
-	/**
-	 * Return Header Button Classes Collecting From Params
-	 */
-	function kodely_widgets_prepare_header_button_classes_from_params( $params = array(), $prefix = '' ) {
-		$btn_classes = array();
-
-		$btn_classes[] = 'btn';
-		if( $params[$prefix . 'custom_button_outlined'] ) {
-			$oldstr = $params[$prefix . 'custom_button_design_style'];
-			$newstr = substr_replace($oldstr, 'outline-', 4, 0);
-			$btn_classes[] = $newstr;
-			$btn_classes[] = 'btn-outline';
-		} else if ( $params[$prefix . 'custom_button_design_style'] ) {
-			$btn_classes[] = $params[$prefix . 'custom_button_design_style'];
-		}
-		if( $params[$prefix . 'custom_button_size'] ) {
-			$btn_classes[] = $params[$prefix . 'custom_button_size'];
-		}
-		if( $params[$prefix . 'custom_button_flat'] ) {
-			$btn_classes[] = 'btn-flat';
-		}
-		if( $params[$prefix . 'custom_button_round'] ) {
-			$btn_classes[] = 'btn-round';
-		}
-		if( isset( $params[$prefix . 'custom_button_custom_css'] ) ) {
-			$btn_classes[] = $params[$prefix . 'custom_button_custom_css'];
-		}
-
-		$btn_classes[] = 'custom-button';
-		return $btn_classes;
-	}
-}
 
 
 if ( ! function_exists( 'kodely_widgets_swiper_data_params' ) ) {

@@ -47,8 +47,6 @@ class Skin_Cursor_Floating_Info extends Elementor_Skin_Base {
 		$icon_classes = array();
 		$settings['icon_classes'] = $icon_classes;
 
-		//button classes
-		$settings['btn_classes'] = kodely_widgets_prepare_button_classes_from_params( $settings );
 
 
 		//icon classes

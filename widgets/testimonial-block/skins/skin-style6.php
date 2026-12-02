@@ -35,9 +35,7 @@ class Skin_Style6 extends Elementor_Skin_Base {
 		}
 		$settings['classes'] = $classes;
 		$settings['icon_classes'] = array();
-		if ( function_exists( 'kodely_widgets_prepare_button_classes_from_params' ) ) {
-			$settings['btn_classes'] = kodely_widgets_prepare_button_classes_from_params( $settings );
-		}
+
 		$settings['holder_id'] = \kodely_widgets_get_isotope_holder_ID( 'testimonial-block' );
 		$settings['settings'] = $settings;
 		$html = kodely_widgets_get_shortcode_template_part( 'testimonial', $settings['display_type'], 'testimonial-block/tpl', $settings, true );
