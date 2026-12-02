@@ -56,7 +56,11 @@ function kodely_widgets_init() {
 	Kodely_Widgets_Icons::init();
 	Kodely_Widgets_Plugin::instance();
 }
-add_action( 'elementor/loaded', 'kodely_widgets_init' );
+if ( did_action( 'elementor/loaded' ) ) {
+	kodely_widgets_init();
+} else {
+	add_action( 'elementor/loaded', 'kodely_widgets_init' );
+}
 
 /**
  * Always load the widgets manager (needed for Elementor registration).
