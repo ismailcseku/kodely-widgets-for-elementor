@@ -261,8 +261,17 @@ if ( ! class_exists( 'Kodely_Widgets_Converter_Page' ) ) {
 					$raw = self::sanitize_layout_json( (string) file_get_contents( $tmp ) );
 				}
 			}
-			if ( '' === $raw && isset( $_POST['kodely_json'] ) ) {
-				$raw = self::sanitize_layout_json( wp_check_invalid_utf8( wp_unslash( $_POST['kodely_json'] ), true ) );
+			if ( '' === $raw && isset( $_POST['kodely_json'] ) && is_string( $_POST['kodely_json'] ) ) {
+				$raw = filter_var(
+					wp_unslash( $_POST['kodely_json'] ),
+					FILTER_CALLBACK,
+					array(
+						'options' => array( __CLASS__, 'sanitize_layout_json' ),
+					)
+				);
+				if ( ! is_string( $raw ) ) {
+					$raw = '';
+				}
 			}
 			$raw = trim( $raw );
 
