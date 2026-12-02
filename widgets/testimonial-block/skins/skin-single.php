@@ -12,7 +12,7 @@ class Skin_Single extends Elementor_Skin_Base {
 	protected function _register_controls_actions() {
 		if( \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
 			$direction_suffix = is_rtl() ? '.rtl' : '';
-			wp_enqueue_script( 'tm-testimonial-thumb-carousel-script', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/testimonial-thumb-carousel.js', array('jquery'), false, true );
+			wp_enqueue_script( 'tm-testimonial-thumb-carousel-script', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/testimonial-thumb-carousel.js', array( 'jquery' ), KODELY_WIDGETS_VERSION, true );
 		}
 		add_action( 'elementor/element/tm-ele-testimonial-block/tm_general/after_section_end', [ $this, 'register_layout_controls' ] );
 	}
@@ -323,7 +323,7 @@ class Skin_Single extends Elementor_Skin_Base {
 
 		$direction_suffix = is_rtl() ? '.rtl' : '';
 		wp_enqueue_style( 'tm-testimonial-block-single', KODELY_WIDGETS_ASSETS_URI . '/css/shortcodes/testimonial-block/testimonial-block-single' . $direction_suffix . '.css' );
-		wp_enqueue_script( 'tm-testimonial-thumb-carousel-script', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/testimonial-thumb-carousel.js', array('jquery'), false, true );
+		wp_enqueue_script( 'tm-testimonial-thumb-carousel-script', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/testimonial-thumb-carousel.js', array( 'jquery' ), KODELY_WIDGETS_VERSION, true );
 
 
 		if( $settings['animate_icon_on_hover'] ) {

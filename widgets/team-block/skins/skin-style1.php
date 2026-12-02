@@ -34,7 +34,7 @@ class Skin_Style1 extends Elementor_Skin_Base {
 
 		$direction_suffix = is_rtl() ? '.rtl' : '';
 		wp_enqueue_style( 'team-block-style1', KODELY_WIDGETS_ASSETS_URI . '/css/shortcodes/team-block/team-block-style1' . $direction_suffix . '.css' );
-		wp_register_script( 'team-block-style1', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/team-block1.js', array( 'jquery' ), false, true );
+		wp_register_script( 'team-block-style1', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/team-block1.js', array( 'jquery' ), KODELY_WIDGETS_VERSION, true );
 		wp_enqueue_script( 'team-block-style1' );
 
 		$settings['icon_classes'] = array();
