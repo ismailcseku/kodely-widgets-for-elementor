@@ -1,6 +1,5 @@
 /**
- * Kodely Widgets — Swiper carousel init (Hello Elementor / no Evolta theme).
- * Ported from Evolta THEMEMASCOT.initialize.TM_SwiperSlider.
+ * Kodely Widgets — Swiper carousel init.
  */
 (function ($) {
   'use strict';

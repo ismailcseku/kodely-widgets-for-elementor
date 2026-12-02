@@ -214,15 +214,7 @@ if(!function_exists('kodely_widgets_get_redux_option')) {
 	 * Retuns Redux Theme Option
 	 */
 	function kodely_widgets_get_redux_option( $id, $fallback = false, $param = false ) {
-		global $evolta_redux_theme_opt;
-
-		if ( $fallback == false ) $fallback = '';
-
-		$output = ( isset( $evolta_redux_theme_opt[$id] ) && $evolta_redux_theme_opt[$id] !== '' ) ? $evolta_redux_theme_opt[$id] : $fallback;
-
-		if ( !empty( $evolta_redux_theme_opt[$id] ) && $param ) {
-			$output = $evolta_redux_theme_opt[$id][$param];
-		}
-		return $output;
+		unset( $id, $param );
+		return ( false === $fallback ) ? '' : $fallback;
 	}
 }

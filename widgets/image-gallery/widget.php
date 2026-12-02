@@ -47,7 +47,7 @@ class TM_Elementor_Image_Gallery extends Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return esc_html__( 'Image Gallery - Evolta', 'kodely-widgets-for-elementor' );
+		return esc_html__( 'Image Gallery', 'kodely-widgets-for-elementor' );
 	}
 
 	/**

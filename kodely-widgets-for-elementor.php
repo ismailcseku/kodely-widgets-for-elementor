@@ -49,7 +49,6 @@ function kodely_widgets_init() {
 	require_once KODELY_WIDGETS_ABS_PATH . 'includes/template-loader.php';
 	require_once KODELY_WIDGETS_ABS_PATH . 'includes/helpers.php';
 	require_once KODELY_WIDGETS_ABS_PATH . 'includes/controls.php';
-	require_once KODELY_WIDGETS_ABS_PATH . 'includes/blog-compat.php';
 	require_once KODELY_WIDGETS_ABS_PATH . 'includes/class-icons.php';
 	require_once KODELY_WIDGETS_ABS_PATH . 'includes/class-plugin.php';
 

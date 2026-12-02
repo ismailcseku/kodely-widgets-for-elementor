@@ -1,6 +1,6 @@
 <?php
 /**
- * Converts Evolta / mascot-core Elementor JSON for Kodely Widgets.
+ * Converts imported Elementor JSON for Kodely Widgets.
  *
  * @package Kodely_Widgets
  */
@@ -20,7 +20,7 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 		 */
 		public static function type_map() {
 			return array(
-				// Keep identical Evolta IDs; add aliases only if needed later.
+				// Widget type aliases. Add more only if a source file used a different id.
 				'kodely-team-block'             => 'tm-ele-team-block',
 				'kodely-testimonial-block'      => 'tm-ele-testimonial-block',
 				'kodely-service-block'          => 'tm-ele-service-block',
@@ -219,7 +219,7 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 			if ( $body ) {
 				$html .= wp_kses_post( $body );
 			} else {
-				$html .= '<p><em>' . esc_html__( 'Unsupported Evolta widget — replace with a Kodely Widgets widget.', 'kodely-widgets-for-elementor' ) . '</em></p>';
+				$html .= '<p><em>' . esc_html__( 'Unsupported widget — replace with a Kodely Widgets widget.', 'kodely-widgets-for-elementor' ) . '</em></p>';
 			}
 			$html .= '</div>';
 
