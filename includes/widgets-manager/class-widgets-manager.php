@@ -51,7 +51,7 @@ if ( ! class_exists( 'Kodely_Widgets_Widgets_Manager' ) ) {
 
 		public function __construct() {
 			add_action( 'admin_init', array( $this, 'maybe_seed_defaults' ) );
-			add_action( 'admin_menu', array( $this, 'register_admin_page' ), 20 );
+			add_action( 'admin_menu', array( $this, 'register_admin_page' ), 10 );
 			add_action( 'admin_post_' . self::NONCE_ACTION, array( $this, 'handle_save' ) );
 			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		}

@@ -16,7 +16,7 @@ if ( ! class_exists( 'Kodely_Widgets_Converter_Page' ) ) {
 		const SLUG = 'kodely-widgets-for-elementor-converter';
 
 		public static function init() {
-			add_action( 'admin_menu', array( __CLASS__, 'register_menu' ) );
+			add_action( 'admin_menu', array( __CLASS__, 'register_menu' ), 13 );
 			add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 			add_action( 'admin_post_kodely_widgets_convert_layout', array( __CLASS__, 'handle_convert' ) );
 		}
