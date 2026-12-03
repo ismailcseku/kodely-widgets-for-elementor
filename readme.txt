@@ -8,7 +8,7 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Extra Elementor widgets for teams, services, galleries, testimonials, features, and accordions.
+Extra Elementor widgets for teams, services, galleries, testimonials, features, accordions, titles, and text.
 
 == Description ==
 
@@ -24,6 +24,12 @@ Widgets included:
 * Image Gallery
 * Features Block
 * Accordion
+* Section Title
+* Text Editor
+* Text Editor Advanced
+* Counter Block
+* Working Process Block
+* Funfact Counter
 
 Third-party libraries included with this plugin:
 

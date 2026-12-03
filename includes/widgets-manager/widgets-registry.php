@@ -16,7 +16,7 @@ return ( static function () {
 
 	'general' => array(
 		'label'       => esc_html__( 'Content Widgets', 'kodely-widgets-for-elementor' ),
-		'description' => esc_html__( 'Blocks for teams, services, galleries, testimonials, and features.', 'kodely-widgets-for-elementor' ),
+		'description' => esc_html__( 'Blocks for teams, services, galleries, testimonials, features, counters, and process steps.', 'kodely-widgets-for-elementor' ),
 		'widgets'     => array(
 			'team-block' => array(
 				'label'  => esc_html__( 'Team Block', 'kodely-widgets-for-elementor' ),
@@ -43,17 +43,47 @@ return ( static function () {
 				'class'  => $ns . 'FeaturesBlock\\TM_Elementor_FeaturesBlock',
 				'folder' => 'widgets/features-block',
 			),
+			'counter-block' => array(
+				'label'  => esc_html__( 'Counter Block', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'CounterBlock\\TM_Elementor_CounterBlock',
+				'folder' => 'widgets/counter-block',
+			),
+			'working-block' => array(
+				'label'  => esc_html__( 'Working Process Block', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'WorkingBlock\\TM_Elementor_WorkingBlock',
+				'folder' => 'widgets/working-block',
+			),
 		),
 	),
 
 	'core' => array(
 		'label'       => esc_html__( 'Core Widgets', 'kodely-widgets-for-elementor' ),
-		'description' => esc_html__( 'Accordion.', 'kodely-widgets-for-elementor' ),
+		'description' => esc_html__( 'Accordion, section titles, text editors, and counters.', 'kodely-widgets-for-elementor' ),
 		'widgets'     => array(
 			'accordion' => array(
 				'label'  => esc_html__( 'Accordion', 'kodely-widgets-for-elementor' ),
 				'class'  => $ns . 'Accordion\\TM_Elementor_Accordion',
 				'folder' => 'widgets/accordion',
+			),
+			'section-title' => array(
+				'label'  => esc_html__( 'Section Title', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_Section_Title',
+				'folder' => 'widgets/section-title',
+			),
+			'text-editor' => array(
+				'label'  => esc_html__( 'Text Editor', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_TextEditor',
+				'folder' => 'widgets/text-editor',
+			),
+			'text-editor-advanced' => array(
+				'label'  => esc_html__( 'Text Editor Advanced', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_TextEditorAdvanced',
+				'folder' => 'widgets/text-editor-advanced',
+			),
+			'funfact-counter' => array(
+				'label'  => esc_html__( 'Funfact Counter', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_Funfact_Counter',
+				'folder' => 'widgets/funfact-counter',
 			),
 		),
 	),

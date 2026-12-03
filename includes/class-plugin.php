@@ -161,6 +161,15 @@ if ( ! class_exists( 'Kodely_Widgets_Plugin' ) ) {
 			wp_register_script( 'lightgallery', KODELY_WIDGETS_ASSETS_URI . '/js/plugins/lightgallery/js/lightgallery.min.js', array( 'jquery' ), '1.6.10', true );
 			wp_register_style( 'lightgallery', KODELY_WIDGETS_ASSETS_URI . '/js/plugins/lightgallery/css/lightgallery.min.css', array(), '1.6.10' );
 			wp_register_script( 'mediko-custom-lightgallery', KODELY_WIDGETS_ASSETS_URI . '/js/custom-lightgallery.js', array( 'jquery', 'lightgallery' ), $ver, true );
+			wp_register_script( 'jquery-appear', KODELY_WIDGETS_ASSETS_URI . '/js/plugins/jquery.appear.js', array( 'jquery' ), '0.3.6', true );
+			wp_register_script( 'jquery-animatenumbers', KODELY_WIDGETS_ASSETS_URI . '/js/plugins/jquery.animatenumbers.min.js', array( 'jquery' ), $ver, true );
+			wp_register_script(
+				'funfact-animate-number',
+				KODELY_WIDGETS_ASSETS_URI . '/js/widgets/funfact-animate-number.js',
+				array( 'jquery', 'jquery-animatenumbers' ),
+				$ver,
+				true
+			);
 			wp_register_script(
 				'tm-accordion',
 				KODELY_WIDGETS_ASSETS_URI . '/js/widgets/accordion.js',

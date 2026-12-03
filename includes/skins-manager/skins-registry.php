@@ -59,6 +59,61 @@ return array(
 		),
 	),
 
+	'counter-block' => array(
+		'label' => esc_html__( 'Counter Block', 'kodely-widgets-for-elementor' ),
+		'skins' => array(
+			'skin-style1' => array(
+				'label'   => esc_html__( 'Skin Style1', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\CounterBlock\\Skins\\Skin_Style1',
+				'file'    => 'widgets/counter-block/skins/skin-style1.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/counter-block/skin-style1.svg',
+			),
+			'skin-style2' => array(
+				'label'   => esc_html__( 'Skin Style2', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\CounterBlock\\Skins\\Skin_Style2',
+				'file'    => 'widgets/counter-block/skins/skin-style2.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/counter-block/skin-style2.svg',
+			),
+			'skin-style3' => array(
+				'label'   => esc_html__( 'Skin Style3', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\CounterBlock\\Skins\\Skin_Style3',
+				'file'    => 'widgets/counter-block/skins/skin-style3.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/counter-block/skin-style3.svg',
+			),
+			'skin-style4' => array(
+				'label'   => esc_html__( 'Skin Style4', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\CounterBlock\\Skins\\Skin_Style4',
+				'file'    => 'widgets/counter-block/skins/skin-style4.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/counter-block/skin-style4.svg',
+			),
+			'skin-style5' => array(
+				'label'   => esc_html__( 'Skin Style5', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\CounterBlock\\Skins\\Skin_Style5',
+				'file'    => 'widgets/counter-block/skins/skin-style5.php',
+				'default' => false,
+				'preview' => 'assets/images/skins/counter-block/skin-style5.svg',
+			),
+			'skin-style6' => array(
+				'label'   => esc_html__( 'Skin Style6', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\CounterBlock\\Skins\\Skin_Style6',
+				'file'    => 'widgets/counter-block/skins/skin-style6.php',
+				'default' => false,
+				'preview' => 'assets/images/skins/counter-block/skin-style6.svg',
+			),
+			'skin-style7' => array(
+				'label'   => esc_html__( 'Skin Style7', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\CounterBlock\\Skins\\Skin_Style7',
+				'file'    => 'widgets/counter-block/skins/skin-style7.php',
+				'default' => false,
+				'preview' => 'assets/images/skins/counter-block/skin-style7.svg',
+			),
+		),
+	),
+
 	'features-block' => array(
 		'label' => esc_html__( 'Features Block', 'kodely-widgets-for-elementor' ),
 		'skins' => array(
@@ -638,6 +693,40 @@ return array(
 				'file'    => 'widgets/testimonial-block/skins/skin-style9.php',
 				'default' => true,
 				'preview' => 'assets/images/skins/testimonial-block/skin-style9.svg',
+			),
+		),
+	),
+
+	'working-block' => array(
+		'label' => esc_html__( 'Working Process Block', 'kodely-widgets-for-elementor' ),
+		'skins' => array(
+			'skin-style1' => array(
+				'label'   => esc_html__( 'Skin Style1', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\WorkingBlock\\Skins\\Skin_Style1',
+				'file'    => 'widgets/working-block/skins/skin-style1.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/working-block/skin-style1.svg',
+			),
+			'skin-style2' => array(
+				'label'   => esc_html__( 'Skin Style2', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\WorkingBlock\\Skins\\Skin_Style2',
+				'file'    => 'widgets/working-block/skins/skin-style2.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/working-block/skin-style2.svg',
+			),
+			'skin-style3' => array(
+				'label'   => esc_html__( 'Skin Style3', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\WorkingBlock\\Skins\\Skin_Style3',
+				'file'    => 'widgets/working-block/skins/skin-style3.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/working-block/skin-style3.svg',
+			),
+			'skin-style4' => array(
+				'label'   => esc_html__( 'Skin Style4', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\WorkingBlock\\Skins\\Skin_Style4',
+				'file'    => 'widgets/working-block/skins/skin-style4.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/working-block/skin-style4.svg',
 			),
 		),
 	),

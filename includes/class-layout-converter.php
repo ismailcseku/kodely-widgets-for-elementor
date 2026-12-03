@@ -28,6 +28,12 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 				'kodely-image-gallery2'         => 'tm-ele-image-gallery2',
 				'kodely-features-block'         => 'tm-ele-features-block',
 				'kodely-accordion'              => 'tm-ele-accordion',
+				'kodely-section-title'          => 'tm-ele-section-title',
+				'kodely-text-editor'            => 'tm-ele-text-editor',
+				'kodely-text-editor-advanced'   => 'tm-ele-text-editor-advanced',
+				'kodely-counter-block'          => 'tm-ele-counter-block',
+				'kodely-working-block'          => 'tm-ele-working-block',
+				'kodely-funfact-counter'        => 'tm-ele-funfact-counter',
 			);
 		}
 
