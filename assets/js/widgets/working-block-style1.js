@@ -2,6 +2,9 @@
     "use strict";
 
     var WidgetWorkingBlockHandler = function ($scope) {
+        if (!$scope || typeof $scope.find !== "function") {
+            return;
+        }
         var $swiper_wrapper = $scope.find(".tm-swiper-container");
         if ($swiper_wrapper.length === 0) return;
 

@@ -54,26 +54,31 @@
     }
 
     var WidgetFunfactAnimateNumberHandler = function($scope) {
-        var $animate_number = $scope.find('.animate-number');
-        if (!$animate_number.length) {
-            $animate_number = $('.animate-number');
+        if (!$scope || typeof $scope.find !== 'function') {
+            return;
         }
+        var $animate_number = $scope.find('.animate-number');
         $animate_number.each(function() {
             animateWhenVisible($(this));
         });
     };
 
     $(window).on('elementor/frontend/init', function() {
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-funfact-counter', WidgetFunfactAnimateNumberHandler);
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-counter-block', WidgetFunfactAnimateNumberHandler, 'default');
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-counter-block', WidgetFunfactAnimateNumberHandler, 'skin-style1');
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-counter-block', WidgetFunfactAnimateNumberHandler, 'skin-style2');
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-counter-block', WidgetFunfactAnimateNumberHandler, 'skin-style3');
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-counter-block', WidgetFunfactAnimateNumberHandler, 'skin-style4');
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-counter-block', WidgetFunfactAnimateNumberHandler, 'skin-style5');
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-counter-block', WidgetFunfactAnimateNumberHandler, 'skin-style6');
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-counter-block', WidgetFunfactAnimateNumberHandler, 'skin-style7');
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-counter-block', WidgetFunfactAnimateNumberHandler, 'skin-style8');
-        elementorFrontend.elementsHandler.attachHandler('tm-ele-counter-block', WidgetFunfactAnimateNumberHandler, 'skin-style9');
+        var hooks = [
+            'tm-ele-funfact-counter.default',
+            'tm-ele-counter-block.default',
+            'tm-ele-counter-block.skin-style1',
+            'tm-ele-counter-block.skin-style2',
+            'tm-ele-counter-block.skin-style3',
+            'tm-ele-counter-block.skin-style4',
+            'tm-ele-counter-block.skin-style5',
+            'tm-ele-counter-block.skin-style6',
+            'tm-ele-counter-block.skin-style7',
+            'tm-ele-counter-block.skin-style8',
+            'tm-ele-counter-block.skin-style9'
+        ];
+        hooks.forEach(function(hook) {
+            elementorFrontend.hooks.addAction('frontend/element_ready/' + hook, WidgetFunfactAnimateNumberHandler);
+        });
     });
 })(jQuery);

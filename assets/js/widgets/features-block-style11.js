@@ -33,10 +33,9 @@
 
   //elementor front start
   $(window).on("elementor/frontend/init", function () {
-    elementorFrontend.elementsHandler.attachHandler(
-      "tm-ele-features-block",
+    elementorFrontend.hooks.addAction(
+      "frontend/element_ready/tm-ele-features-block.skin-style11",
       WidgetFeaturesBlockBgImg,
-      "skin-style11",
     );
   });
 })(jQuery);

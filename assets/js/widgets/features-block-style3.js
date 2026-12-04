@@ -24,6 +24,6 @@
 
   //elementor front start
   $(window).on("elementor/frontend/init", function () {
-      elementorFrontend.elementsHandler.attachHandler( 'tm-ele-features-block', WidgetFeaturesBlockHandler, 'skin-style3' );
+      elementorFrontend.hooks.addAction( 'frontend/element_ready/tm-ele-features-block.skin-style3', WidgetFeaturesBlockHandler );
   });
 })(jQuery);
