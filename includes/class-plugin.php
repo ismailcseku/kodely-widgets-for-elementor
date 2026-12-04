@@ -168,7 +168,7 @@ if ( ! class_exists( 'Kodely_Widgets_Plugin' ) ) {
 				'funfact-animate-number',
 				KODELY_WIDGETS_ASSETS_URI . '/js/widgets/funfact-animate-number.js',
 				array( 'jquery', 'jquery-animatenumbers' ),
-				$ver,
+				filemtime( KODELY_WIDGETS_ABS_PATH . 'assets/js/widgets/funfact-animate-number.js' ),
 				true
 			);
 			wp_register_script(

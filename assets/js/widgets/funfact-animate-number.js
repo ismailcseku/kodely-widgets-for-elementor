@@ -30,6 +30,13 @@
             }, delay);
         };
 
+        var rect = $el[0].getBoundingClientRect();
+        var viewHeight = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.width > 0 && rect.bottom > 0 && rect.top < viewHeight) {
+            run();
+            return;
+        }
+
         if ('IntersectionObserver' in window) {
             var observer = new IntersectionObserver(function(entries) {
                 entries.forEach(function(entry) {
@@ -54,10 +61,10 @@
     }
 
     var WidgetFunfactAnimateNumberHandler = function($scope) {
-        if (!$scope || typeof $scope.find !== 'function') {
-            return;
+        var $animate_number = ($scope && typeof $scope.find === 'function') ? $scope.find('.animate-number') : $();
+        if (!$animate_number.length) {
+            $animate_number = $('.animate-number');
         }
-        var $animate_number = $scope.find('.animate-number');
         $animate_number.each(function() {
             animateWhenVisible($(this));
         });

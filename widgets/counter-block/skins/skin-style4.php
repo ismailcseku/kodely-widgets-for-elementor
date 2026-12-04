@@ -166,7 +166,7 @@ class Skin_Style4 extends Elementor_Skin_Base {
 		$settings['title_classes'] = $title_classes;
 
 		wp_register_script( 'jquery-animatenumbers', KODELY_WIDGETS_ASSETS_URI . '/js/plugins/jquery.animatenumbers.min.js', array( 'jquery' ), KODELY_WIDGETS_VERSION, true );
-		wp_register_script( 'funfact-animate-number', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/funfact-animate-number.js', array( 'jquery' ), KODELY_WIDGETS_VERSION, true );
+		wp_register_script( 'funfact-animate-number', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/funfact-animate-number.js', array( 'jquery', 'jquery-animatenumbers' ), filemtime( KODELY_WIDGETS_ABS_PATH . 'assets/js/widgets/funfact-animate-number.js' ), true );
 		wp_enqueue_script( 'jquery-animatenumbers' );
 		wp_enqueue_script( 'funfact-animate-number' );
 		$settings['settings'] = $settings;
