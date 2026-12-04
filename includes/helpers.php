@@ -687,6 +687,37 @@ if(!function_exists('kodely_widgets_get_shortcode_snippet')) {
 
 
 
+if ( ! function_exists( 'kodely_widgets_get_wpcf7_list' ) ) {
+	/**
+	 * Contact Form 7 forms for the widget control.
+	 *
+	 * @return array<int,string>
+	 */
+	function kodely_widgets_get_wpcf7_list() {
+		$options = array(
+			0 => esc_html__( 'Select a Contact Form', 'kodely-widgets-for-elementor' ),
+		);
+		if ( ! function_exists( 'wpcf7' ) ) {
+			return $options;
+		}
+		$forms = get_posts(
+			array(
+				'post_type'      => 'wpcf7_contact_form',
+				'posts_per_page' => 100,
+				'post_status'    => 'publish',
+			)
+		);
+		if ( empty( $forms ) ) {
+			$options[0] = esc_html__( 'Create a Form First', 'kodely-widgets-for-elementor' );
+			return $options;
+		}
+		foreach ( $forms as $form ) {
+			$options[ $form->ID ] = $form->post_title;
+		}
+		return $options;
+	}
+}
+
 if(!function_exists('kodely_widgets_isotope_gutter_list_elementor')) {
 	/**
 	 * Masorny Gutter list Elementor

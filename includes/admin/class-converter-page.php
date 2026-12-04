@@ -66,6 +66,13 @@ if ( ! class_exists( 'Kodely_Widgets_Converter_Page' ) ) {
 				$template = isset( $result['template_id'] ) ? (int) $result['template_id'] : 0;
 			}
 
+			$convert_error = get_transient( 'kodely_widgets_convert_error_' . get_current_user_id() );
+			if ( is_string( $convert_error ) && '' !== $convert_error ) {
+				delete_transient( 'kodely_widgets_convert_error_' . get_current_user_id() );
+			} else {
+				$convert_error = '';
+			}
+
 			$supported = Kodely_Widgets_Layout_Converter::supported_widget_types();
 			$tm_types  = array_values( array_filter( $supported, function ( $t ) {
 				return 0 === strpos( $t, 'tm-ele-' );
@@ -86,6 +93,12 @@ if ( ! class_exists( 'Kodely_Widgets_Converter_Page' ) ) {
 					</ol>
 					<p><strong><?php echo esc_html__( 'Supported Kodely widgets right now:', 'kodely-widgets-for-elementor' ); ?></strong> <?php echo esc_html( implode( ', ', $tm_types ) ); ?></p>
 				</div>
+
+				<?php if ( '' !== $convert_error ) : ?>
+					<div class="notice notice-error" style="max-width:960px;">
+						<p><?php echo esc_html( $convert_error ); ?></p>
+					</div>
+				<?php endif; ?>
 
 				<?php if ( is_array( $report ) ) : ?>
 					<div class="notice notice-success" style="max-width:960px;">
@@ -246,6 +259,21 @@ if ( ! class_exists( 'Kodely_Widgets_Converter_Page' ) ) {
 			return '';
 		}
 
+		/**
+		 * Send the user back to the converter with an error notice.
+		 *
+		 * @param string $message Error text.
+		 */
+		private static function redirect_with_error( $message ) {
+			set_transient(
+				'kodely_widgets_convert_error_' . get_current_user_id(),
+				sanitize_text_field( $message ),
+				MINUTE_IN_SECONDS
+			);
+			wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG ) );
+			exit;
+		}
+
 		public static function handle_convert() {
 			if ( ! current_user_can( 'manage_options' ) ) {
 				wp_die( esc_html__( 'Forbidden', 'kodely-widgets-for-elementor' ) );
@@ -253,15 +281,28 @@ if ( ! class_exists( 'Kodely_Widgets_Converter_Page' ) ) {
 			check_admin_referer( 'kodely_widgets_convert_layout' );
 
 			$raw = '';
-			if ( ! empty( $_FILES['kodely_json_file']['tmp_name'] ) ) {
-				$tmp = sanitize_text_field( wp_unslash( $_FILES['kodely_json_file']['tmp_name'] ) );
-				$size = isset( $_FILES['kodely_json_file']['size'] ) ? absint( $_FILES['kodely_json_file']['size'] ) : 0;
-				if ( is_uploaded_file( $tmp ) && $size > 0 && $size <= 5 * MB_IN_BYTES ) {
-					// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-					$raw = self::sanitize_layout_json( (string) file_get_contents( $tmp ) );
+			$upload_error = '';
+			if ( isset( $_FILES['kodely_json_file'] ) && is_array( $_FILES['kodely_json_file'] ) ) {
+				$file_error = isset( $_FILES['kodely_json_file']['error'] ) ? absint( $_FILES['kodely_json_file']['error'] ) : UPLOAD_ERR_NO_FILE;
+				if ( UPLOAD_ERR_NO_FILE !== $file_error ) {
+					$max = (int) wp_max_upload_size();
+					// Do not unslash the temp path. On Windows that removes the backslashes and the upload is rejected.
+					$tmp = isset( $_FILES['kodely_json_file']['tmp_name'] ) ? sanitize_text_field( $_FILES['kodely_json_file']['tmp_name'] ) : '';
+					$size = isset( $_FILES['kodely_json_file']['size'] ) ? absint( $_FILES['kodely_json_file']['size'] ) : 0;
+					if ( UPLOAD_ERR_OK !== $file_error || ! is_uploaded_file( $tmp ) ) {
+						$upload_error = __( 'The JSON file could not be uploaded. Choose the file again.', 'kodely-widgets-for-elementor' );
+					} elseif ( $size <= 0 || $size > $max ) {
+						$upload_error = __( 'The JSON file is larger than the upload limit.', 'kodely-widgets-for-elementor' );
+					} else {
+						// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+						$raw = self::sanitize_layout_json( (string) file_get_contents( $tmp ) );
+						if ( '' === trim( $raw ) ) {
+							$upload_error = __( 'The uploaded file did not contain JSON.', 'kodely-widgets-for-elementor' );
+						}
+					}
 				}
 			}
-			if ( '' === $raw && isset( $_POST['kodely_json'] ) && is_string( $_POST['kodely_json'] ) ) {
+			if ( '' === $raw && '' === $upload_error && isset( $_POST['kodely_json'] ) && is_string( $_POST['kodely_json'] ) ) {
 				$raw = filter_var(
 					wp_unslash( $_POST['kodely_json'] ),
 					FILTER_CALLBACK,
@@ -274,10 +315,13 @@ if ( ! class_exists( 'Kodely_Widgets_Converter_Page' ) ) {
 				}
 			}
 			$raw = trim( $raw );
+			if ( '' !== $upload_error ) {
+				self::redirect_with_error( $upload_error );
+			}
 
 			$document = Kodely_Widgets_Layout_Converter::decode( $raw );
 			if ( is_wp_error( $document ) ) {
-				wp_die( esc_html( $document->get_error_message() ) );
+				self::redirect_with_error( $document->get_error_message() );
 			}
 
 			$mode = isset( $_POST['unsupported_mode'] ) ? sanitize_key( wp_unslash( $_POST['unsupported_mode'] ) ) : 'html';

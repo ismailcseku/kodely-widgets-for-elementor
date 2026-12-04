@@ -245,6 +245,67 @@ return array(
 		),
 	),
 
+	'pricing-block' => array(
+		'label' => esc_html__( 'Pricing Block', 'kodely-widgets-for-elementor' ),
+		'skins' => array(
+			'skin-style1' => array(
+				'label'   => esc_html__( 'Skin Style1', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\PricingBlock\\Skins\\Skin_Style1',
+				'file'    => 'widgets/pricing-block/skins/skin-style1.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/pricing-block/skin-style1.svg',
+			),
+			'skin-style2' => array(
+				'label'   => esc_html__( 'Skin Style2', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\PricingBlock\\Skins\\Skin_Style2',
+				'file'    => 'widgets/pricing-block/skins/skin-style2.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/pricing-block/skin-style2.svg',
+			),
+			'skin-style3' => array(
+				'label'   => esc_html__( 'Skin Style3', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\PricingBlock\\Skins\\Skin_Style3',
+				'file'    => 'widgets/pricing-block/skins/skin-style3.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/pricing-block/skin-style3.svg',
+			),
+		),
+	),
+
+	'pricing-plan' => array(
+		'label' => esc_html__( 'Pricing Plan', 'kodely-widgets-for-elementor' ),
+		'skins' => array(
+			'skin-style1' => array(
+				'label'   => esc_html__( 'Skin Pricing Style1', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\PricingPlan\\Skins\\Skin_Pricing_Style1',
+				'file'    => 'widgets/pricing-plan/skins/skin-style1.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/pricing-plan/skin-style1.svg',
+			),
+			'skin-style2' => array(
+				'label'   => esc_html__( 'Skin Pricing Style2', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\PricingPlan\\Skins\\Skin_Pricing_Style2',
+				'file'    => 'widgets/pricing-plan/skins/skin-style2.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/pricing-plan/skin-style2.svg',
+			),
+			'skin-style3' => array(
+				'label'   => esc_html__( 'Skin Pricing Style3', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\PricingPlan\\Skins\\Skin_Pricing_Style3',
+				'file'    => 'widgets/pricing-plan/skins/skin-style3.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/pricing-plan/skin-style3.svg',
+			),
+			'skin-style4' => array(
+				'label'   => esc_html__( 'Skin Pricing Style4', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\PricingPlan\\Skins\\Skin_Pricing_Style4',
+				'file'    => 'widgets/pricing-plan/skins/skin-style4.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/pricing-plan/skin-style4.svg',
+			),
+		),
+	),
+
 	'service-block' => array(
 		'label' => esc_html__( 'Service Block', 'kodely-widgets-for-elementor' ),
 		'skins' => array(
@@ -693,6 +754,47 @@ return array(
 				'file'    => 'widgets/testimonial-block/skins/skin-style9.php',
 				'default' => true,
 				'preview' => 'assets/images/skins/testimonial-block/skin-style9.svg',
+			),
+		),
+	),
+
+	'theme-button' => array(
+		'label' => esc_html__( 'Theme Button', 'kodely-widgets-for-elementor' ),
+		'skins' => array(
+			'skin-style1' => array(
+				'label'   => esc_html__( 'Theme Button Style1', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\ThemeButton\\Skins\\Skin_Style1',
+				'file'    => 'widgets/theme-button/skins/skin-style1.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/theme-button/skin-style1.svg',
+			),
+			'skin-style2' => array(
+				'label'   => esc_html__( 'Theme Button Style2', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\ThemeButton\\Skins\\Skin_Style2',
+				'file'    => 'widgets/theme-button/skins/skin-style2.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/theme-button/skin-style2.svg',
+			),
+			'skin-style3' => array(
+				'label'   => esc_html__( 'Theme Button Style3', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\ThemeButton\\Skins\\Skin_Style3',
+				'file'    => 'widgets/theme-button/skins/skin-style3.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/theme-button/skin-style3.svg',
+			),
+			'skin-style4' => array(
+				'label'   => esc_html__( 'Theme Button Style4', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\ThemeButton\\Skins\\Skin_Style4',
+				'file'    => 'widgets/theme-button/skins/skin-style4.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/theme-button/skin-style4.svg',
+			),
+			'skin-style5' => array(
+				'label'   => esc_html__( 'Theme Button Style5', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\ThemeButton\\Skins\\Skin_Style5',
+				'file'    => 'widgets/theme-button/skins/skin-style5.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/theme-button/skin-style5.svg',
 			),
 		),
 	),

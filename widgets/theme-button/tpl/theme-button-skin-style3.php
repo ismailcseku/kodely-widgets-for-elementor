@@ -1,0 +1,30 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+return static function ( array $kodely_widgets_for_elementor_template_args ) {
+	if ( $kodely_widgets_for_elementor_template_args ) {
+		extract( $kodely_widgets_for_elementor_template_args, EXTR_SKIP );
+	}
+?>
+<?php $settings['settings'] = $settings;?>
+<a  href="<?php echo esc_url( $button['url'] ); ?>"
+		<?php if ( ! empty( $link['is_external'] ) ) : ?> target="_blank"<?php endif; ?>
+		<?php if ( ! empty( $link['nofollow'] ) ) : ?> rel="nofollow"<?php endif; ?>
+		class="theme-btn btn-style3">
+
+  <span class="icon">
+		<?php if( ! empty( $button_icon['value'] ) ) { ?>
+		  <?php \Elementor\Icons_Manager::render_icon( $button_icon ); ?>
+		  <?php \Elementor\Icons_Manager::render_icon( $button_icon ); ?>
+		<?php }?>
+  </span>
+  <span class="btn-title">
+		<?php
+			if( !empty( $button_text ) ) {
+				echo esc_html( $button_text );
+			}
+		?>
+  </span>
+</a><?php
+};

@@ -53,12 +53,32 @@ return ( static function () {
 				'class'  => $ns . 'WorkingBlock\\TM_Elementor_WorkingBlock',
 				'folder' => 'widgets/working-block',
 			),
+			'pricing-block' => array(
+				'label'  => esc_html__( 'Pricing Block', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'PricingBlock\\TM_Elementor_PricingBlock',
+				'folder' => 'widgets/pricing-block',
+			),
+			'pricing-plan' => array(
+				'label'  => esc_html__( 'Pricing Plan', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'PricingPlan\\TM_Elementor_Pricing_Plan',
+				'folder' => 'widgets/pricing-plan',
+			),
+			'theme-button' => array(
+				'label'  => esc_html__( 'Theme Button', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'ThemeButton\\TM_Elementor_Theme_Button',
+				'folder' => 'widgets/theme-button',
+			),
+			'swiper-carousel-arrow' => array(
+				'label'  => esc_html__( 'Swiper Carousel Arrow', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_Swiper_Carousel_Arrow',
+				'folder' => 'widgets/swiper-carousel-arrow',
+			),
 		),
 	),
 
 	'core' => array(
 		'label'       => esc_html__( 'Core Widgets', 'kodely-widgets-for-elementor' ),
-		'description' => esc_html__( 'Accordion, section titles, text editors, and counters.', 'kodely-widgets-for-elementor' ),
+		'description' => esc_html__( 'Accordion, titles, text, lists, forms, and animated layers.', 'kodely-widgets-for-elementor' ),
 		'widgets'     => array(
 			'accordion' => array(
 				'label'  => esc_html__( 'Accordion', 'kodely-widgets-for-elementor' ),
@@ -84,6 +104,21 @@ return ( static function () {
 				'label'  => esc_html__( 'Funfact Counter', 'kodely-widgets-for-elementor' ),
 				'class'  => $ns . 'TM_Elementor_Funfact_Counter',
 				'folder' => 'widgets/funfact-counter',
+			),
+			'animated-layers' => array(
+				'label'  => esc_html__( 'Animated Layers', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_Animated_Layers',
+				'folder' => 'widgets/animated-layers',
+			),
+			'contact-form-7' => array(
+				'label'  => esc_html__( 'Contact Form 7', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_Contact_Form_7',
+				'folder' => 'widgets/contact-form-7',
+			),
+			'list' => array(
+				'label'  => esc_html__( 'List', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_List',
+				'folder' => 'widgets/list',
 			),
 		),
 	),

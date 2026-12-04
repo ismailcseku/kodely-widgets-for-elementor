@@ -34,6 +34,13 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 				'kodely-counter-block'          => 'tm-ele-counter-block',
 				'kodely-working-block'          => 'tm-ele-working-block',
 				'kodely-funfact-counter'        => 'tm-ele-funfact-counter',
+				'kodely-pricing-block'          => 'tm-ele-pricing-block',
+				'kodely-pricing-plan'           => 'tm-ele-pricing-plan',
+				'kodely-theme-button'           => 'tm-ele-theme-button',
+				'kodely-swiper-carousel-arrow'  => 'tm-ele-swiper-carousel-arrow',
+				'kodely-animated-layers'        => 'tm-ele-animated-layers',
+				'kodely-contact-form-7'         => 'tm-ele-contact-form-7',
+				'kodely-list'                   => 'tm-ele-list',
 			);
 		}
 

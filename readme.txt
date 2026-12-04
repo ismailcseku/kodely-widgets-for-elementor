@@ -8,7 +8,7 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Extra Elementor widgets for teams, services, galleries, testimonials, features, accordions, titles, and text.
+Extra Elementor widgets for teams, services, galleries, testimonials, features, pricing, lists, and forms.
 
 == Description ==
 
@@ -30,12 +30,22 @@ Widgets included:
 * Counter Block
 * Working Process Block
 * Funfact Counter
+* Theme Button
+* List
+* Animated Layers
+* Swiper Carousel Arrow
+* Pricing Block
+* Pricing Plan
+* Contact Form 7
+
+The Contact Form 7 widget displays a form created in the Contact Form 7 plugin. Install and activate Contact Form 7, then choose one of its forms in the widget. This plugin does not send the form itself.
 
 Third-party libraries included with this plugin:
 
 * LightGallery 1.6.10, GPLv3, for the image gallery lightbox.
 * Isotope 3.0.6 (https://isotope.metafizzy.co) by Metafizzy, GPLv3, for grid and masonry layouts.
 * Swiper 14.5.0, MIT, for carousels.
+* Magnific Popup 1.1.0 (http://dimsemenov.com/plugins/magnific-popup/) by Dmitry Semenov, MIT, for the animated-layer video popup.
 
 Saved Elementor sections that use these widgets can be copied between sites. **Kodely Widgets → Layout Converter** turns exported Elementor JSON into a layout this plugin can import. Widgets this plugin does not include are replaced or removed.
 
@@ -66,6 +76,10 @@ Privacy: https://vimeo.com/privacy
 = Does this plugin require a theme? =
 
 No. It runs with Elementor on any theme.
+
+= Does the contact form widget work by itself? =
+
+No. Install and activate Contact Form 7, create a form, then select that form in the Contact Form 7 widget.
 
 == Changelog ==
 
