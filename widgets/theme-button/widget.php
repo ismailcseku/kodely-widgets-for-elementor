@@ -153,19 +153,14 @@ class TM_Elementor_Theme_Button extends Widget_Base {
 				'separator' => 'before',
 				'fa4compatibility' => 'icon',
 				'default' => [
-					'value' => 'fas fa-chevron-right',
-					'library' => 'fa-solid',
+					'value' => 'ei ei-arrow-right',
+					'library' => 'kodely-icons',
 				],
 				'recommended' => [
-					'fa-solid' => [
+					'kodely-icons' => [
+						'arrow-right',
+						'arrow-left',
 						'chevron-right',
-						'angle-right',
-						'angle-double-right',
-						'caret-right',
-						'caret-square-right',
-					],
-					'fa-regular' => [
-						'caret-square-right',
 					],
 				],
 				'label_block' => false,

@@ -26,11 +26,11 @@ foreach (  $settings['features_list'] as $item ) {
 		<?php
 
 			if( $item['disable_item'] == 'yes' ) {
-				\Elementor\Icons_Manager::render_icon( $settings['features_list_noaction_icon'], [ 'aria-hidden' => 'true', 'class' => 'icon' ] );
+				kodely_widgets_render_icon( $settings['features_list_noaction_icon'], [ 'aria-hidden' => 'true', 'class' => 'icon' ] );
 			} else if( $item['line_through'] == 'yes' ) {
-				\Elementor\Icons_Manager::render_icon( $settings['features_list_line_through_icon'], [ 'aria-hidden' => 'true', 'class' => 'icon' ] );
+				kodely_widgets_render_icon( $settings['features_list_line_through_icon'], [ 'aria-hidden' => 'true', 'class' => 'icon' ] );
 			} else {
-				\Elementor\Icons_Manager::render_icon( $settings['features_list_icon'], [ 'aria-hidden' => 'true', 'class' => 'icon' ] );
+				kodely_widgets_render_icon( $settings['features_list_icon'], [ 'aria-hidden' => 'true', 'class' => 'icon' ] );
 			}
 		?>
 		<span>
@@ -49,7 +49,7 @@ foreach (  $settings['features_list'] as $item ) {
 			);
 		?>
 		</span>
-		<div class="has-tooltip" data-toggle="tooltip" title="<?php echo esc_attr($item['tooltip_text']); ?>"><i class="fas fa-info-circle tooltip-icon"></i></div>
+		<div class="has-tooltip" data-toggle="tooltip" title="<?php echo esc_attr($item['tooltip_text']); ?>"><i class="ei ei-info tooltip-icon"></i></div>
 	</li>
 <?php } ?>
 </ul><?php

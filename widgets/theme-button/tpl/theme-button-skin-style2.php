@@ -15,7 +15,7 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 
   <span class="theme-btn-arrow-left">
 		<?php if( ! empty( $button_icon['value'] ) ) { ?>
-		  <?php \Elementor\Icons_Manager::render_icon( $button_icon ); ?>
+		  <?php kodely_widgets_render_icon( $button_icon ); ?>
 		<?php }?>
   </span>
   <span class="theme-btn">
@@ -27,7 +27,7 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
   </span>
   <span class="theme-btn-arrow-right">
 		<?php if( ! empty( $button_icon['value'] ) ) { ?>
-		  <?php \Elementor\Icons_Manager::render_icon( $button_icon ); ?>
+		  <?php kodely_widgets_render_icon( $button_icon ); ?>
 		<?php }?>
   </span>
 </a><?php

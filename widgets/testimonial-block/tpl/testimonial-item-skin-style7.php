@@ -22,7 +22,7 @@ $video_url = !empty($testimonial_item['video_url']) ? $testimonial_item['video_u
 	<div class="content-box">
 	  <div class="logo">
 		<?php if( !empty( $settings['icon'] ) && !empty( $settings['icon']['value'] ) ) : ?>
-			<?php \Elementor\Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+			<?php kodely_widgets_render_icon( $settings['icon'], [ 'aria-hidden' => 'true' ] ); ?>
 		<?php else : ?>
 			<i class="fa-classic fa-solid fa-quote-left"></i>
 		<?php endif; ?>
@@ -59,7 +59,7 @@ $video_url = !empty($testimonial_item['video_url']) ? $testimonial_item['video_u
 
 	  if( !empty( $video_url_value ) ) :
 	  ?>
-		<a href="<?php echo esc_url( $video_url_value ); ?>" data-lightbox="iframe" class="video-btn playbtnanim"<?php if ( $target ) { echo ' target="_blank"'; } ?><?php if ( $nofollow ) { echo ' rel="nofollow"'; } ?>><i class="fa-sharp fa fa-play"></i></a>
+		<a href="<?php echo esc_url( $video_url_value ); ?>" data-lightbox="iframe" class="video-btn playbtnanim"<?php if ( $target ) { echo ' target="_blank"'; } ?><?php if ( $nofollow ) { echo ' rel="nofollow"'; } ?>><i class="ei ei-play"></i></a>
 	  <?php endif; ?>
 	</figure>
   </div>

@@ -29,7 +29,7 @@ $testimonial_item['title_tag'] = $title_tag;
   </div>
   <div class="content">
     <div class="quote-icon">
-      <?php \Elementor\Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' , 'class' => 'icon' ] ); ?>
+      <?php kodely_widgets_render_icon( $settings['icon'], [ 'aria-hidden' => 'true' , 'class' => 'icon' ] ); ?>
 			<div class="test-triangle"></div>
     </div>
     <?php kodely_widgets_get_shortcode_template_part( 'part-star-rating', null, 'testimonial-block/tpl', $testimonial_item, false );?>

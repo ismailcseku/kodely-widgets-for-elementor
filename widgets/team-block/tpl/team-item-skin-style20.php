@@ -23,7 +23,7 @@ $url = ($feature_link && $feature_link['url']) ? $feature_link['url'] : '';
       <?php kodely_widgets_get_shortcode_template_part( 'part-subtitle', null, 'team-block/tpl', $team_item, false );?>
 		</div>
 		<a href="<?php echo esc_url($feature_link['url']); ?>" class="arrow-icon">
-			<i class="fa fa-arrow-right"></i>
+			<i class="ei ei-arrow-right"></i>
 		</a>
 	</div>
 	<div class="team-media image-wrap">

@@ -22,6 +22,54 @@ if ( ! function_exists( 'kodely_widgets_frontend_script_deps' ) ) {
 	}
 }
 
+if ( ! function_exists( 'kodely_widgets_prepare_icon' ) ) {
+	/**
+	 * Swap saved Flaticon and Linearicons classes for a bundled Kodely icon.
+	 *
+	 * @param array $icon Elementor icon control value.
+	 * @return array
+	 */
+	function kodely_widgets_prepare_icon( $icon ) {
+		if ( ! is_array( $icon ) || empty( $icon['value'] ) || ! is_string( $icon['value'] ) ) {
+			return $icon;
+		}
+		$kodely_widgets_value = trim( $icon['value'] );
+		if ( false === strpos( $kodely_widgets_value, 'flaticon-' ) && false === strpos( $kodely_widgets_value, 'lnr-icon-' ) ) {
+			return $icon;
+		}
+		$kodely_widgets_name = 'arrow-right';
+		if ( false !== strpos( $kodely_widgets_value, 'arrow-left' ) || false !== strpos( $kodely_widgets_value, 'left-arrow' ) ) {
+			$kodely_widgets_name = 'arrow-left';
+		} elseif ( false !== strpos( $kodely_widgets_value, 'plus' ) ) {
+			$kodely_widgets_name = 'plus';
+		} elseif ( false !== strpos( $kodely_widgets_value, 'play' ) ) {
+			$kodely_widgets_name = 'play';
+		} elseif ( false !== strpos( $kodely_widgets_value, 'info' ) ) {
+			$kodely_widgets_name = 'info';
+		}
+		return array(
+			'value'   => 'ei ei-' . $kodely_widgets_name,
+			'library' => 'kodely-icons',
+		);
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_render_icon' ) ) {
+	/**
+	 * Render an Elementor icon, mapping legacy icon fonts to Kodely Icons.
+	 *
+	 * @param array  $icon       Elementor icon control value.
+	 * @param array  $attributes Extra HTML attributes.
+	 * @param string $tag        Icon element tag.
+	 */
+	function kodely_widgets_render_icon( $icon, $attributes = array(), $tag = 'i' ) {
+		if ( ! is_array( $icon ) ) {
+			return;
+		}
+		\Elementor\Icons_Manager::render_icon( kodely_widgets_prepare_icon( $icon ), $attributes, $tag );
+	}
+}
+
 if ( ! function_exists('kodely_widgets_get_yes_no_select_array') ) {
 	/**
 	 * Returns array of yes no

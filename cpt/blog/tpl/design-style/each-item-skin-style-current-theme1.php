@@ -21,9 +21,9 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
     <?php endif; ?>
     <?php if ( $show_view_details_button == 'yes' ) : ?>
       <a href="<?php the_permalink();?>" class="read">
-        <span class="arrow-left"><i class="flaticon-common-right-arrow"></i></span>
+        <span class="arrow-left"><i class="ei ei-arrow-right"></i></span>
         <span class="btn-title"><?php echo esc_html( $view_details_button_text  ); ?></span>
-        <span class="arrow-right"><i class="flaticon-common-right-arrow"></i></span>
+        <span class="arrow-right"><i class="ei ei-arrow-right"></i></span>
       </a>
     <?php endif; ?>
   </div>

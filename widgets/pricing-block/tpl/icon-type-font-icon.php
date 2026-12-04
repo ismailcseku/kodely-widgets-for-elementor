@@ -8,6 +8,6 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 	}
 ?>
 <div class="pricing-icon">
-	<?php \Elementor\Icons_Manager::render_icon( $pricing_icon, [ 'aria-hidden' => 'true' ] ); ?>
+	<?php kodely_widgets_render_icon( $pricing_icon, [ 'aria-hidden' => 'true' ] ); ?>
 </div><?php
 };

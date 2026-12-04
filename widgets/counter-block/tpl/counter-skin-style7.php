@@ -22,7 +22,7 @@ if(isset($wow_animation_delay) && !empty($wow_animation_delay)) {
 <div class="counter-block-seven mascot-counter <?php echo esc_attr($animation);?>" data-wow-delay="<?php echo esc_attr($animation_delay);?>">
 	<div class="inner">
 		<div class="content">
-			<i class="icon lnr-icon-plus"></i>
+			<i class="icon ei ei-plus"></i>
 			<div class="count-box">
 				<?php if ( $show_counter == 'yes' ): ?>
 					<?php kodely_widgets_get_shortcode_template_part( 'counter', null, 'counter-block/tpl', $settings, false );?>

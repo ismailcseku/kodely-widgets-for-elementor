@@ -15,8 +15,8 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 
   <span class="icon">
 		<?php if( ! empty( $button_icon['value'] ) ) { ?>
-		  <?php \Elementor\Icons_Manager::render_icon( $button_icon ); ?>
-		  <?php \Elementor\Icons_Manager::render_icon( $button_icon ); ?>
+		  <?php kodely_widgets_render_icon( $button_icon ); ?>
+		  <?php kodely_widgets_render_icon( $button_icon ); ?>
 		<?php }?>
   </span>
   <span class="btn-title">

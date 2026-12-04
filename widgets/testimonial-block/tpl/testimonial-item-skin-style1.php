@@ -32,7 +32,7 @@ $testimonial_item['title_tag'] = $title_tag;
 		<?php if ( '' !== $kodely_widgets_icon_src ) : ?>
 			<img src="<?php echo esc_url( $kodely_widgets_icon_src ); ?>" alt="<?php echo esc_attr( $kodely_widgets_icon_alt ); ?>">
 		<?php elseif ( !empty( $settings['icon_type'] ) && $settings['icon_type'] == 'icon' && !empty( $settings['icon'] ) && !empty( $settings['icon']['value'] ) ) : ?>
-			<?php \Elementor\Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' , 'class' => 'icon' ] ); ?>
+			<?php kodely_widgets_render_icon( $settings['icon'], [ 'aria-hidden' => 'true' , 'class' => 'icon' ] ); ?>
 		<?php else : ?>
 			<img src="<?php echo esc_url( KODELY_WIDGETS_ASSETS_URI . '/images/icons/quote.png' ); ?>" alt="<?php esc_attr_e( 'Quote Icon', 'kodely-widgets-for-elementor' ); ?>">
 		<?php endif; ?>

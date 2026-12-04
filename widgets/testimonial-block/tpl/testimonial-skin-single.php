@@ -41,7 +41,7 @@ $settings['settings'] = $settings; ?>
 						<div class="testimonial-item testimonial-block-five swiper-slide">
 							<div class="info-box">
 							<div class="quote-icon">
-								<?php \Elementor\Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' , 'class' => 'icon' ] ); ?>
+								<?php kodely_widgets_render_icon( $settings['icon'], [ 'aria-hidden' => 'true' , 'class' => 'icon' ] ); ?>
 							</div>
 								<div class="author-text">
 									<?php kodely_widgets_get_shortcode_template_part( 'part-author-text', null, 'testimonial-block/tpl', $testimonial_item, false ); ?>
@@ -76,8 +76,8 @@ $settings['settings'] = $settings; ?>
 		<div class="swiper-pagination <?php if( $bullets !== 'yes' ) echo esc_attr( "d-none" ); ?>"></div>
 
 		<div class="tm-swiper-arrow tm-swiper-button-wrap <?php if( $arrow !== 'yes' ) echo esc_attr( "d-none" ); ?>">
-			<div class="tm-swiper-arrow tm-swiper-button-prev"><i class="lnr-icon-arrow-left"></i></div>
-			<div class="tm-swiper-arrow tm-swiper-button-next"><i class="lnr-icon-arrow-right"></i></div>
+			<div class="tm-swiper-arrow tm-swiper-button-prev"><i class="ei ei-arrow-left"></i></div>
+			<div class="tm-swiper-arrow tm-swiper-button-next"><i class="ei ei-arrow-right"></i></div>
 		</div>
 	</div>
 

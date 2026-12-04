@@ -36,7 +36,7 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 		<?php endif; ?>
 		<?php if ( $show_view_details_button == 'yes' ) : ?>
 			<a href="<?php the_permalink();?>" class="link-btn">
-				<?php echo esc_html( $view_details_button_text ); ?> <i class="fa fa-arrow-right"></i>
+				<?php echo esc_html( $view_details_button_text ); ?> <i class="ei ei-arrow-right"></i>
 			</a>
 		<?php endif; ?>
 	</div>

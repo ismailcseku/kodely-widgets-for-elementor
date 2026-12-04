@@ -13,6 +13,6 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 <?php } else {?>
 <div class="counter-icon">
 <?php }?>
-<?php \Elementor\Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+<?php kodely_widgets_render_icon( $settings['icon'], [ 'aria-hidden' => 'true' ] ); ?>
 </div><?php
 };

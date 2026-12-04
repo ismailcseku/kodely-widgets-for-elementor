@@ -18,7 +18,7 @@ $testimonial_item['title_tag'] = $title_tag;
 <div class="testimonial-block-style9">
   <div class="inner-box">
     <div class="icon-box">
-      <?php \Elementor\Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' , 'class' => 'icon' ] ); ?>
+      <?php kodely_widgets_render_icon( $settings['icon'], [ 'aria-hidden' => 'true' , 'class' => 'icon' ] ); ?>
     </div>
     <?php kodely_widgets_get_shortcode_template_part( 'part-title', null, 'testimonial-block/tpl', $testimonial_item, false );?>
     <?php kodely_widgets_get_shortcode_template_part( 'part-star-rating', null, 'testimonial-block/tpl', $testimonial_item, false );?>

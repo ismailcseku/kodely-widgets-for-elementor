@@ -31,7 +31,7 @@ $team_item['subtitle_tag'] = $subtitle_tag;
               </div>
               <?php if ( $show_view_details_button == 'yes' ) : ?>
                 <a href="<?php echo esc_url( $url );?>" class="arrow-icon">
-                  <i class="flaticon-common-right-arrow"></i>
+                  <i class="ei ei-arrow-right"></i>
                 </a>
               <?php endif; ?>
             </div>

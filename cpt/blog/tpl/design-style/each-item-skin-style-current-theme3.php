@@ -40,9 +40,9 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 
       <?php if ( $show_view_details_button == 'yes' ) : ?>
         <a href="<?php the_permalink();?>" class="theme-btn-main">
-          <span class="theme-btn-arrow-left"> <i class="lnr-icon-arrow-right1"></i></span>
+          <span class="theme-btn-arrow-left"> <i class="ei ei-arrow-right"></i></span>
           <span class="btn-title"><?php echo esc_html( $view_details_button_text  ); ?></span>
-          <span class="theme-btn-arrow-right"><i class="lnr-icon-arrow-right1"></i></span>
+          <span class="theme-btn-arrow-right"><i class="ei ei-arrow-right"></i></span>
         </a>
       <?php endif; ?>
     </div>

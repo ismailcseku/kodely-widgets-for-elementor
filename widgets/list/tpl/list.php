@@ -22,9 +22,9 @@ foreach (  $list as $item ) {
 	?>
 	<li class="<?php echo esc_attr(implode(' ', $feature_classes)); ?>">
 		<?php if( isset($item['list_icon_individual']['value']) && !empty($item['list_icon_individual']['value']) ) { ?>
-		<?php \Elementor\Icons_Manager::render_icon( $item['list_icon_individual'], [ 'aria-hidden' => 'true' ] ); ?>
+		<?php kodely_widgets_render_icon( $item['list_icon_individual'], [ 'aria-hidden' => 'true' ] ); ?>
 		<?php }else{ ?>
-		<?php \Elementor\Icons_Manager::render_icon( $list_icon, [ 'aria-hidden' => 'true' ] ); ?>
+		<?php kodely_widgets_render_icon( $list_icon, [ 'aria-hidden' => 'true' ] ); ?>
 		<?php } ?>
 		<span>
 	<?php

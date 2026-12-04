@@ -21,7 +21,7 @@ $team_item['subtitle_tag'] = $subtitle_tag;
         <div class="social-icon">
           <?php kodely_widgets_get_shortcode_template_part( 'part-social-links', null, 'team-block/tpl', $team_item, false );?>
         </div>
-        <a href="<?php echo esc_url( $url );?>" class="arrow-icon"><i class="lnr-icon-arrow-right"></i></a>
+        <a href="<?php echo esc_url( $url );?>" class="arrow-icon"><i class="ei ei-arrow-right"></i></a>
       </div>
     </div>
     <div class="team-content">
