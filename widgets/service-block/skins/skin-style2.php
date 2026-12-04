@@ -32,7 +32,7 @@ class Skin_Style2 extends Elementor_Skin_Base {
 		wp_enqueue_script(
 			'tm-service-block-style2-script',
 			KODELY_WIDGETS_ASSETS_URI . '/js/widgets/service-block-style2.js',
-			array( 'jquery', 'elementor-frontend' ),
+			kodely_widgets_frontend_script_deps(),
 			KODELY_WIDGETS_VERSION,
 			true
 		);

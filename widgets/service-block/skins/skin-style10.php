@@ -33,7 +33,7 @@ class Skin_Style10 extends Elementor_Skin_Base {
 		wp_enqueue_script(
 			'tm-service-block-style10-script',
 			KODELY_WIDGETS_ASSETS_URI . '/js/widgets/service-block-style10.js',
-			array( 'jquery', 'elementor-frontend' ),
+			kodely_widgets_frontend_script_deps(),
 			file_exists( $style10_js ) ? (string) filemtime( $style10_js ) : KODELY_WIDGETS_VERSION,
 			true
 		);

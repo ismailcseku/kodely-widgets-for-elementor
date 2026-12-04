@@ -4,6 +4,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 use Elementor\Controls_Manager;
 
+if ( ! function_exists( 'kodely_widgets_frontend_script_deps' ) ) {
+	/**
+	 * Script dependencies for widget scripts that listen for Elementor's frontend init.
+	 *
+	 * The Elementor editor replaces the script queue and does not register elementor-frontend.
+	 * Listing that handle there makes WordPress skip the script and print a notice.
+	 *
+	 * @return string[]
+	 */
+	function kodely_widgets_frontend_script_deps() {
+		$kodely_widgets_deps = array( 'jquery' );
+		if ( wp_script_is( 'elementor-frontend', 'registered' ) ) {
+			$kodely_widgets_deps[] = 'elementor-frontend';
+		}
+		return $kodely_widgets_deps;
+	}
+}
+
 if ( ! function_exists('kodely_widgets_get_yes_no_select_array') ) {
 	/**
 	 * Returns array of yes no

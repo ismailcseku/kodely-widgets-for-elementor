@@ -16,11 +16,21 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
  * @since 1.0.0
  */
 class TM_Elementor_Section_Title extends Widget_Base {
-	public function __construct($data = [], $args = null) {
-		parent::__construct($data, $args);
-		$direction_suffix = is_rtl() ? '.rtl' : '';
-		wp_register_script( 'tm-section-title-split-text', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/section-title-split-text.js', array( 'jquery', 'gsap', 'gsap-scrolltrigger', 'gsap-splittext' ), KODELY_WIDGETS_VERSION, true );
-		wp_register_script( 'tm-section-title-text-reveal', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/section-title-text-reveal.js', array('jquery', 'gsap', 'gsap-scrolltrigger', 'gsap-splittext'), KODELY_WIDGETS_VERSION, true );
+	/**
+	 * Register the split-text scripts only when GSAP and its plugins are already registered.
+	 *
+	 * Listing those handles before they exist makes WordPress skip the script and print a notice.
+	 */
+	private function kodely_widgets_register_gsap_scripts() {
+		$kodely_widgets_gsap_deps = array( 'jquery' );
+		foreach ( array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext' ) as $kodely_widgets_gsap_handle ) {
+			if ( ! wp_script_is( $kodely_widgets_gsap_handle, 'registered' ) ) {
+				return;
+			}
+			$kodely_widgets_gsap_deps[] = $kodely_widgets_gsap_handle;
+		}
+		wp_register_script( 'tm-section-title-split-text', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/section-title-split-text.js', $kodely_widgets_gsap_deps, KODELY_WIDGETS_VERSION, true );
+		wp_register_script( 'tm-section-title-text-reveal', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/section-title-text-reveal.js', $kodely_widgets_gsap_deps, KODELY_WIDGETS_VERSION, true );
 	}
 
 	/**
@@ -96,7 +106,7 @@ class TM_Elementor_Section_Title extends Widget_Base {
 	 * @return array Widget scripts dependencies.
 	 */
 	public function get_script_depends() {
-		return [ 'kodely-widgets-for-elementor-js', 'tm-section-title-split-text' ];
+		return array( 'kodely-widgets-for-elementor-js' );
 	}
 
 	/**
@@ -1565,16 +1575,17 @@ class TM_Elementor_Section_Title extends Widget_Base {
 		$title_classes = array();
 		if( isset($settings['title_appear_animation']) && !empty($settings['title_appear_animation']) ) {
 			$title_classes[] = $settings['title_appear_animation'];
-			wp_enqueue_script( 'gsap' );
-			wp_enqueue_script( 'gsap-scrolltrigger' );
-			wp_enqueue_script( 'gsap-splittext' );
+			$this->kodely_widgets_register_gsap_scripts();
+			if ( wp_script_is( 'tm-section-title-split-text', 'registered' ) ) {
+				wp_enqueue_script( 'tm-section-title-split-text' );
+			}
 		}
 		if( isset($settings['enable_gsap_text_reveal']) && $settings['enable_gsap_text_reveal'] == 'yes' ) {
 			$title_classes[] = 'tm-text-reveal';
-			wp_enqueue_script( 'gsap' );
-			wp_enqueue_script( 'gsap-scrolltrigger' );
-			wp_enqueue_script( 'gsap-splittext' );
-			wp_enqueue_script( 'tm-section-title-text-reveal' );
+			$this->kodely_widgets_register_gsap_scripts();
+			if ( wp_script_is( 'tm-section-title-text-reveal', 'registered' ) ) {
+				wp_enqueue_script( 'tm-section-title-text-reveal' );
+			}
 		}
 		$settings['title_classes'] = $title_classes;
 
