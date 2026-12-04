@@ -4,7 +4,7 @@ Tags: elementor, addons, widgets, gallery, team
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,10 +86,18 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 
 == Changelog ==
 
+= 1.1.0 =
+* Added Section Title, Text Editor, Text Editor Advanced, Counter Block, Working Process Block, Funfact Counter, Theme Button, List, Animated Layers, Swiper Carousel Arrow, Pricing Block, Pricing Plan, Contact Form 7, Blog / News Grid, and Clients Logo.
+* Carousel arrows from the Swiper Carousel Arrow widget now control the carousel in the same container.
+* Icons that depended on fonts this plugin does not include now use the bundled Kodely icons.
+
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds more Elementor widgets, including pricing, blog, clients, and forms.
 
 = 1.0.0 =
 First release.

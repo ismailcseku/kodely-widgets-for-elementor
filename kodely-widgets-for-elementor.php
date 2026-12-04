@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Kodely Widgets for Elementor
  * Plugin URI:        https://wordpress.org/plugins/kodely-widgets-for-elementor/
- * Description:       Extra Elementor widgets for teams, services, galleries, testimonials, features, and accordions.
- * Version:           1.0.0
+ * Description:       Extra Elementor widgets for teams, services, galleries, testimonials, features, pricing, lists, and forms.
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KODELY_WIDGETS_VERSION', '1.0.0' );
+define( 'KODELY_WIDGETS_VERSION', '1.1.0' );
 define( 'KODELY_WIDGETS_FILE', __FILE__ );
 define( 'KODELY_WIDGETS_ABS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KODELY_WIDGETS_URI', plugin_dir_url( __FILE__ ) );
