@@ -16,12 +16,21 @@ $testimonial_item['title_tag'] = $title_tag;
 ?>
 <div class="testimonial-block testimonial-block-style1">
 	<div class="quote-icon">
-		<?php if ( !empty( $settings['icon_type'] ) && $settings['icon_type'] == 'image' && !empty( $settings['icon_image']['id'] ) ) : ?>
-			<?php
-			$image_alt = get_post_meta($settings['icon_image']['id'], '_wp_attachment_image_alt', TRUE);
-			$image = wp_get_attachment_image_src( $settings['icon_image']['id'], 'full' );
-			?>
-			<img src="<?php echo esc_url( $image[0] ); ?>" alt="<?php echo esc_html( $image_alt ); ?>">
+		<?php
+		$kodely_widgets_icon_src = '';
+		$kodely_widgets_icon_alt = '';
+		if ( ! empty( $settings['icon_type'] ) && 'image' === $settings['icon_type'] && ! empty( $settings['icon_image']['id'] ) ) {
+			$kodely_widgets_icon = wp_get_attachment_image_src( $settings['icon_image']['id'], 'full' );
+			if ( is_array( $kodely_widgets_icon ) && ! empty( $kodely_widgets_icon[0] ) ) {
+				$kodely_widgets_icon_src = $kodely_widgets_icon[0];
+				$kodely_widgets_icon_alt = (string) get_post_meta( $settings['icon_image']['id'], '_wp_attachment_image_alt', true );
+			} elseif ( ! empty( $settings['icon_image']['url'] ) ) {
+				$kodely_widgets_icon_src = $settings['icon_image']['url'];
+			}
+		}
+		?>
+		<?php if ( '' !== $kodely_widgets_icon_src ) : ?>
+			<img src="<?php echo esc_url( $kodely_widgets_icon_src ); ?>" alt="<?php echo esc_attr( $kodely_widgets_icon_alt ); ?>">
 		<?php elseif ( !empty( $settings['icon_type'] ) && $settings['icon_type'] == 'icon' && !empty( $settings['icon'] ) && !empty( $settings['icon']['value'] ) ) : ?>
 			<?php \Elementor\Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' , 'class' => 'icon' ] ); ?>
 		<?php else : ?>
