@@ -41,6 +41,8 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 				'kodely-animated-layers'        => 'tm-ele-animated-layers',
 				'kodely-contact-form-7'         => 'tm-ele-contact-form-7',
 				'kodely-list'                   => 'tm-ele-list',
+				'kodely-clients-logo'           => 'tm-ele-clients-logo',
+				'kodely-blog'                   => 'tm-ele-blog',
 			);
 		}
 

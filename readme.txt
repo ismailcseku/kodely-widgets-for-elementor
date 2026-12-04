@@ -37,6 +37,8 @@ Widgets included:
 * Pricing Block
 * Pricing Plan
 * Contact Form 7
+* Blog / News Grid
+* Clients Logo
 
 The Contact Form 7 widget displays a form created in the Contact Form 7 plugin. Install and activate Contact Form 7, then choose one of its forms in the widget. This plugin does not send the form itself.
 
@@ -46,6 +48,7 @@ Third-party libraries included with this plugin:
 * Isotope 3.0.6 (https://isotope.metafizzy.co) by Metafizzy, GPLv3, for grid and masonry layouts.
 * Swiper 14.5.0, MIT, for carousels.
 * Magnific Popup 1.1.0 (http://dimsemenov.com/plugins/magnific-popup/) by Dmitry Semenov, MIT, for the animated-layer video popup.
+* jQuery Parallax Scroll 1.0.0 (https://github.com/alumbo/jquery.parallax-scroll) by Illia Alumbo, MIT, for the blog floating layout.
 
 Saved Elementor sections that use these widgets can be copied between sites. **Kodely Widgets → Layout Converter** turns exported Elementor JSON into a layout this plugin can import. Widgets this plugin does not include are replaced or removed.
 

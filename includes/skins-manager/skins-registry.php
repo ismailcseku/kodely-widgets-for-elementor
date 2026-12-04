@@ -59,6 +59,54 @@ return array(
 		),
 	),
 
+	'blog' => array(
+		'label' => esc_html__( 'Blog', 'kodely-widgets-for-elementor' ),
+		'skins' => array(
+			'skin-style-current-theme1' => array(
+				'label'   => esc_html__( 'Style Current Theme1', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\Blog\\Skins\\Skin_Style_Current_Theme1',
+				'file'    => 'cpt/blog/skins/skin-style-current-theme1.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/blog/skin-style-current-theme1.svg',
+			),
+			'skin-style-current-theme2' => array(
+				'label'   => esc_html__( 'Style Current Theme2', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\Blog\\Skins\\Skin_Style_Current_Theme2',
+				'file'    => 'cpt/blog/skins/skin-style-current-theme2.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/blog/skin-style-current-theme2.svg',
+			),
+			'skin-style-current-theme3' => array(
+				'label'   => esc_html__( 'Style Current Theme3', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\Blog\\Skins\\Skin_Style_Current_Theme3',
+				'file'    => 'cpt/blog/skins/skin-style-current-theme3.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/blog/skin-style-current-theme3.svg',
+			),
+			'skin-style-current-theme4' => array(
+				'label'   => esc_html__( 'Style Current Theme4', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\Blog\\Skins\\Skin_Style_Current_Theme4',
+				'file'    => 'cpt/blog/skins/skin-style-current-theme4.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/blog/skin-style-current-theme4.svg',
+			),
+			'skin-style-current-theme5' => array(
+				'label'   => esc_html__( 'Style Current Theme5', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\Blog\\Skins\\Skin_Style_Current_Theme5',
+				'file'    => 'cpt/blog/skins/skin-style-current-theme5.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/blog/skin-style-current-theme5.svg',
+			),
+			'skin-vertical-list' => array(
+				'label'   => esc_html__( 'Style - Vertical List', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\Blog\\Skins\\Skin_Vertical_List',
+				'file'    => 'cpt/blog/skins/skin-vertical-list.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/blog/skin-vertical-list.svg',
+			),
+		),
+	),
+
 	'counter-block' => array(
 		'label' => esc_html__( 'Counter Block', 'kodely-widgets-for-elementor' ),
 		'skins' => array(

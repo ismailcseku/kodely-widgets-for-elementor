@@ -73,6 +73,16 @@ return ( static function () {
 				'class'  => $ns . 'TM_Elementor_Swiper_Carousel_Arrow',
 				'folder' => 'widgets/swiper-carousel-arrow',
 			),
+			'clients-logo' => array(
+				'label'  => esc_html__( 'Clients Logo', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_Clients_logo',
+				'folder' => 'widgets/clients-logo',
+			),
+			'blog' => array(
+				'label'  => esc_html__( 'Blog / News Grid', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'Blog\\TM_Elementor_Blog',
+				'folder' => 'cpt/blog',
+			),
 		),
 	),
 

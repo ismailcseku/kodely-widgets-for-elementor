@@ -1031,6 +1031,212 @@ if ( ! function_exists( 'kodely_widgets_wp_enqueue_script_lightgallery' ) ) {
 	}
 }
 
+if ( ! function_exists( 'kodely_widgets_get_post_thumbnail' ) ) {
+	/**
+	 * Print the current post thumbnail.
+	 *
+	 * @param string $post_format Unused. Kept for template compatibility.
+	 * @param string $img_size    Image size.
+	 */
+	function kodely_widgets_get_post_thumbnail( $post_format = '', $img_size = '' ) {
+		unset( $post_format );
+		if ( ! has_post_thumbnail() ) {
+			return;
+		}
+		$size = $img_size ? $img_size : 'medium_large';
+		echo wp_get_attachment_image( get_post_thumbnail_id(), $size );
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_get_post_thumbnail_img' ) ) {
+	/**
+	 * Print the current post thumbnail as an img tag.
+	 *
+	 * @param string $img_size    Image size. Templates may pass the post format here.
+	 * @param string $img_size_alt Image size when the first argument is a post format.
+	 */
+	function kodely_widgets_get_post_thumbnail_img( $img_size = '', $img_size_alt = '' ) {
+		if ( ! has_post_thumbnail() ) {
+			return;
+		}
+		$size = $img_size_alt ? $img_size_alt : $img_size;
+		if ( ! $size || ! is_string( $size ) ) {
+			$size = 'medium_large';
+		}
+		$image = wp_get_attachment_image_src( get_post_thumbnail_id(), $size );
+		if ( empty( $image[0] ) ) {
+			return;
+		}
+		echo '<img src="' . esc_url( $image[0] ) . '" width="' . esc_attr( $image[1] ) . '" height="' . esc_attr( $image[2] ) . '" alt="' . esc_attr( get_the_title() ) . '"/>';
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_posted_on' ) ) {
+	/**
+	 * Print the current post date.
+	 */
+	function kodely_widgets_posted_on() {
+		printf(
+			'<a href="%1$s" rel="bookmark"><time class="entry-date published updated" datetime="%2$s">%3$s</time></a>',
+			esc_url( get_permalink() ),
+			esc_attr( get_the_date( DATE_W3C ) ),
+			esc_html( get_the_date() )
+		);
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_posted_by' ) ) {
+	/**
+	 * Print the current post author.
+	 */
+	function kodely_widgets_posted_by() {
+		printf(
+			'<a href="%1$s">%2$s</a>',
+			esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
+			esc_html( get_the_author() )
+		);
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_get_comments_number' ) ) {
+	/**
+	 * Print the current post comment count.
+	 */
+	function kodely_widgets_get_comments_number() {
+		echo esc_html( get_comments_number_text() );
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_post_category' ) ) {
+	/**
+	 * Print the current post categories.
+	 */
+	function kodely_widgets_post_category() {
+		$kodely_widgets_categories = get_the_category_list( esc_html__( ', ', 'kodely-widgets-for-elementor' ) );
+		if ( $kodely_widgets_categories ) {
+			echo '<span class="categories-links">' . wp_kses(
+				$kodely_widgets_categories,
+				array(
+					'a' => array(
+						'href' => array(),
+						'rel'  => array(),
+					),
+				)
+			) . '</span>';
+		}
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_post_tag' ) ) {
+	/**
+	 * Print the current post tags.
+	 */
+	function kodely_widgets_post_tag() {
+		$kodely_widgets_tags = get_the_tag_list( '', esc_html__( ', ', 'kodely-widgets-for-elementor' ) );
+		if ( $kodely_widgets_tags ) {
+			echo '<span class="tags-links">' . wp_kses(
+				$kodely_widgets_tags,
+				array(
+					'a' => array(
+						'href' => array(),
+						'rel'  => array(),
+					),
+				)
+			) . '</span>';
+		}
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_post_shortcode_meta' ) ) {
+	/**
+	 * Print the post meta selected in the widget.
+	 *
+	 * @param string $post_meta_options Comma-separated meta keys.
+	 * @param array  $exclude           Meta keys to skip.
+	 */
+	function kodely_widgets_post_shortcode_meta( $post_meta_options = '', $exclude = array() ) {
+		if ( empty( $post_meta_options ) ) {
+			return;
+		}
+		$kodely_widgets_meta = array_diff( explode( ',', $post_meta_options ), (array) $exclude );
+		if ( empty( $kodely_widgets_meta ) ) {
+			return;
+		}
+		echo '<ul class="entry-meta list-inline">';
+		if ( in_array( 'show-post-date', $kodely_widgets_meta, true ) ) {
+			echo '<li class="list-inline-item posted-date">';
+			kodely_widgets_posted_on();
+			echo '</li>';
+		}
+		if ( in_array( 'show-post-by-author', $kodely_widgets_meta, true ) ) {
+			echo '<li class="list-inline-item author">';
+			kodely_widgets_posted_by();
+			echo '</li>';
+		}
+		if ( in_array( 'show-post-category', $kodely_widgets_meta, true ) ) {
+			echo '<li class="list-inline-item categories">';
+			kodely_widgets_post_category();
+			echo '</li>';
+		}
+		if ( in_array( 'show-post-comments-count', $kodely_widgets_meta, true ) ) {
+			echo '<li class="list-inline-item comments">';
+			kodely_widgets_get_comments_number();
+			echo '</li>';
+		}
+		if ( in_array( 'show-post-tag', $kodely_widgets_meta, true ) ) {
+			echo '<li class="list-inline-item tags">';
+			kodely_widgets_post_tag();
+			echo '</li>';
+		}
+		echo '</ul>';
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_post_shortcode_single_meta' ) ) {
+	/**
+	 * Print one post meta item.
+	 *
+	 * @param string $post_meta Meta key.
+	 */
+	function kodely_widgets_post_shortcode_single_meta( $post_meta = '' ) {
+		if ( 'show-post-by-author' === $post_meta ) {
+			kodely_widgets_posted_by();
+		} elseif ( 'show-post-date' === $post_meta || 'show-post-date-split' === $post_meta ) {
+			kodely_widgets_posted_on();
+		} elseif ( 'show-post-category' === $post_meta ) {
+			kodely_widgets_post_category();
+		} elseif ( 'show-post-comments-count' === $post_meta ) {
+			kodely_widgets_get_comments_number();
+		} elseif ( 'show-post-tag' === $post_meta ) {
+			kodely_widgets_post_tag();
+		}
+	}
+}
+
+if ( ! function_exists( 'kodely_widgets_get_excerpt' ) ) {
+	/**
+	 * Print a trimmed excerpt.
+	 *
+	 * @param int|string $excerpt_length Word count. Zero hides the excerpt.
+	 */
+	function kodely_widgets_get_excerpt( $excerpt_length = '' ) {
+		if ( post_password_required() ) {
+			echo get_the_password_form();
+			return;
+		}
+		if ( '0' === (string) $excerpt_length ) {
+			return;
+		}
+		$kodely_widgets_count = ( is_numeric( $excerpt_length ) && (int) $excerpt_length > 0 ) ? (int) $excerpt_length : 25;
+		$kodely_widgets_text  = get_the_excerpt();
+		$kodely_widgets_text  = wp_strip_all_tags( $kodely_widgets_text );
+		$kodely_widgets_words = array_slice( preg_split( '/\s+/', $kodely_widgets_text, -1, PREG_SPLIT_NO_EMPTY ), 0, $kodely_widgets_count );
+		if ( $kodely_widgets_words ) {
+			echo '<div class="mascot-post-excerpt">' . esc_html( implode( ' ', $kodely_widgets_words ) ) . '</div>';
+		}
+	}
+}
+
 if ( ! function_exists( 'kodely_widgets_no_posts_match_criteria_text' ) ) {
 	/**
 	 * Return no posts matched your criteria text
