@@ -21,9 +21,9 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 				<!-- the loop -->
 				<?php $iter = 1; while ( $the_query->have_posts() ) : $the_query->the_post(); ?>
 				<?php include('filter-term-list-each-post.php'); ?>
-				<div class="isotope-item floating-posts-holder <?php $floating_class = ( $iter++ % 2 == 0 ) ? 'floating-item-even' : 'floating-posts-odd';  echo esc_attr( $floating_class );?> <?php echo esc_attr( $term_slugs_list_string );?>">
+				<div class="isotope-item floating-posts-holder <?php $floating_class = ( $iter++ % 2 == 0 ) ? 'floating-item-even' : 'floating-posts-odd';  echo esc_attr( $floating_class );?> <?php echo esc_attr( $kodely_widgets_term_slugs_string );?>">
 					<div class="isotope-item-inner tm-smooth-parallax-scroll" data-parallax='{"y": -<?php echo esc_attr( wp_rand( 50, 160 ) );?>, "smoothness": 20}'>
-						<?php echo \kodely_widgets_shortcode_get_blog_post_format( get_post_format(), $settings ); ?>
+						<?php \kodely_widgets_print_html( \kodely_widgets_shortcode_get_blog_post_format( get_post_format(), $settings ) ); ?>
 					</div>
 				</div>
 				<?php endwhile; ?>

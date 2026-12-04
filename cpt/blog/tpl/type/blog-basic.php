@@ -24,7 +24,7 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 		?>
 		<div class="<?php echo esc_attr($animation);?>" data-wow-delay="<?php echo esc_attr($animation_delay);?>">
 		<?php
-			echo \kodely_widgets_shortcode_get_blog_post_format( get_post_format(), $settings );
+			\kodely_widgets_print_html( \kodely_widgets_shortcode_get_blog_post_format( get_post_format(), $settings ) );
 		?>
 		</div>
 		<?php endwhile; ?>

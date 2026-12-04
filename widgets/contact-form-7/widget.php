@@ -2478,8 +2478,7 @@ class TM_Elementor_Contact_Form_7 extends Widget_Base {
 		}
 
 		if (!empty($settings['contact_form_list'])) {
-			echo '<div class="tm-contact-form-7-wrapper">
-				<div ' . $this->get_render_attribute_string('contact-form') . '>';
+			echo '<div class="tm-contact-form-7-wrapper"><div ' . wp_kses( $this->get_render_attribute_string( 'contact-form' ), array() ) . '>';
 			if ($settings['form_title'] == 'yes' || $settings['form_description'] == 'yes') {
 				echo '<div class="tm-contact-form-7-heading">';
 

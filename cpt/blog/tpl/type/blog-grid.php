@@ -29,9 +29,9 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 						$animation_delay = $wow_animation_delay . 'ms';
 					}
 				?>
-				<div class="isotope-item <?php echo esc_attr( $term_slugs_list_string );?>">
+				<div class="isotope-item <?php echo esc_attr( $kodely_widgets_term_slugs_string );?>">
 					<div class="isotope-item-inner <?php echo esc_attr($animation);?>" data-wow-delay="<?php echo esc_attr($animation_delay);?>">
-						<?php echo \kodely_widgets_shortcode_get_blog_post_format( get_post_format(), $settings ); ?>
+						<?php \kodely_widgets_print_html( \kodely_widgets_shortcode_get_blog_post_format( get_post_format(), $settings ) ); ?>
 					</div>
 				</div>
 				<?php endwhile; ?>

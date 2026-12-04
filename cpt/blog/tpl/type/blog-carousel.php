@@ -23,7 +23,7 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 				<?php while ( $the_query->have_posts() ) : $the_query->the_post(); ?>
 				<div class="swiper-slide">
 					<?php
-						echo \kodely_widgets_shortcode_get_blog_post_format( get_post_format(), $settings );
+						\kodely_widgets_print_html( \kodely_widgets_shortcode_get_blog_post_format( get_post_format(), $settings ) );
 					?>
 				</div>
 				<?php endwhile; ?>

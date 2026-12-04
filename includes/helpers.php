@@ -1221,7 +1221,7 @@ if ( ! function_exists( 'kodely_widgets_get_excerpt' ) ) {
 	 */
 	function kodely_widgets_get_excerpt( $excerpt_length = '' ) {
 		if ( post_password_required() ) {
-			echo get_the_password_form();
+			echo wp_kses_post( get_the_password_form() );
 			return;
 		}
 		if ( '0' === (string) $excerpt_length ) {
