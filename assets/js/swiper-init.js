@@ -6,19 +6,56 @@
 
   var arrowBridgeBound = false;
 
+  function swiperForArrow($arrow) {
+    var $node = $arrow.parent();
+    while ($node.length && !$node.is('body')) {
+      var $inners = $node.find('.swiper-container-inner').filter(function () {
+        return this.swiper;
+      });
+      if ($inners.length === 1) {
+        return $inners[0].swiper;
+      }
+      if ($inners.length > 1) {
+        var arrowWidget = $arrow.closest('.elementor-widget')[0];
+        var best = null;
+        var bestDistance = Infinity;
+        $inners.each(function () {
+          var widget = $(this).closest('.elementor-widget')[0];
+          if (!widget || !arrowWidget || widget.parentElement !== arrowWidget.parentElement) {
+            return;
+          }
+          var distance = Math.abs($(widget).index() - $(arrowWidget).index());
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = this.swiper;
+          }
+        });
+        return best || $inners[0].swiper;
+      }
+      $node = $node.parent();
+    }
+    return null;
+  }
+
   function bindExternalArrowBridge() {
     if (arrowBridgeBound) {
       return;
     }
     arrowBridgeBound = true;
     $(document.body)
-      .on('click.kodelySwiper', '.tm-swiper-carousel-arrow-wrap .tm-swiper-arrow-prev', function () {
-        $(this).parents('.e-parent, .elementor-section, .elementor-element').first()
-          .find('.tm-swiper-button-wrap .tm-swiper-button-prev').trigger('click');
+      .on('click.kodelySwiper', '.tm-swiper-carousel-arrow-wrap .tm-swiper-arrow-prev', function (event) {
+        event.preventDefault();
+        var swiper = swiperForArrow($(this));
+        if (swiper) {
+          swiper.slidePrev();
+        }
       })
-      .on('click.kodelySwiper', '.tm-swiper-carousel-arrow-wrap .tm-swiper-arrow-next', function () {
-        $(this).parents('.e-parent, .elementor-section, .elementor-element').first()
-          .find('.tm-swiper-button-wrap .tm-swiper-button-next').trigger('click');
+      .on('click.kodelySwiper', '.tm-swiper-carousel-arrow-wrap .tm-swiper-arrow-next', function (event) {
+        event.preventDefault();
+        var swiper = swiperForArrow($(this));
+        if (swiper) {
+          swiper.slideNext();
+        }
       });
   }
 

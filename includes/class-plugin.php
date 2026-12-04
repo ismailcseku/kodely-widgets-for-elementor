@@ -183,7 +183,7 @@ if ( ! class_exists( 'Kodely_Widgets_Plugin' ) ) {
 				'kodely-widgets-for-elementor-swiper-init',
 				KODELY_WIDGETS_ASSETS_URI . '/js/swiper-init.js',
 				array( 'jquery', 'swiper' ),
-				$ver,
+				filemtime( KODELY_WIDGETS_ABS_PATH . 'assets/js/swiper-init.js' ),
 				true
 			);
 
