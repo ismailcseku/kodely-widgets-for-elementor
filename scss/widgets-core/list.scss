@@ -6,8 +6,10 @@
 */
 .tm-sc-list {
   list-style: none;
+  padding-left: 0;
   @include transition(all 0.3s ease);
   li {
+    margin-bottom: 10px;
     @include transition(all 0.3s ease);
     i,
     svg {

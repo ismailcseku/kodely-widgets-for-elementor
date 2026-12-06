@@ -43,6 +43,8 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 				'kodely-list'                   => 'tm-ele-list',
 				'kodely-clients-logo'           => 'tm-ele-clients-logo',
 				'kodely-blog'                   => 'tm-ele-blog',
+				'kodely-circle-text'            => 'tm-ele-circle-text',
+				'kodely-before-after-slider'    => 'tm-ele-before-after-slider',
 			);
 		}
 

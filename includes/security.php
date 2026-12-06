@@ -39,6 +39,17 @@ if ( ! function_exists( 'kodely_widgets_allowed_html' ) ) {
 				'stroke-width' => true,
 				'class'        => true,
 			),
+			'defs'   => array(),
+			'text'   => array(
+				'letter-spacing' => true,
+				'text-anchor'    => true,
+				'fill'           => true,
+			),
+			'textpath' => array(
+				'href'         => true,
+				'startoffset'  => true,
+				'xlink:href'   => true,
+			),
 			'use'    => array(
 				'href'       => true,
 				'xlink:href' => true,

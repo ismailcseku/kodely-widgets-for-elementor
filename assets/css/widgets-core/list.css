@@ -4,9 +4,11 @@
 */
 .tm-sc-list {
   list-style: none;
+  padding-left: 0;
   transition: all 0.3s ease;
 }
 .tm-sc-list li {
+  margin-bottom: 10px;
   transition: all 0.3s ease;
 }
 .tm-sc-list li i,

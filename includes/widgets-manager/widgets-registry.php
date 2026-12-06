@@ -83,6 +83,16 @@ return ( static function () {
 				'class'  => $ns . 'Blog\\TM_Elementor_Blog',
 				'folder' => 'cpt/blog',
 			),
+			'circle-text' => array(
+				'label'  => esc_html__( 'Circle Text', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_Circle_Text',
+				'folder' => 'widgets/circle-text',
+			),
+			'before-after-slider' => array(
+				'label'  => esc_html__( 'Before After Slider', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'TM_Elementor_Before_After_Slider',
+				'folder' => 'widgets/before-after-slider',
+			),
 		),
 	),
 

@@ -39,6 +39,8 @@ Widgets included:
 * Contact Form 7
 * Blog / News Grid
 * Clients Logo
+* Circle Text
+* Before After Slider
 
 The Contact Form 7 widget displays a form created in the Contact Form 7 plugin. Install and activate Contact Form 7, then choose one of its forms in the widget. This plugin does not send the form itself.
 
@@ -49,6 +51,7 @@ Third-party libraries included with this plugin:
 * Swiper 14.5.0, MIT, for carousels.
 * Magnific Popup 1.1.0 (http://dimsemenov.com/plugins/magnific-popup/) by Dmitry Semenov, MIT, for the animated-layer video popup.
 * jQuery Parallax Scroll 1.0.0 (https://github.com/alumbo/jquery.parallax-scroll) by Illia Alumbo, MIT, for the blog floating layout.
+* TwentyTwenty 1.0.0 (https://zurb.com/playground/twentytwenty) by ZURB, MIT, for the before/after image slider. It includes ZURB's jQuery Event Move 2.0.0.
 
 Saved Elementor sections that use these widgets can be copied between sites. **Kodely Widgets → Layout Converter** turns exported Elementor JSON into a layout this plugin can import. Widgets this plugin does not include are replaced or removed.
 
