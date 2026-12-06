@@ -119,7 +119,6 @@
         @include transform(translateX(-21px));
         @include transition(all 300ms ease);
         text-decoration: underline;
-        font-family: var(--body-font-family);
       }
       .arrow-right {
         @include transform(scale(1) translateX(-18px));
