@@ -30,7 +30,6 @@ class TM_Elementor_Section_Title extends Widget_Base {
 			$kodely_widgets_gsap_deps[] = $kodely_widgets_gsap_handle;
 		}
 		wp_register_script( 'tm-section-title-split-text', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/section-title-split-text.js', $kodely_widgets_gsap_deps, KODELY_WIDGETS_VERSION, true );
-		wp_register_script( 'tm-section-title-text-reveal', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/section-title-text-reveal.js', $kodely_widgets_gsap_deps, KODELY_WIDGETS_VERSION, true );
 	}
 
 	/**
@@ -121,6 +120,38 @@ class TM_Elementor_Section_Title extends Widget_Base {
 	protected function register_controls() {
 
 		$this->start_controls_section(
+			'tm_general',
+			[
+				'label' => esc_html__( 'General', 'kodely-widgets-for-elementor' ),
+				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+			]
+		);
+		$this->add_responsive_control(
+			'text_alignment',
+			[
+				'label' => esc_html__( "Text Alignment", 'kodely-widgets-for-elementor' ),
+				'type' => Controls_Manager::CHOOSE,
+				'label_block' => false,
+				'options' => kodely_widgets_text_align_choose(),
+				'selectors' => [
+					'{{WRAPPER}}' => 'text-align: {{VALUE}};'
+				]
+			]
+		);
+		$this->add_control(
+			'design_style',
+			[
+				'label' => esc_html__( "Design Style", 'kodely-widgets-for-elementor' ),
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'options' => [
+					'style1' => esc_html__( 'Style 1 - Default', 'kodely-widgets-for-elementor' ),
+				],
+				'default' => 'style1'
+			]
+		);
+		$this->end_controls_section();
+
+		$this->start_controls_section(
 			'title_options',
 			[
 				'label' => esc_html__( 'Title', 'kodely-widgets-for-elementor' ),
@@ -150,63 +181,6 @@ class TM_Elementor_Section_Title extends Widget_Base {
 				'label' => esc_html__( "Appeared Animation", 'kodely-widgets-for-elementor' ),
 				'type' => \Elementor\Controls_Manager::SELECT,
 				'options' => kodely_widgets_animate_css_animation_list(),
-			]
-		);
-		$this->add_control(
-			'title_part1_slide_animation', [
-				'label' => esc_html__( "On Appeared Slide Animation", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'default' => 'no'
-			]
-		);
-		$this->add_control(
-			'enable_gsap_text_reveal', [
-				'label' => esc_html__( "Enable GSAP Text Reveal Animation", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'default' => 'no',
-				'separator' => 'before',
-			]
-		);
-		$this->add_control(
-			'gsap_text_reveal_opacity',
-			[
-				'label' => esc_html__( "Initial Opacity", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range' => [
-					'px' => [
-						'min' => 0,
-						'max' => 1,
-						'step' => 0.1,
-					],
-				],
-				'default' => [
-					'size' => 0.3,
-				],
-				'condition' => [
-					'enable_gsap_text_reveal' => 'yes'
-				],
-			]
-		);
-		$this->add_control(
-			'gsap_text_reveal_x',
-			[
-				'label' => esc_html__( "Initial X Offset", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range' => [
-					'px' => [
-						'min' => -100,
-						'max' => 100,
-						'step' => 1,
-					],
-				],
-				'default' => [
-					'size' => -15,
-				],
-				'condition' => [
-					'enable_gsap_text_reveal' => 'yes'
-				],
 			]
 		);
 
@@ -373,136 +347,7 @@ class TM_Elementor_Section_Title extends Widget_Base {
 				'fields' => $repeater->get_controls(),
 			]
 		);
-		$this->add_control(
-			'enable_typed_text_effect', [
-				'label' => esc_html__( "Enable Typed Text Effect using these parts", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'default' => 'no'
-			]
-		);
 		$this->end_controls_section();
-
-		$this->start_controls_section(
-			'enable_typed_text_effect_options',
-			[
-				'label' => esc_html__( 'Typed Text Effect Options', 'kodely-widgets-for-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
-				'condition' => [
-					'enable_typed_text_effect' => array('yes')
-				]
-			]
-		);
-		$this->add_control(
-			'typed_loop', [
-				'label' => esc_html__( "Autotype loop", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'label_off' => __( 'Off', 'kodely-widgets-for-elementor' ),
-				'label_on' => __( 'On', 'kodely-widgets-for-elementor' ),
-				'return_value' => '1',
-				'default' => '1',
-				'condition' => array(
-					'enable_typed_text_effect' => array('yes')
-				),
-			]
-		);
-		$this->add_control(
-			'typed_cursor', [
-				'label' => esc_html__( "Autotype cursor", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'label_off' => __( 'Off', 'kodely-widgets-for-elementor' ),
-				'label_on' => __( 'On', 'kodely-widgets-for-elementor' ),
-				'return_value' => '1',
-				'default' => '1',
-				'condition' => array(
-					'enable_typed_text_effect' => array('yes')
-				),
-			]
-		);
-		$this->add_control(
-			'typed_cursor_char', [
-				'label' => esc_html__( "Autotype cursor character", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::TEXT,
-				"default" => esc_html__( '|', 'kodely-widgets-for-elementor' ),
-				'condition' => array(
-					'enable_typed_text_effect' => array('yes')
-				),
-			]
-		);
-		$this->add_control(
-			'typed_speed',
-			[
-				'label' => esc_html__( "Autotype speed", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'label' => __('Autotype speed', 'kodely-widgets-for-elementor'),
-				'condition' => array(
-					'enable_typed_text_effect' => array('yes')
-				),
-				'default' => array(
-					'size' => 6
-				),
-				'step' => 0.5,
-				'range' => array(
-					'px' => array(
-						'min' => 1,
-						'max' => 10
-					)
-				)
-			]
-		);
-		$this->add_control(
-			'typed_delay',
-			[
-				'label' => esc_html__( "Autotype delay (in sec.)", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'separator' => 'after',
-				'condition' => array(
-					'enable_typed_text_effect' => array('yes')
-				),
-				'default' => array(
-					'size' => 2
-				),
-				'step' => 0.5,
-				'range' => array(
-					'px' => array(
-						'min' => 0,
-						'max' => 10
-					)
-				)
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Typography::get_type(),
-			[
-				'name' => 'title_other_typography',
-				'label' => esc_html__( 'Typography', 'kodely-widgets-for-elementor' ),
-				'selector' => '{{WRAPPER}} .title  .tm-typed-text-animation-wrapper',
-			]
-		);
-		$this->add_control(
-			'title_other_text_color',
-			[
-				'label' => esc_html__( "Text Color", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .title  .tm-typed-text-animation-wrapper' => 'color: {{VALUE}};'
-				]
-			]
-		);
-		$this->add_control(
-			'title_other_theme_colored',
-			[
-				'label' => esc_html__( "Theme Colored", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SELECT,
-				'options' => kodely_widgets_theme_color_list(),
-				'default' => '',
-				'selectors' => [
-					'{{WRAPPER}} .title  .tm-typed-text-animation-wrapper' => 'color: var(--theme-color{{VALUE}});'
-				],
-			]
-		);
-		$this->end_controls_section();
-
-
 
 		$this->start_controls_section(
 			'subtitle_options',
@@ -589,191 +434,6 @@ class TM_Elementor_Section_Title extends Widget_Base {
 			]
 		);
 		$this->end_controls_section();
-
-
-
-
-
-		$this->start_controls_section(
-			'tm_general',
-			[
-				'label' => esc_html__( 'General Settings', 'kodely-widgets-for-elementor' ),
-				'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
-			]
-		);
-		$this->add_control(
-			'custom_css_class',
-			[
-			'label' => esc_html__( "Custom CSS class", 'kodely-widgets-for-elementor' ),
-			'type' => \Elementor\Controls_Manager::TEXT,
-			"description" => esc_html__( 'To style particular content element.', 'kodely-widgets-for-elementor' ),
-			]
-		);
-		$this->add_responsive_control(
-			'text_alignment',
-			[
-				'label' => esc_html__( "Text Alignment", 'kodely-widgets-for-elementor' ),
-				'type' => Controls_Manager::CHOOSE,
-				'label_block' => false,
-				'options' => kodely_widgets_text_align_choose(),
-				'selectors' => [
-					'{{WRAPPER}}' => 'text-align: {{VALUE}};'
-				]
-			]
-		);
-		$this->add_control(
-			'design_style',
-			[
-				'label' => esc_html__( "Design Style", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SELECT,
-				'options' => [
-					'style1' => esc_html__( 'Style 1 - Default', 'kodely-widgets-for-elementor' ),
-				],
-				'default' => 'style1'
-			]
-		);
-		$this->end_controls_section();
-
-
-
-
-		$this->start_controls_section(
-			'horizontal_line_options',
-			[
-				'label' => esc_html__( 'Horizontal Line Options', 'kodely-widgets-for-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
-			]
-		);
-		$this->add_control(
-			'line_bottom_style',
-			[
-				'label' => esc_html__( "Horizontal Line Bottom Style", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SELECT,
-				'options' => [
-					''	=> 	esc_html__( "No", 'kodely-widgets-for-elementor' ),
-					'line-left-current-theme'	=> 	esc_html__( "Style Left - Current Theme", 'kodely-widgets-for-elementor' ),
-					'line-left-current-theme-white'	=> 	esc_html__( "Style Left - Current Theme White", 'kodely-widgets-for-elementor' ),
-					'line-right-current-theme'	=> 	esc_html__( "Style Right - Current Theme", 'kodely-widgets-for-elementor' ),
-					'line-right-current-theme-white'	=> 	esc_html__( "Style Right - Current Theme White", 'kodely-widgets-for-elementor' ),
-					'line-center-current-theme'	=> 	esc_html__( "Style Center - Current Theme", 'kodely-widgets-for-elementor' ),
-					'line-center-current-theme-white'	=> 	esc_html__( "Style Center White - Current Theme", 'kodely-widgets-for-elementor' ),
-				],
-				'default' => ''
-			]
-		);
-		$this->add_responsive_control(
-			'horizontal_line_align',
-			[
-				'label' => esc_html__('Line Horizontal Alignment', 'kodely-widgets-for-elementor'),
-				'type' => Controls_Manager::CHOOSE,
-				'default' => 'left',
-				'options' => [
-					'left' => [
-						'title' => esc_html__('Left', 'kodely-widgets-for-elementor'),
-						'icon' => 'eicon-h-align-left',
-					],
-					'center' => [
-						'title' => esc_html__('Center', 'kodely-widgets-for-elementor'),
-						'icon' => 'eicon-h-align-center',
-					],
-					'right' => [
-						'title' => esc_html__('Right', 'kodely-widgets-for-elementor'),
-						'icon' => 'eicon-h-align-right',
-					],
-				],
-				'prefix_class' => 'horizontal-line-align-',
-				'separator' => 'before',
-			]
-		);
-		$this->add_responsive_control(
-			'vertical_line_align',
-			[
-				'label' => esc_html__('Line Vertical Alignment', 'kodely-widgets-for-elementor'),
-				'type' => Controls_Manager::CHOOSE,
-				'default' => 'bottom',
-				'options' => [
-					'bottom' => [
-						'title' => esc_html__('Bottom', 'kodely-widgets-for-elementor'),
-						'icon' => 'eicon-v-align-bottom',
-					],
-					'top' => [
-						'title' => esc_html__('Top', 'kodely-widgets-for-elementor'),
-						'icon' => 'eicon-v-align-top',
-					],
-				],
-				'prefix_class' => 'vertical-line-align-',
-				'separator' => 'before',
-			]
-		);
-
-
-		$this->start_controls_tabs('horizontal_line_after_style');
-		$this->start_controls_tab(
-			'horizontal_line_after',
-			[
-				'label' => esc_html__('After', 'kodely-widgets-for-elementor'),
-			]
-		);
-		$this->add_control(
-			'horizontal_line_after_bg_color',
-			[
-				'label' => esc_html__( "Color (After)", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .title-wrapper:after' => 'background-color: {{VALUE}};'
-				],
-				'separator' => 'before',
-			]
-		);
-		$this->add_control(
-			'horizontal_line_after_bgtheme_colored',
-			[
-				'label' => esc_html__( "Theme Color (After)", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SELECT,
-				'options' => kodely_widgets_theme_color_list(),
-				'default' => '',
-				'selectors' => [
-					'{{WRAPPER}} .title-wrapper:after' => 'background-color: var(--theme-color{{VALUE}});'
-				],
-			]
-		);
-		$this->end_controls_tab();
-
-
-		$this->start_controls_tab(
-			'horizontal_line_before',
-			[
-				'label' => esc_html__('Before', 'kodely-widgets-for-elementor'),
-			]
-		);
-		$this->add_control(
-			'horizontal_line_before_bg_color',
-			[
-				'label' => esc_html__( "Color (Before)", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .title-wrapper:before' => 'background-color: {{VALUE}};'
-				],
-				'separator' => 'before',
-			]
-		);
-		$this->add_control(
-			'horizontal_line_before_bgtheme_colored',
-			[
-				'label' => esc_html__( "Theme Color (Before)", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SELECT,
-				'options' => kodely_widgets_theme_color_list(),
-				'default' => '',
-				'selectors' => [
-					'{{WRAPPER}} .title-wrapper:before' => 'background-color: var(--theme-color{{VALUE}});'
-				],
-			]
-		);
-		$this->end_controls_tab();
-		$this->end_controls_tabs();
-		$this->end_controls_section();
-
-
 
 		$this->start_controls_section(
 			'title_icon_options',
@@ -983,32 +643,6 @@ class TM_Elementor_Section_Title extends Widget_Base {
 
 
 
-		$this->start_controls_section(
-			'title_bg_wrapper_options',
-			[
-				'label' => esc_html__( 'Title Background Image Options', 'kodely-widgets-for-elementor' ),
-				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
-			[
-				'name' => 'title_bg_wrapper_background',
-				'label' => esc_html__( 'Background', 'kodely-widgets-for-elementor' ),
-				'types' => [ 'classic', 'gradient', 'video' ],
-				'selector' => '{{WRAPPER}} .title',
-				'fields_options' => [
-					'position' => ['default' => 'bottom center'],
-					'repeat' => ['default' => 'no-repeat'],
-				],
-			]
-		);
-		$this->end_controls_section();
-
-
-
-
-
 
 
 
@@ -1171,260 +805,6 @@ class TM_Elementor_Section_Title extends Widget_Base {
 		$this->end_controls_section();
 
 
-
-
-
-
-
-
-
-		$this->start_controls_section(
-			'title_shadow_text_options',
-			[
-				'label' => esc_html__( 'Title Shadow Text', 'kodely-widgets-for-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
-			]
-		);
-		$this->add_control(
-			'title_shadow_text',
-			[
-				'label' => esc_html__( "Title Shadow Text", 'kodely-widgets-for-elementor' ),
-				"description" => esc_html__( "It will be displayed behind the title as a big blurred gray text", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::TEXT,
-			]
-		);
-		$this->add_control(
-			'shadow_text_enable_textillate_animation',
-			[
-				'label' => esc_html__( "Enable Text Textillate Animation on Text?", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
-		$this->end_controls_section();
-
-
-		$this->start_controls_section(
-			'title_shadow_options_styling',
-			[
-				'label' => esc_html__( 'Title Shadow Text Styling', 'kodely-widgets-for-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Text_Stroke::get_type(),
-			[
-				'name' => 'text_stroke',
-				'selector' => '{{WRAPPER}} .title .title-shadow-text',
-				'separator' => 'before',
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Text_Shadow::get_type(),
-			[
-				'name' => 'text_shadow',
-				'selector' => '{{WRAPPER}} .title .title-shadow-text',
-			]
-		);
-		$this->add_control(
-			'title_shadow_text_text_color',
-			[
-				'label' => esc_html__( "Text Color", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .title .title-shadow-text' => 'color: {{VALUE}};'
-				]
-			]
-		);
-		$this->add_control(
-			'title_shadow_text_text_color_hover',
-			[
-				'label' => esc_html__( "Text Color (Hover)", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}}:hover .title .title-shadow-text' => 'color: {{VALUE}};'
-				]
-			]
-		);
-		$this->add_control(
-			'title_shadow_text_theme_colored',
-			[
-				'label' => esc_html__( "Text Theme Colored", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SELECT,
-				'options' => kodely_widgets_theme_color_list(),
-				'default' => '',
-				'selectors' => [
-					'{{WRAPPER}} .title .title-shadow-text' => 'color: var(--theme-color{{VALUE}});'
-				],
-			]
-		);
-		$this->add_control(
-			'title_shadow_text_theme_colored_hover',
-			[
-				'label' => esc_html__( "Text Theme Colored (Hover)", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SELECT,
-				'options' => kodely_widgets_theme_color_list(),
-				'default' => '',
-				'selectors' => [
-					'{{WRAPPER}}:hover .title .title-shadow-text' => 'color: var(--theme-color{{VALUE}});'
-				],
-			]
-		);
-		$this->add_responsive_control(
-			'title_shadow_text_width',
-			[
-				'label' => esc_html__( "Text Container Width", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'size_units' => ['px', 'em', '%'],
-				'range' => [
-					'px' => [
-						'min' => 100,
-						'max' => 1500,
-					],
-					'em' => [
-						'min' => 1,
-						'max' => 80,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .title .title-shadow-text' => 'width: {{SIZE}}{{UNIT}};'
-				]
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Typography::get_type(),
-			[
-				'name' => 'title_shadow_text_typography',
-				'label' => esc_html__( 'Typography', 'kodely-widgets-for-elementor' ),
-				'selector' => '{{WRAPPER}} .title .title-shadow-text',
-			]
-		);
-
-
-		$this->add_control(
-			'title_shadow_text_pos_options',
-			[
-				'label' => esc_html__( 'Position', 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-		$this->add_responsive_control(
-			'title_shadow_text_orientation_horizontal',
-			[
-				'label' => __( 'Horizontal Orientation', 'kodely-widgets-for-elementor' ),
-				'type' => Controls_Manager::CHOOSE,
-				'default' => is_rtl() ? 'right' : 'left',
-				'options' => [
-					'left' => [
-						'title' => __( 'Left', 'kodely-widgets-for-elementor' ),
-						'icon' => 'eicon-h-align-left',
-					],
-					'right' => [
-						'title' => __( 'Right', 'kodely-widgets-for-elementor' ),
-						'icon' => 'eicon-h-align-right',
-					],
-				],
-				'toggle' => false,
-			]
-		);
-		$this->add_responsive_control(
-			'title_shadow_text_orientation_offset_x',
-			[
-				'label' => __( 'Offset', 'kodely-widgets-for-elementor' ),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => [ '%', 'px' ],
-				'range' => [
-					'px' => [
-						'min' => -600,
-						'max' => 600,
-						'step' => 1,
-					],
-					'%' => [
-						'min' => -150,
-						'max' => 150,
-						'step' => 1,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .title .title-shadow-text' =>
-							'{{title_shadow_text_orientation_horizontal.VALUE}}: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-		$this->add_responsive_control(
-			'title_shadow_text_orientation_vertical',
-			[
-				'label' => __( 'Vertical Orientation', 'kodely-widgets-for-elementor' ),
-				'type' => Controls_Manager::CHOOSE,
-				'options' => [
-					'top' => [
-						'title' => __( 'Top', 'kodely-widgets-for-elementor' ),
-						'icon' => 'eicon-v-align-top',
-					],
-					'bottom' => [
-						'title' => __( 'Bottom', 'kodely-widgets-for-elementor' ),
-						'icon' => 'eicon-v-align-bottom',
-					],
-				],
-				'default' => 'top',
-				'toggle' => false,
-			]
-		);
-		$this->add_responsive_control(
-			'title_shadow_text_orientation_offset_y',
-			[
-				'label' => __( 'Offset', 'kodely-widgets-for-elementor' ),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => [ '%', 'px' ],
-				'range' => [
-					'px' => [
-						'min' => -600,
-						'max' => 600,
-						'step' => 1,
-					],
-					'%' => [
-						'min' => -150,
-						'max' => 150,
-						'step' => 1,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .title .title-shadow-text' =>
-							'{{title_shadow_text_orientation_vertical.VALUE}}: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-		$this->add_control(
-			'title_shadow_text_opacity_options',
-			[
-				'label' => esc_html__( 'Opacity Options', 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-		$this->add_control(
-			'title_shadow_text_opacity',
-			[
-				'label' => esc_html__( 'Opacity', 'kodely-widgets-for-elementor' ),
-				'type' => Controls_Manager::SLIDER,
-				'range' => [
-					'px' => [
-						'max' => 1,
-						'min' => 0.10,
-						'step' => 0.01,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .title .title-shadow-text' => 'opacity: {{SIZE}};'
-				]
-			]
-		);
-		$this->end_controls_section();
-
-
-
 		$this->start_controls_section(
 			'paragraph_options_styling',
 			[
@@ -1498,52 +878,6 @@ class TM_Elementor_Section_Title extends Widget_Base {
 			]
 		);
 		$this->end_controls_section();
-
-
-
-		$this->start_controls_section(
-			'bg_wrapper_options',
-			[
-				'label' => esc_html__( 'Wrapper Background Options', 'kodely-widgets-for-elementor' ),
-				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
-			]
-		);
-		$this->add_responsive_control(
-			'bg_wrapper_padding',
-			[
-				'label' => esc_html__( 'Wrapper Padding', 'kodely-widgets-for-elementor' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em' ],
-				'selectors' => [
-					'{{WRAPPER}} .elementor-widget-container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-		$this->add_responsive_control(
-			'bg_wrapper_margin',
-			[
-				'label' => esc_html__( 'Wrapper Margin', 'kodely-widgets-for-elementor' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em' ],
-				'selectors' => [
-					'{{WRAPPER}}' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
-			[
-				'name' => 'bg_wrapper_background',
-				'label' => esc_html__( 'Background', 'kodely-widgets-for-elementor' ),
-				'types' => [ 'classic', 'gradient', 'video' ],
-				'selector' => '{{WRAPPER}} .elementor-widget-container',
-				'fields_options' => [
-					'position' => ['default' => 'center center'],
-					'repeat' => ['default' => 'no-repeat'],
-				],
-			]
-		);
-		$this->end_controls_section();
 	}
 
 	/**
@@ -1561,13 +895,9 @@ class TM_Elementor_Section_Title extends Widget_Base {
 		//classes
 		$classes = array();
 
-		if( $settings['line_bottom_style'] ) {
-			$classes[] = $settings['line_bottom_style'];
-		}
 		if( $settings['title_icon_position'] ) {
 			$classes[] = 'title-icon-pos-'.$settings['title_icon_position'];
 		}
-		$classes[] = $settings['custom_css_class'];
 		$settings['classes'] = $classes;
 
 
@@ -1580,43 +910,15 @@ class TM_Elementor_Section_Title extends Widget_Base {
 				wp_enqueue_script( 'tm-section-title-split-text' );
 			}
 		}
-		if( isset($settings['enable_gsap_text_reveal']) && $settings['enable_gsap_text_reveal'] == 'yes' ) {
-			$title_classes[] = 'tm-text-reveal';
-			$this->kodely_widgets_register_gsap_scripts();
-			if ( wp_script_is( 'tm-section-title-text-reveal', 'registered' ) ) {
-				wp_enqueue_script( 'tm-section-title-text-reveal' );
-			}
-		}
 		$settings['title_classes'] = $title_classes;
 
 
-		$title_part1_classes = array();
-		if( $settings['title_part1_slide_animation'] == "yes" ) {
-			$title_part1_classes[] = 'tm-onappear-slide-animation';
-		}
-		$settings['title_part1_classes'] = $title_part1_classes;
-
-
-		$settings['holder_id'] = \kodely_widgets_get_isotope_holder_ID('typed');
-		if( $settings['enable_typed_text_effect'] == "yes" ) {
-			wp_enqueue_script( 'typed', KODELY_WIDGETS_ASSETS_URI . '/js/plugins/typed.min.js', array('jquery'), KODELY_WIDGETS_VERSION, true );
-			wp_enqueue_script( 'typed-custom', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/typed-custom.js', array('typed'), KODELY_WIDGETS_VERSION, true );
-		}
+		$settings['title_part1_classes'] = array();
 
 
 		//sub title classes
 		$sub_title_classes = array();
 		$settings['sub_title_classes'] = $sub_title_classes;
-
-
-		//title_shadow_text classes
-		$title_shadow_text_class = array();
-		if ( $settings['shadow_text_enable_textillate_animation'] == 'yes' ) {
-			wp_enqueue_script( 'jquery-lettering' );
-			wp_enqueue_script( 'jquery-textillate' );
-			$title_shadow_text_class[] = 'tm-textillate-animation';
-		}
-		$settings['title_shadow_text_class'] = $title_shadow_text_class;
 
 
 		$html = kodely_widgets_get_widgetcore_template_part( 'section-title-' . $settings['design_style'], null, 'section-title/tpl', $settings, true );
