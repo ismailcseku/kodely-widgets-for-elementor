@@ -1,112 +1,58 @@
 @import "../../bootstrap-loader";
 @import "working-block-common";
+
 .working-block-style1 {
-  margin-bottom: 30px;
   .inner-block {
-    background-color: #f5f5f5;
-    border-radius: 31px;
-    padding: 32px 40px 34px;
+    border: 1px solid rgba(28, 32, 41, 0.1);
+    border-radius: 10px;
+    padding: 30px 39px 36px;
     position: relative;
     display: flex;
-    @media (max-width: 1200.98px) {
-      padding: 36px 20px 34px;
-      margin-left: 25px;
-    }
-    @media (max-width: 1024.98px) {
-      margin-left: 135px;
-    }
+    z-index: 0;
+    @include transition(all 300ms ease);
     @include media-breakpoint-down(sm) {
-      display: block;
-      margin-left: 0;
+      flex-direction: column;
+      gap: 20px;
     }
     &:before {
-      border-left: 1px dashed rgba(22, 36, 86, 0.1);
+      background-color: #ecf9ed;
+      border-radius: 10px;
       content: "";
       position: absolute;
       top: 0;
-      left: -105px;
-      height: calc(100% + 30px);
-      width: 1px;
+      left: 0;
+      height: 0;
+      width: 100%;
+      z-index: -1;
       @include transition(all 300ms ease);
-      [data-tm-layout="dark"] & {
-        border-color: rgba(255, 255, 255, 0.1);
-      }
-      @include media-breakpoint-down(xxl) {
-        left: -84px;
-      }
-      @include media-breakpoint-down(sm) {
-        display: none;
-      }
     }
     &:hover {
+      border-color: rgba(255, 255, 255, 0.1);
+      &:before {
+        height: 100%;
+      }
+    }
+    .count-box {
+      margin-top: 9px;
+      min-width: 81px;
       .working-count {
         background-color: var(--theme-color1);
+        border-radius: 45px;
         color: var(--theme-color1-text-color);
-      }
-      .icon-box {
-        i,
-        img,
-        svg {
-          transform: scaleX(-1);
-        }
-      }
-    }
-    .working-count {
-      background-color: var(--theme-color3);
-      border-radius: 40px;
-      color: #fff;
-      display: inline-block;
-      padding: 1px 20px 1px;
-      transform: rotate(-27deg);
-      position: absolute;
-      left: -159px;
-      top: 80px;
-      @include transition(all 300ms ease);
-      @include media-breakpoint-down(xxl) {
-        left: -138px;
-      }
-      @include media-breakpoint-down(sm) {
         display: inline-block;
-        position: relative;
-        left: 0;
-        top: 0;
-        margin-bottom: 20px;
-        transform: rotate(0deg);
-        background-color: #f9f9f9;
-      }
-    }
-    .icon-box {
-      color: var(--theme-color1);
-      font-size: 60px;
-      line-height: 1;
-      min-width: 60px;
-      margin-right: 40px;
-      margin-top: 4px;
-      @include media-breakpoint-down(xl) {
-        margin-right: 20px;
-      }
-      @include media-breakpoint-down(sm) {
-        margin-bottom: 20px;
-      }
-      i,
-      img,
-      svg {
-        @include transition(all 300ms ease);
+        font-weight: 500;
+        padding: 3px 15px;
       }
     }
     .content {
+      position: relative;
       .working-title {
-        margin-bottom: 14px;
         margin-top: 0;
+        margin-bottom: 5px;
       }
       .working-details {
-        line-height: 1.5;
-        letter-spacing: -2%;
+        position: relative;
       }
     }
   }
-}
-
-.working-block:last-child .working-block-style1 .inner-block::before {
-  height: calc(100% + 0px);
 }
