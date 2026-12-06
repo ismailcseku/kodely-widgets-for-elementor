@@ -16,6 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
  * @since 1.0.0
  */
 class TM_Elementor_Section_Title extends Widget_Base {
+	public function __construct( $data = [], $args = null ) {
+		parent::__construct( $data, $args );
+		$direction_suffix = is_rtl() ? '.rtl' : '';
+
+		wp_register_style( 'tm-section-title-style', KODELY_WIDGETS_ASSETS_URI . '/css/widgets-core/section-title' . $direction_suffix . '.css', array(), KODELY_WIDGETS_VERSION );
+	}
+
 	/**
 	 * Register the split-text scripts only when GSAP and its plugins are already registered.
 	 *
@@ -108,6 +115,10 @@ class TM_Elementor_Section_Title extends Widget_Base {
 		return array( 'kodely-widgets-for-elementor-js' );
 	}
 
+	public function get_style_depends() {
+		return array( 'tm-section-title-style' );
+	}
+
 	/**
 	 * Register the widget controls.
 	 *
@@ -147,6 +158,23 @@ class TM_Elementor_Section_Title extends Widget_Base {
 					'style1' => esc_html__( 'Style 1 - Default', 'kodely-widgets-for-elementor' ),
 				],
 				'default' => 'style1'
+			]
+		);
+		$this->add_control(
+			'line_bottom_style',
+			[
+				'label' => esc_html__( 'Subtitle Line', 'kodely-widgets-for-elementor' ),
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'options' => [
+					'' => esc_html__( 'None', 'kodely-widgets-for-elementor' ),
+					'line-left-current-theme' => esc_html__( 'Left', 'kodely-widgets-for-elementor' ),
+					'line-left-current-theme-white' => esc_html__( 'Left White', 'kodely-widgets-for-elementor' ),
+					'line-right-current-theme' => esc_html__( 'Right', 'kodely-widgets-for-elementor' ),
+					'line-right-current-theme-white' => esc_html__( 'Right White', 'kodely-widgets-for-elementor' ),
+					'line-center-current-theme' => esc_html__( 'Center', 'kodely-widgets-for-elementor' ),
+					'line-center-current-theme-white' => esc_html__( 'Center White', 'kodely-widgets-for-elementor' ),
+				],
+				'default' => '',
 			]
 		);
 		$this->end_controls_section();
@@ -894,6 +922,18 @@ class TM_Elementor_Section_Title extends Widget_Base {
 		$settings['title_mouse_helper'] = $this->get_render_attribute_string('title');
 		//classes
 		$classes = array();
+
+		$kodely_widgets_line_styles = array(
+			'line-left-current-theme',
+			'line-left-current-theme-white',
+			'line-right-current-theme',
+			'line-right-current-theme-white',
+			'line-center-current-theme',
+			'line-center-current-theme-white',
+		);
+		if ( ! empty( $settings['line_bottom_style'] ) && in_array( $settings['line_bottom_style'], $kodely_widgets_line_styles, true ) ) {
+			$classes[] = $settings['line_bottom_style'];
+		}
 
 		if( $settings['title_icon_position'] ) {
 			$classes[] = 'title-icon-pos-'.$settings['title_icon_position'];
