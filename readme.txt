@@ -4,7 +4,7 @@ Tags: elementor, addons, widgets, gallery, team
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,13 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 
 == Changelog ==
 
+= 1.2.0 =
+* Added Circle Text and Before After Slider widgets.
+* Added Section Title styles and removed unused Section Title options.
+* Updated the Working Process Block skins. The default layout matches skin 1.
+* Updated the List widget stylesheet.
+* Removed unused floating parallax, masonry tiles, and vertical list rules from the blog stylesheet.
+
 = 1.1.0 =
 * Added Section Title, Text Editor, Text Editor Advanced, Counter Block, Working Process Block, Funfact Counter, Theme Button, List, Animated Layers, Swiper Carousel Arrow, Pricing Block, Pricing Plan, Contact Form 7, Blog / News Grid, and Clients Logo.
 * Carousel arrows from the Swiper Carousel Arrow widget now control the carousel in the same container.
@@ -98,6 +105,9 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds Circle Text and Before After Slider, and updates Section Title, Working Process Block, List, and blog styles.
 
 = 1.1.0 =
 Adds more Elementor widgets, including pricing, blog, clients, and forms.
