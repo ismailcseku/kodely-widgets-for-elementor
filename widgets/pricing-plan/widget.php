@@ -449,28 +449,6 @@ class TM_Elementor_Pricing_Plan extends Widget_Base {
 				'default' => 'font-icon'
 			]
 		);
-		$this->add_responsive_control(
-			'thumb_icon_text_color',
-			[
-				'label' => esc_html__( "Icon Text Color", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .pricing-plan-skin-style2 .title-box .icon' => '-webkit-text-fill-color: {{VALUE}};'
-				]
-			]
-		);
-		$this->add_responsive_control(
-			'thumb_icon_text_theme_color',
-			[
-				'label' => esc_html__( "Icon Text Theme Colored", 'kodely-widgets-for-elementor' ),
-				'type' => \Elementor\Controls_Manager::SELECT,
-				'options' => \kodely_widgets_theme_color_list(),
-				'default' => '',
-				'selectors' => [
-					'{{WRAPPER}} .pricing-plan-skin-style2 .title-box .icon' => '-webkit-text-fill-color: var(--theme-color{{VALUE}});'
-				],
-			]
-		);
 		$this->add_control(
 			'pricing_image',
 			[

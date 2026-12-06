@@ -316,27 +316,6 @@ return array(
 				'default' => true,
 				'preview' => 'assets/images/skins/pricing-plan/skin-style1.svg',
 			),
-			'skin-style2' => array(
-				'label'   => esc_html__( 'Skin Pricing Style2', 'kodely-widgets-for-elementor' ),
-				'class'   => 'KodelyAddons\\Widgets\\PricingPlan\\Skins\\Skin_Pricing_Style2',
-				'file'    => 'widgets/pricing-plan/skins/skin-style2.php',
-				'default' => true,
-				'preview' => 'assets/images/skins/pricing-plan/skin-style2.svg',
-			),
-			'skin-style3' => array(
-				'label'   => esc_html__( 'Skin Pricing Style3', 'kodely-widgets-for-elementor' ),
-				'class'   => 'KodelyAddons\\Widgets\\PricingPlan\\Skins\\Skin_Pricing_Style3',
-				'file'    => 'widgets/pricing-plan/skins/skin-style3.php',
-				'default' => true,
-				'preview' => 'assets/images/skins/pricing-plan/skin-style3.svg',
-			),
-			'skin-style4' => array(
-				'label'   => esc_html__( 'Skin Pricing Style4', 'kodely-widgets-for-elementor' ),
-				'class'   => 'KodelyAddons\\Widgets\\PricingPlan\\Skins\\Skin_Pricing_Style4',
-				'file'    => 'widgets/pricing-plan/skins/skin-style4.php',
-				'default' => true,
-				'preview' => 'assets/images/skins/pricing-plan/skin-style4.svg',
-			),
 		),
 	),
 
