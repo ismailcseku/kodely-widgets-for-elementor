@@ -21,7 +21,6 @@ class TM_Elementor_PricingBlock extends Widget_Base {
 		if( \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
 			$direction_suffix = is_rtl() ? '.rtl' : '';
 			wp_enqueue_style( 'tm-pricing-block-loader', KODELY_WIDGETS_ASSETS_URI . '/css/shortcodes/pricing-block/pricing-block-loader' . $direction_suffix . '.css' , array(), KODELY_WIDGETS_VERSION );
-			wp_enqueue_script( 'tm-pricing-block-script', KODELY_WIDGETS_ASSETS_URI . '/js/widgets/pricing-block.js' , array( 'jquery' ), KODELY_WIDGETS_VERSION, true );
 		}
 	}
 

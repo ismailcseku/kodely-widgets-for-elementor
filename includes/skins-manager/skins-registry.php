@@ -303,20 +303,6 @@ return array(
 				'default' => true,
 				'preview' => 'assets/images/skins/pricing-block/skin-style1.svg',
 			),
-			'skin-style2' => array(
-				'label'   => esc_html__( 'Skin Style2', 'kodely-widgets-for-elementor' ),
-				'class'   => 'KodelyAddons\\Widgets\\PricingBlock\\Skins\\Skin_Style2',
-				'file'    => 'widgets/pricing-block/skins/skin-style2.php',
-				'default' => true,
-				'preview' => 'assets/images/skins/pricing-block/skin-style2.svg',
-			),
-			'skin-style3' => array(
-				'label'   => esc_html__( 'Skin Style3', 'kodely-widgets-for-elementor' ),
-				'class'   => 'KodelyAddons\\Widgets\\PricingBlock\\Skins\\Skin_Style3',
-				'file'    => 'widgets/pricing-block/skins/skin-style3.php',
-				'default' => true,
-				'preview' => 'assets/images/skins/pricing-block/skin-style3.svg',
-			),
 		),
 	),
 
