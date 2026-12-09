@@ -11,7 +11,7 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 <a  href="<?php echo esc_url( $button['url'] ); ?>"
 		<?php if ( ! empty( $link['is_external'] ) ) : ?> target="_blank"<?php endif; ?>
 		<?php if ( ! empty( $link['nofollow'] ) ) : ?> rel="nofollow"<?php endif; ?>
-		class="elementor-button bg-white btn-style1">
+		class="elementor-button btn-style1">
 
   <span class="theme-btn-arrow-left">
 		<?php if( ! empty( $button_icon['value'] ) ) { ?>

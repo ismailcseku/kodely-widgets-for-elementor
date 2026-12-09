@@ -19,7 +19,7 @@ class Skin_Style1 extends Elementor_Skin_Base {
 
 
 	public function get_title() {
-		return __( 'Theme Button Style1', 'kodely-widgets-for-elementor' );
+		return __( 'Button Style1', 'kodely-widgets-for-elementor' );
 	}
 
 

@@ -15,8 +15,6 @@
 /*Btn Style 5*/
 .btn-style5 {
   position: relative;
-  font-size: 14px;
-  font-weight: 600;
   border-radius: 60px;
   padding: 7px 31px 7px 7px;
   color: var(--theme-color1-text-color);
