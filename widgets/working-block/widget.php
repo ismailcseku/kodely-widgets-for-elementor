@@ -20,7 +20,7 @@ class TM_Elementor_WorkingBlock extends Widget_Base {
 		parent::__construct($data, $args);
 		if( \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
 			$direction_suffix = is_rtl() ? '.rtl' : '';
-			wp_enqueue_style( 'tm-working-block-loader', KODELY_WIDGETS_ASSETS_URI . '/css/shortcodes/working-block/working-block-loader' . $direction_suffix . '.css' );
+			wp_enqueue_style( 'tm-working-block-loader', KODELY_WIDGETS_ASSETS_URI . '/css/shortcodes/working-block/working-block-loader' . $direction_suffix . '.css', array(), KODELY_WIDGETS_VERSION );
 		}
 	}
 
