@@ -4,7 +4,7 @@ Tags: elementor, addons, widgets, gallery, team
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,14 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 
 == Changelog ==
 
+= 1.2.1 =
+* Removed Pricing Block skins 2 and 3. Skin 1 remains.
+* Removed Pricing Plan skins 2, 3, and 4. The default layout matches skin 1.
+* The Theme Button default layout matches skin 1.
+* Service Block skin 5 keeps its photo inside the card when the window is resized.
+* Isotope grids and carousels recalculate from the column width on resize.
+* Added shared carousel arrow and pagination styles for every slider.
+
 = 1.2.0 =
 * Added Circle Text and Before After Slider widgets.
 * Added Section Title styles and removed unused Section Title options.
@@ -105,6 +113,9 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Updates Pricing Block, Pricing Plan, Theme Button, Service Block skin 5, and carousel layout on resize.
 
 = 1.2.0 =
 Adds Circle Text and Before After Slider, and updates Section Title, Working Process Block, List, and blog styles.
