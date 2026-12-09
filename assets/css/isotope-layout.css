@@ -9,6 +9,10 @@
 	clear: both;
 }
 
+.isotope-layout {
+	overflow-x: clip;
+}
+
 .isotope-layout .isotope-layout-inner {
 	position: relative;
 	margin: 0 -15px;
@@ -74,7 +78,7 @@
 }
 
 .isotope-layout.grid-2 .isotope-item {
-	width: 49.98%;
+	width: calc(50% - 0.5px);
 }
 
 .isotope-layout.grid-2 .isotope-item.tm-masonry-large-wide,
@@ -83,7 +87,7 @@
 }
 
 .isotope-layout.grid-3 .isotope-item {
-	width: 33.33%;
+	width: calc(100% / 3 - 0.5px);
 }
 
 .isotope-layout.grid-3 .isotope-item.tm-masonry-large-wide,
@@ -219,7 +223,7 @@
 /* Responsive */
 @media (max-width: 1024px) {
 	.isotope-layout:not(.grid-1) .isotope-item {
-		width: 49.98% !important;
+		width: calc(50% - 0.5px) !important;
 	}
 
 	.isotope-layout .isotope-item.tm-masonry-large-wide,

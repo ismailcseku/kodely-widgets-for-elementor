@@ -120,6 +120,9 @@
       new Swiper($inner[0], {
         effect: this_item.attr('data-effect') ? this_item.attr('data-effect') : 'slide',
         allowTouchMove: parseBoolAttr(this_item, 'data-allowtouchmove', true),
+        breakpointsBase: 'container',
+        observer: true,
+        observeParents: true,
         slidesPerView: this_item.attr('data-items') ? Number(this_item.attr('data-items')) : 4,
         spaceBetween: this_item.attr('data-space') ? Number(this_item.data('space')) : 15,
         loop: parseBoolAttr(this_item, 'data-loop', false),

@@ -38,6 +38,8 @@
 			originLeft: !isRTL(),
 			itemSelector: '.isotope-item',
 			layoutMode: 'fitRows',
+			percentPosition: false,
+			transitionDuration: 0,
 			filter: '*'
 		};
 
@@ -79,6 +81,25 @@
 		if (typeof window.imagesLoaded === 'function') {
 			window.imagesLoaded($inner[0], run);
 		}
+
+		if (window.ResizeObserver && !$layout.data('kodelyObserved')) {
+			$layout.data('kodelyObserved', true);
+			var lastWidth = 0;
+			var frame = 0;
+			var observer = new ResizeObserver(function (entries) {
+				var width = Math.round(entries[0].contentRect.width);
+				if (!width || width === lastWidth) {
+					return;
+				}
+				lastWidth = width;
+				window.cancelAnimationFrame(frame);
+				frame = window.requestAnimationFrame(function () {
+					run();
+					window.requestAnimationFrame(run);
+				});
+			});
+			observer.observe($layout[0]);
+		}
 	};
 
 	var initScope = function ($scope) {
@@ -87,21 +108,6 @@
 			initLayout(this);
 		});
 	};
-
-	var resizeTimer;
-	$(window).on('resize', function () {
-		clearTimeout(resizeTimer);
-		resizeTimer = setTimeout(function () {
-			$('.isotope-layout.isotope-rendered').each(function () {
-				var $layout = $(this);
-				var $inner = $layout.children('.isotope-layout-inner');
-				resizeMasonryTiles($layout);
-				if ($inner.data('isotope')) {
-					$inner.isotope('layout');
-				}
-			});
-		}, 200);
-	});
 
 	$(window).on('elementor/frontend/init', function () {
 		if (!window.elementorFrontend || !window.elementorFrontend.hooks) {

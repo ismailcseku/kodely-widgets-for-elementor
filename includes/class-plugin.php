@@ -97,7 +97,7 @@ if ( ! class_exists( 'Kodely_Widgets_Plugin' ) ) {
 				'kodely-widgets-for-elementor-isotope',
 				KODELY_WIDGETS_ASSETS_URI . '/css/isotope-layout.css',
 				array(),
-				$ver
+				filemtime( KODELY_WIDGETS_ABS_PATH . 'assets/css/isotope-layout.css' )
 			);
 			wp_register_style(
 				'kodely-widgets-for-elementor',
@@ -111,7 +111,7 @@ if ( ! class_exists( 'Kodely_Widgets_Plugin' ) ) {
 				'kodely-widgets-for-elementor-widgets',
 				KODELY_WIDGETS_ASSETS_URI . '/css/widgets-core/mascot-core-widgets-style' . $direction_suffix . '.css',
 				array( 'kodely-widgets-for-elementor' ),
-				$ver
+				filemtime( KODELY_WIDGETS_ABS_PATH . 'assets/css/widgets-core/mascot-core-widgets-style' . $direction_suffix . '.css' )
 			);
 
 			wp_register_style(
@@ -154,7 +154,7 @@ if ( ! class_exists( 'Kodely_Widgets_Plugin' ) ) {
 				'kodely-widgets-for-elementor-isotope',
 				KODELY_WIDGETS_ASSETS_URI . '/js/isotope-init.js',
 				array( 'jquery', 'imagesloaded', 'isotope' ),
-				$ver,
+				filemtime( KODELY_WIDGETS_ABS_PATH . 'assets/js/isotope-init.js' ),
 				true
 			);
 
