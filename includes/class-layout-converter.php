@@ -174,7 +174,7 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 				if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) ) {
 					$element['elements'] = self::convert_elements( $element['elements'], $supported, $map, $unsupported_mode, $report );
 				}
-				$out[] = $element;
+				$out[] = self::repair_atomic_props( $element );
 			}
 
 			return $out;
@@ -199,7 +199,7 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 
 			if ( in_array( $type, $supported, true ) ) {
 				$report['kept'][ $type ] = isset( $report['kept'][ $type ] ) ? $report['kept'][ $type ] + 1 : 1;
-				return $element;
+				return self::repair_atomic_props( $element );
 			}
 
 			if ( 'remove' === $unsupported_mode ) {
@@ -209,7 +209,7 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 
 			if ( 'keep' === $unsupported_mode ) {
 				$report['kept'][ $type ] = isset( $report['kept'][ $type ] ) ? $report['kept'][ $type ] + 1 : 1;
-				return $element;
+				return self::repair_atomic_props( $element );
 			}
 
 			// Default: replace with HTML placeholder so paste/import does not fail.
@@ -298,6 +298,74 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 				'title' => $title,
 				'body'  => $body,
 			);
+		}
+
+		/**
+		 * Put back Elementor atomic prop markers and class lists the editor will accept.
+		 *
+		 * @param array $element Elementor element.
+		 * @return array
+		 */
+		private static function repair_atomic_props( array $element ) {
+			return self::restore_prop_types( $element );
+		}
+
+		/**
+		 * @param mixed $node Decoded JSON node.
+		 * @return mixed
+		 */
+		private static function restore_prop_types( $node ) {
+			if ( ! is_array( $node ) ) {
+				return $node;
+			}
+
+			$clean = array();
+			foreach ( $node as $key => $value ) {
+				$value = self::restore_prop_types( $value );
+				if ( is_string( $key ) && is_array( $value ) && array_key_exists( 'value', $value ) ) {
+					$extra = array_diff( array_keys( $value ), array( '$$type', 'value', 'disabled' ) );
+					if ( empty( $extra ) ) {
+						if ( empty( $value['$$type'] ) && preg_match( '/^[a-z][a-z0-9_-]*$/i', $key ) ) {
+							$value['$$type'] = $key;
+						}
+						if ( isset( $value['$$type'] ) && 'classes' === $value['$$type'] ) {
+							$value['value'] = self::sanitize_class_list( $value['value'] );
+						}
+					}
+				}
+				$clean[ $key ] = $value;
+			}
+
+			return $clean;
+		}
+
+		/**
+		 * Keep only class names Elementor's classes prop accepts.
+		 *
+		 * @param mixed $value Class list or a space-separated string.
+		 * @return string[]
+		 */
+		private static function sanitize_class_list( $value ) {
+			if ( is_string( $value ) ) {
+				$value = preg_split( '/\s+/', trim( $value ) );
+			}
+			if ( ! is_array( $value ) ) {
+				return array();
+			}
+
+			$classes = array();
+			foreach ( $value as $class_name ) {
+				if ( ! is_string( $class_name ) ) {
+					continue;
+				}
+				foreach ( preg_split( '/\s+/', trim( $class_name ) ) as $part ) {
+					if ( preg_match( '/^[a-z][a-z-_0-9]*$/i', $part ) ) {
+						$classes[] = $part;
+					}
+				}
+			}
+
+			return array_values( $classes );
 		}
 
 		/**

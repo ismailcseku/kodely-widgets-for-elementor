@@ -239,7 +239,8 @@ if ( ! class_exists( 'Kodely_Widgets_Converter_Page' ) ) {
 				foreach ( $node as $key => $value ) {
 					if ( is_string( $key ) ) {
 						$key = sanitize_text_field( $key );
-						if ( ! preg_match( '/^[A-Za-z0-9_-]+$/', $key ) ) {
+						// Elementor atomic props use "$$type". A key without "$" drops that marker and save fails with "classes: invalid_value".
+						if ( ! preg_match( '/^\$*[A-Za-z0-9_-]+$/', $key ) ) {
 							continue;
 						}
 					}
