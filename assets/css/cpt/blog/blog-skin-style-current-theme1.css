@@ -70,6 +70,7 @@
   gap: 10px;
   padding-top: 22px;
   margin-bottom: 3px;
+  padding-left: 0;
 }
 .blog-item-current-style1 .content .entry-meta li {
   color: var(--theme-color2);
@@ -162,7 +163,6 @@
   transform: translateX(-21px);
   transition: all 300ms ease;
   text-decoration: underline;
-  font-family: var(--body-font-family);
 }
 .blog-item-current-style1 .content .read .arrow-right {
   -webkit-transform: scale(1) translateX(-18px);

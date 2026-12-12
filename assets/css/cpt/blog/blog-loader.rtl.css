@@ -105,6 +105,7 @@
   gap: 10px;
   padding-top: 22px;
   margin-bottom: 3px;
+  padding-right: 0;
 }
 .blog-item-current-style1 .content .entry-meta li {
   color: var(--theme-color2);

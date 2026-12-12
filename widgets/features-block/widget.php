@@ -470,6 +470,29 @@ class TM_Elementor_FeaturesBlock extends Widget_Base {
 
 
 		$this->start_controls_section(
+			'style1_icon_styling',
+			[
+				'label' => esc_html__( 'Icon Background', 'kodely-widgets-for-elementor' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'_skin' => 'skin-style1',
+				],
+			]
+		);
+		$this->add_control(
+			'style1_icon_bg_color',
+			[
+				'label' => esc_html__( 'Icon Background', 'kodely-widgets-for-elementor' ),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#F4F8F1',
+				'selectors' => [
+					'{{WRAPPER}} .features-block-style1 .icon-block' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+		$this->end_controls_section();
+
+		$this->start_controls_section(
 			'title_options_styling',
 			[
 				'label' => esc_html__( 'Title Styling', 'kodely-widgets-for-elementor' ),
