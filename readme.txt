@@ -4,7 +4,7 @@ Tags: elementor, addons, widgets, gallery, team
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,11 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 
 == Changelog ==
 
+= 1.2.4 =
+* Moved the Working Process Block and Features Block skin color options onto their skin files.
+* Added icon color and background options for Service Block skin 8.
+* Added an icon color option for Features Block skin 4.
+
 = 1.2.3 =
 * Converted Elementor templates keep class settings, so the editor can save them.
 * Added a hover background color option for Working Process Block skin 1.
@@ -125,6 +130,9 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.4 =
+Adds icon color options for Service Block skin 8 and Features Block skin 4.
 
 = 1.2.3 =
 Fixes saving converted templates, and adds background color options for Working Process Block and Features Block.
