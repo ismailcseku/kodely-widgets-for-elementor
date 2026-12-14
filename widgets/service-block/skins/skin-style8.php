@@ -23,6 +23,36 @@ class Skin_Style8 extends Elementor_Skin_Base {
 
 	public function register_layout_controls( Widget_Base $widget ) {
 		$this->parent = $widget;
+
+		$this->start_controls_section(
+			'style8_icon_styling',
+			[
+				'label' => esc_html__( 'Icon', 'kodely-widgets-for-elementor' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+		$this->add_control(
+			'style8_icon_color',
+			[
+				'label' => esc_html__( 'Icon Color', 'kodely-widgets-for-elementor' ),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#1a1a1a',
+				'selectors' => [
+					'{{WRAPPER}} .service-block-style8 .image-box .icon' => 'color: {{VALUE}};',
+				],
+			]
+		);
+		$this->add_control(
+			'style8_icon_bg_color',
+			[
+				'label' => esc_html__( 'Icon Background', 'kodely-widgets-for-elementor' ),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .service-block-style8 .image-box .icon' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+		$this->end_controls_section();
 	}
 
 	public function render() {

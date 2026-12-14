@@ -23,6 +23,25 @@ class Skin_Style4 extends Elementor_Skin_Base {
 
 	public function register_layout_controls( Widget_Base $widget ) {
 		$this->parent = $widget;
+
+		$this->start_controls_section(
+			'style4_icon_styling',
+			[
+				'label' => esc_html__( 'Icon', 'kodely-widgets-for-elementor' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+		$this->add_control(
+			'style4_icon_color',
+			[
+				'label' => esc_html__( 'Icon Color', 'kodely-widgets-for-elementor' ),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .features-block-style4 .inner-block .icon-box i' => 'color: {{VALUE}};',
+				],
+			]
+		);
+		$this->end_controls_section();
 	}
 
 	public function render() {

@@ -23,6 +23,26 @@ class Skin_Style1 extends Elementor_Skin_Base {
 
 	public function register_layout_controls( Widget_Base $widget ) {
 		$this->parent = $widget;
+
+		$this->start_controls_section(
+			'style1_icon_styling',
+			[
+				'label' => esc_html__( 'Icon Background', 'kodely-widgets-for-elementor' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+		$this->add_control(
+			'style1_icon_bg_color',
+			[
+				'label' => esc_html__( 'Icon Background', 'kodely-widgets-for-elementor' ),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#F4F8F1',
+				'selectors' => [
+					'{{WRAPPER}} .features-block-style1 .icon-block' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+		$this->end_controls_section();
 	}
 
 	public function render() {
