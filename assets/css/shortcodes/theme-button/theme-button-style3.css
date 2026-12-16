@@ -13,7 +13,7 @@
 }
 
 /*Btn Style 3*/
-.btn-style3 {
+a.elementor-button.btn-style3 {
   background-color: var(--theme-color2);
   border: 1px solid rgba(248, 248, 248, 0.2);
   border-radius: 60px;
@@ -23,7 +23,7 @@
   padding-right: 27px;
   position: relative;
 }
-.btn-style3 .icon {
+a.elementor-button.btn-style3 .icon {
   align-items: center;
   background-color: var(--theme-color1);
   color: var(--theme-color1-text-color);
@@ -36,25 +36,25 @@
   z-index: 1;
   transition: all 400ms ease;
 }
-.btn-style3 .icon svg {
+a.elementor-button.btn-style3 .icon svg {
   fill: var(--theme-color1-text-color);
 }
-.btn-style3 .icon i,
-.btn-style3 .icon svg {
+a.elementor-button.btn-style3 .icon i,
+a.elementor-button.btn-style3 .icon svg {
   transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
   width: 10px;
 }
-.btn-style3 .icon i:first-child,
-.btn-style3 .icon svg:first-child {
+a.elementor-button.btn-style3 .icon i:first-child,
+a.elementor-button.btn-style3 .icon svg:first-child {
   transform: translateX(5px);
   transition-delay: 0s;
 }
-.btn-style3 .icon i:last-child,
-.btn-style3 .icon svg:last-child {
+a.elementor-button.btn-style3 .icon i:last-child,
+a.elementor-button.btn-style3 .icon svg:last-child {
   transform: translateX(-100px);
   transition-delay: 0s;
 }
-.btn-style3:before {
+a.elementor-button.btn-style3:before {
   background-color: var(--theme-color1);
   bottom: 10px;
   border-radius: 50px;
@@ -68,20 +68,20 @@
   z-index: 0;
   transition: all 400ms ease;
 }
-.btn-style3:hover {
+a.elementor-button.btn-style3:hover {
   color: var(--theme-color1-text-color);
 }
-.btn-style3:hover i:first-child,
-.btn-style3:hover svg:first-child {
+a.elementor-button.btn-style3:hover i:first-child,
+a.elementor-button.btn-style3:hover svg:first-child {
   transform: translateX(200px);
   transition-delay: 0s;
 }
-.btn-style3:hover i:last-child,
-.btn-style3:hover svg:last-child {
+a.elementor-button.btn-style3:hover i:last-child,
+a.elementor-button.btn-style3:hover svg:last-child {
   transform: translateX(0);
   transition-delay: 0.1s;
 }
-.btn-style3:hover:before {
+a.elementor-button.btn-style3:hover:before {
   left: 11px;
   width: calc(100% - 16px);
 }

@@ -90,7 +90,7 @@
   position: relative;
 }
 .testimonial-block-style3 .inner-box .author-info .info-box .thumb {
-  background: var(--gradient-10);
+  background: var(--gradient-1);
   border-radius: 50%;
   margin: 0 18px 0 0;
   overflow: hidden;

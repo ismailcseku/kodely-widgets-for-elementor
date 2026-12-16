@@ -1,6 +1,8 @@
 @import "../../bootstrap-loader";
 
-.btn-style1 {
+// a.elementor-button keeps this skin above Elementor's .elementor-button rule
+// and the kit's .elementor-kit-N .elementor-button rule, whatever the load order.
+a.elementor-button.btn-style1 {
   display: inline-flex;
   align-items: center;
   gap: 0px;

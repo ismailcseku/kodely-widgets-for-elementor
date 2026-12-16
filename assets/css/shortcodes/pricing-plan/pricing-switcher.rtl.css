@@ -198,7 +198,7 @@
 }
 
 .tm-pricing-plan-switcher {
-  color: var(--heading-color);
+  color: var(--theme-color2);
   font-size: 19px;
   letter-spacing: -0.2px;
   display: -webkit-box;

@@ -13,7 +13,7 @@
 }
 
 /*Btn Style 5*/
-.btn-style5 {
+a.elementor-button.btn-style5 {
   position: relative;
   border-radius: 60px;
   padding: 7px 31px 7px 7px;
@@ -30,42 +30,42 @@
   gap: 8px;
   transition: all 300ms ease;
 }
-.btn-style5:hover {
+a.elementor-button.btn-style5:hover {
   color: #fff;
   border: 1px solid rgba(248, 248, 248, 0.2);
   background: rgba(248, 248, 248, 0.2);
 }
-.btn-style5:hover:focus, .btn-style5:hover:active {
+a.elementor-button.btn-style5:hover:focus, a.elementor-button.btn-style5:hover:active {
   color: #fff;
 }
-.btn-style5:hover .dot-box {
+a.elementor-button.btn-style5:hover .dot-box {
   background: var(--theme-color1);
 }
-.btn-style5:hover .dot-box .dot-item {
+a.elementor-button.btn-style5:hover .dot-box .dot-item {
   right: calc(50% - 7px);
   top: calc(50% - 2.5px);
   background: #333;
 }
-.btn-style5:hover .dot-box .dot-item:before {
+a.elementor-button.btn-style5:hover .dot-box .dot-item:before {
   right: 7px;
   top: 7px;
   background: #333;
 }
-.btn-style5:hover .dot-box .dot-item:after {
+a.elementor-button.btn-style5:hover .dot-box .dot-item:after {
   right: 7px;
   bottom: 7px;
   background: #333;
 }
-.btn-style5:hover:before {
+a.elementor-button.btn-style5:hover:before {
   -webkit-transform: scale(1, 1);
   transform: scale(1, 1);
   -webkit-transform-origin: bottom right;
   transform-origin: bottom right;
 }
-.btn-style5:focus, .btn-style5:active {
+a.elementor-button.btn-style5:focus, a.elementor-button.btn-style5:active {
   color: var(--theme-color1-text-color);
 }
-.btn-style5 .dot-box {
+a.elementor-button.btn-style5 .dot-box {
   color: #fff;
   border-radius: 50%;
   font-size: 12px;
@@ -78,7 +78,7 @@
   -webkit-transition: all 300ms ease;
   transition: all 300ms ease;
 }
-.btn-style5 .dot-box .dot-item {
+a.elementor-button.btn-style5 .dot-box .dot-item {
   background-color: #fff;
   border-radius: 50%;
   height: 5px;
@@ -90,7 +90,7 @@
   -webkit-transition: all 300ms ease;
   transition: all 300ms ease;
 }
-.btn-style5 .dot-box .dot-item:before {
+a.elementor-button.btn-style5 .dot-box .dot-item:before {
   background-color: #fff;
   border-radius: 50%;
   content: "";
@@ -102,7 +102,7 @@
   -webkit-transition: all 300ms ease;
   transition: all 300ms ease;
 }
-.btn-style5 .dot-box .dot-item:after {
+a.elementor-button.btn-style5 .dot-box .dot-item:after {
   background-color: #fff;
   border-radius: 50%;
   content: "";
@@ -114,7 +114,7 @@
   -webkit-transition: all 300ms ease;
   transition: all 300ms ease;
 }
-.btn-style5:before {
+a.elementor-button.btn-style5:before {
   position: absolute;
   right: 0;
   top: 0;

@@ -489,7 +489,7 @@
   position: relative;
 }
 .testimonial-block-style3 .inner-box .author-info .info-box .thumb {
-  background: var(--gradient-10);
+  background: var(--gradient-1);
   border-radius: 50%;
   margin: 0 18px 0 0;
   overflow: hidden;
@@ -757,11 +757,11 @@
     font-size: 16px;
   }
 }
-.testimonial-block-style4.border-none .client-item {
-  background: var(--theme-color3);
-}
 .testimonial-block-style4.border-none {
   border: none;
+}
+.testimonial-block-style4.border-none .client-item {
+  background: var(--theme-color3);
 }
 
 .tm-sc-testimonials .testimonial-block-style4 .star-rating {
@@ -863,8 +863,6 @@
   border-radius: 20px;
   border: 1px solid #c9c9c9;
   background-color: var(--theme-color-white);
-}
-.testimonial-block-style5::before {
   z-index: -1;
   top: 30px;
   height: initial;

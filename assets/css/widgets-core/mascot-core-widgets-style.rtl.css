@@ -60,7 +60,7 @@
 .tm-header-top-info ul li a {
   display: inline-block;
   color: #fff;
-  font-weight: var(--body-font-weight);
+  font-weight: inherit;
 }
 .tm-header-top-info ul li i,
 .tm-header-top-info ul li svg {

@@ -29,7 +29,6 @@
   position: absolute;
   left: -70px;
   top: -20px;
-  font-family: var(--body-font-family);
   font-size: 80px;
   z-index: 1;
   transition: all 300ms ease;

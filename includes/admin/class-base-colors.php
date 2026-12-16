@@ -31,16 +31,34 @@ if ( ! class_exists( 'Kodely_Widgets_Base_Colors' ) ) {
 		}
 
 		/**
-		 * Default per-slot settings (custom hex).
+		 * Elementor Site Settings > Global Colors each slot follows until it is changed
+		 * on the Base default colors page.
+		 *
+		 * @return array<string,string>
+		 */
+		public static function default_global_ids() {
+			return array(
+				'color1' => 'primary',
+				'color2' => 'text',
+				'color3' => 'secondary',
+				'color4' => 'accent',
+			);
+		}
+
+		/**
+		 * Default per-slot settings. Each slot follows an Elementor Global Color, so
+		 * a template kit import styles the widgets from its own Site Settings. The hex
+		 * is the fallback when Elementor has no matching global color.
 		 *
 		 * @return array<string,array{source:string,global_id:string,hex:string}>
 		 */
 		public static function default_settings() {
-			$out = array();
+			$global_ids = self::default_global_ids();
+			$out        = array();
 			foreach ( self::defaults() as $key => $hex ) {
 				$out[ $key ] = array(
-					'source'    => 'custom',
-					'global_id' => '',
+					'source'    => 'global',
+					'global_id' => isset( $global_ids[ $key ] ) ? $global_ids[ $key ] : '',
 					'hex'       => $hex,
 				);
 			}
@@ -266,6 +284,26 @@ if ( ! class_exists( 'Kodely_Widgets_Base_Colors' ) ) {
 		}
 
 		/**
+		 * Lighten (toward white) or darken (toward black) a hex color.
+		 *
+		 * @param string $hex    Hex color.
+		 * @param float  $amount 0..1 share moved toward the target.
+		 * @param bool   $lighten True to lighten, false to darken.
+		 * @return string
+		 */
+		public static function shade_hex( $hex, $amount, $lighten ) {
+			$hex    = ltrim( self::sanitize_hex( $hex ), '#' );
+			$target = $lighten ? 255 : 0;
+			$out    = '#';
+			foreach ( array( 0, 2, 4 ) as $offset ) {
+				$channel = hexdec( substr( $hex, $offset, 2 ) );
+				$channel = (int) round( $channel + ( $target - $channel ) * $amount );
+				$out    .= str_pad( dechex( max( 0, min( 255, $channel ) ) ), 2, '0', STR_PAD_LEFT );
+			}
+			return $out;
+		}
+
+		/**
 		 * CSS custom properties block.
 		 *
 		 * @return string
@@ -288,6 +326,8 @@ if ( ! class_exists( 'Kodely_Widgets_Base_Colors' ) ) {
 				$lines[] = '--theme-color' . $n . '-rgb:' . self::hex_to_rgb_channels( $resolved ) . ';';
 				$lines[] = '--theme-color' . $n . '-text-color:' . self::contrast_text( $resolved ) . ';';
 				$lines[] = '--text-color-bg-theme-color' . $n . ':' . self::contrast_text( $resolved ) . ';';
+				$lines[] = '--theme-color' . $n . '-lighter:' . self::shade_hex( $resolved, 0.2, true ) . ';';
+				$lines[] = '--theme-color' . $n . '-darker:' . self::shade_hex( $resolved, 0.2, false ) . ';';
 			}
 
 			$lines[] = '}';
@@ -428,7 +468,7 @@ if ( ! class_exists( 'Kodely_Widgets_Base_Colors' ) ) {
 			<div class="wrap kodely-base-colors">
 				<h1><?php esc_html_e( 'Base default colors', 'kodely-widgets-for-elementor' ); ?></h1>
 				<p class="kodely-base-colors__intro">
-					<?php esc_html_e( 'These colors set the CSS variables used across Kodely Widgets skins (--theme-color1 through --theme-color4). Choose an Elementor Global Color to stay in sync with Site Settings, or pick a custom hex.', 'kodely-widgets-for-elementor' ); ?>
+					<?php esc_html_e( 'These colors set the CSS variables used across Kodely Widgets skins (--theme-color1 through --theme-color4). By default they follow Elementor Site Settings: Primary, Text, Secondary and Accent. Choose a different Elementor Global Color, or pick a custom hex.', 'kodely-widgets-for-elementor' ); ?>
 				</p>
 
 				<?php if ( empty( $globals ) ) : ?>

@@ -1,4 +1,4 @@
-.btn-style1 {
+a.elementor-button.btn-style1 {
   display: inline-flex;
   align-items: center;
   gap: 0px;
@@ -13,24 +13,24 @@
   padding-right: 30px;
   transition: all 300ms ease;
 }
-.btn-style1:hover {
+a.elementor-button.btn-style1:hover {
   color: var(--theme-color1-text-color);
   padding-left: 38px;
   padding-right: 10px !important;
   gap: 0;
 }
-.btn-style1:hover .theme-btn-arrow-left {
+a.elementor-button.btn-style1:hover .theme-btn-arrow-left {
   scale: 1;
   right: 10px;
 }
-.btn-style1:hover .theme-btn-arrow-right {
+a.elementor-button.btn-style1:hover .theme-btn-arrow-right {
   scale: 0;
 }
-.btn-style1:hover .theme-btn {
+a.elementor-button.btn-style1:hover .theme-btn {
   transform: translateX(-55px);
 }
-.btn-style1 .theme-btn-arrow-left,
-.btn-style1 .theme-btn-arrow-right {
+a.elementor-button.btn-style1 .theme-btn-arrow-left,
+a.elementor-button.btn-style1 .theme-btn-arrow-right {
   height: 40px;
   line-height: 40px;
   width: 40px;
@@ -44,23 +44,23 @@
   transition: 0.4s;
   text-align: center;
 }
-.btn-style1 .theme-btn-arrow-right i {
+a.elementor-button.btn-style1 .theme-btn-arrow-right i {
   rotate: -30deg;
 }
-.btn-style1 .theme-btn-arrow-left {
+a.elementor-button.btn-style1 .theme-btn-arrow-left {
   scale: 0;
   right: 0;
   left: auto;
   position: absolute;
 }
-.btn-style1 .theme-btn {
+a.elementor-button.btn-style1 .theme-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   transition: 0.4s;
 }
 
-.btn-style2 {
+a.elementor-button.btn-style2 {
   display: inline-flex;
   align-items: center;
   gap: 0px;
@@ -75,24 +75,24 @@
   padding-left: 10px;
   padding-right: 30px;
 }
-.btn-style2:hover {
+a.elementor-button.btn-style2:hover {
   padding-left: 38px;
   padding-right: 10px !important;
   gap: 0;
 }
-.btn-style2:hover .theme-btn-arrow-left {
+a.elementor-button.btn-style2:hover .theme-btn-arrow-left {
   scale: 1;
   right: 10px;
 }
-.btn-style2:hover .theme-btn-arrow-right {
+a.elementor-button.btn-style2:hover .theme-btn-arrow-right {
   scale: 0;
 }
-.btn-style2:hover .theme-btn {
+a.elementor-button.btn-style2:hover .theme-btn {
   transform: translateX(-55px);
   color: var(--theme-color2);
 }
-.btn-style2 .theme-btn-arrow-left,
-.btn-style2 .theme-btn-arrow-right {
+a.elementor-button.btn-style2 .theme-btn-arrow-left,
+a.elementor-button.btn-style2 .theme-btn-arrow-right {
   height: 40px;
   line-height: 40px;
   width: 40px;
@@ -106,23 +106,23 @@
   transition: 0.4s;
   text-align: center;
 }
-.btn-style2 .theme-btn-arrow-left i,
-.btn-style2 .theme-btn-arrow-right i {
+a.elementor-button.btn-style2 .theme-btn-arrow-left i,
+a.elementor-button.btn-style2 .theme-btn-arrow-right i {
   rotate: -30deg;
 }
-.btn-style2 .theme-btn-arrow-left {
+a.elementor-button.btn-style2 .theme-btn-arrow-left {
   scale: 0;
   right: 0;
   left: auto;
   position: absolute;
 }
-.btn-style2 .theme-btn {
+a.elementor-button.btn-style2 .theme-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   transition: 0.4s;
 }
-.btn-style2.bg-white {
+a.elementor-button.btn-style2.bg-white {
   background-color: #fff !important;
 }
 
@@ -141,7 +141,7 @@
 }
 
 /*Btn Style 3*/
-.btn-style3 {
+a.elementor-button.btn-style3 {
   background-color: var(--theme-color2);
   border: 1px solid rgba(248, 248, 248, 0.2);
   border-radius: 60px;
@@ -151,7 +151,7 @@
   padding-left: 27px;
   position: relative;
 }
-.btn-style3 .icon {
+a.elementor-button.btn-style3 .icon {
   align-items: center;
   background-color: var(--theme-color1);
   color: var(--theme-color1-text-color);
@@ -164,25 +164,25 @@
   z-index: 1;
   transition: all 400ms ease;
 }
-.btn-style3 .icon svg {
+a.elementor-button.btn-style3 .icon svg {
   fill: var(--theme-color1-text-color);
 }
-.btn-style3 .icon i,
-.btn-style3 .icon svg {
+a.elementor-button.btn-style3 .icon i,
+a.elementor-button.btn-style3 .icon svg {
   transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
   width: 10px;
 }
-.btn-style3 .icon i:first-child,
-.btn-style3 .icon svg:first-child {
+a.elementor-button.btn-style3 .icon i:first-child,
+a.elementor-button.btn-style3 .icon svg:first-child {
   transform: translateX(-5px);
   transition-delay: 0s;
 }
-.btn-style3 .icon i:last-child,
-.btn-style3 .icon svg:last-child {
+a.elementor-button.btn-style3 .icon i:last-child,
+a.elementor-button.btn-style3 .icon svg:last-child {
   transform: translateX(100px);
   transition-delay: 0s;
 }
-.btn-style3:before {
+a.elementor-button.btn-style3:before {
   background-color: var(--theme-color1);
   bottom: 10px;
   border-radius: 50px;
@@ -196,20 +196,20 @@
   z-index: 0;
   transition: all 400ms ease;
 }
-.btn-style3:hover {
+a.elementor-button.btn-style3:hover {
   color: var(--theme-color1-text-color);
 }
-.btn-style3:hover i:first-child,
-.btn-style3:hover svg:first-child {
+a.elementor-button.btn-style3:hover i:first-child,
+a.elementor-button.btn-style3:hover svg:first-child {
   transform: translateX(-200px);
   transition-delay: 0s;
 }
-.btn-style3:hover i:last-child,
-.btn-style3:hover svg:last-child {
+a.elementor-button.btn-style3:hover i:last-child,
+a.elementor-button.btn-style3:hover svg:last-child {
   transform: translateX(0);
   transition-delay: 0.1s;
 }
-.btn-style3:hover:before {
+a.elementor-button.btn-style3:hover:before {
   right: 11px;
   width: calc(100% - 16px);
 }
@@ -229,7 +229,7 @@
 }
 
 /*Btn Style 4*/
-.btn-style4 {
+a.elementor-button.btn-style4 {
   border: 1px solid #c2c1c1;
   border-radius: 60px;
   color: var(--theme-color3-text-color);
@@ -238,7 +238,7 @@
   padding-left: 27px;
   position: relative;
 }
-.btn-style4 .icon {
+a.elementor-button.btn-style4 .icon {
   align-items: center;
   background-color: var(--theme-color1);
   color: var(--theme-color1-text-color);
@@ -251,25 +251,25 @@
   z-index: 1;
   transition: all 400ms ease;
 }
-.btn-style4 .icon svg {
+a.elementor-button.btn-style4 .icon svg {
   fill: var(--theme-color1-text-color);
 }
-.btn-style4 .icon i,
-.btn-style4 .icon svg {
+a.elementor-button.btn-style4 .icon i,
+a.elementor-button.btn-style4 .icon svg {
   transition: transform 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
   width: 10px;
 }
-.btn-style4 .icon i:first-child,
-.btn-style4 .icon svg:first-child {
+a.elementor-button.btn-style4 .icon i:first-child,
+a.elementor-button.btn-style4 .icon svg:first-child {
   transform: translateX(-5px);
   transition-delay: 0s;
 }
-.btn-style4 .icon i:last-child,
-.btn-style4 .icon svg:last-child {
+a.elementor-button.btn-style4 .icon i:last-child,
+a.elementor-button.btn-style4 .icon svg:last-child {
   transform: translateX(100px);
   transition-delay: 0s;
 }
-.btn-style4:before {
+a.elementor-button.btn-style4:before {
   background-color: var(--theme-color1);
   bottom: 10px;
   border-radius: 50px;
@@ -283,20 +283,20 @@
   z-index: 0;
   transition: all 400ms ease;
 }
-.btn-style4:hover {
+a.elementor-button.btn-style4:hover {
   color: var(--theme-color1-text-color);
 }
-.btn-style4:hover i:first-child,
-.btn-style4:hover svg:first-child {
+a.elementor-button.btn-style4:hover i:first-child,
+a.elementor-button.btn-style4:hover svg:first-child {
   transform: translateX(-200px);
   transition-delay: 0s;
 }
-.btn-style4:hover i:last-child,
-.btn-style4:hover svg:last-child {
+a.elementor-button.btn-style4:hover i:last-child,
+a.elementor-button.btn-style4:hover svg:last-child {
   transform: translateX(0);
   transition-delay: 0.1s;
 }
-.btn-style4:hover:before {
+a.elementor-button.btn-style4:hover:before {
   right: 11px;
   width: calc(100% - 16px);
 }
@@ -316,7 +316,7 @@
 }
 
 /*Btn Style 5*/
-.btn-style5 {
+a.elementor-button.btn-style5 {
   position: relative;
   border-radius: 60px;
   padding: 7px 31px 7px 7px;
@@ -333,42 +333,42 @@
   gap: 8px;
   transition: all 300ms ease;
 }
-.btn-style5:hover {
+a.elementor-button.btn-style5:hover {
   color: #fff;
   border: 1px solid rgba(248, 248, 248, 0.2);
   background: rgba(248, 248, 248, 0.2);
 }
-.btn-style5:hover:focus, .btn-style5:hover:active {
+a.elementor-button.btn-style5:hover:focus, a.elementor-button.btn-style5:hover:active {
   color: #fff;
 }
-.btn-style5:hover .dot-box {
+a.elementor-button.btn-style5:hover .dot-box {
   background: var(--theme-color1);
 }
-.btn-style5:hover .dot-box .dot-item {
+a.elementor-button.btn-style5:hover .dot-box .dot-item {
   right: calc(50% - 7px);
   top: calc(50% - 2.5px);
   background: #333;
 }
-.btn-style5:hover .dot-box .dot-item:before {
+a.elementor-button.btn-style5:hover .dot-box .dot-item:before {
   right: 7px;
   top: 7px;
   background: #333;
 }
-.btn-style5:hover .dot-box .dot-item:after {
+a.elementor-button.btn-style5:hover .dot-box .dot-item:after {
   right: 7px;
   bottom: 7px;
   background: #333;
 }
-.btn-style5:hover:before {
+a.elementor-button.btn-style5:hover:before {
   -webkit-transform: scale(1, 1);
   transform: scale(1, 1);
   -webkit-transform-origin: bottom right;
   transform-origin: bottom right;
 }
-.btn-style5:focus, .btn-style5:active {
+a.elementor-button.btn-style5:focus, a.elementor-button.btn-style5:active {
   color: var(--theme-color1-text-color);
 }
-.btn-style5 .dot-box {
+a.elementor-button.btn-style5 .dot-box {
   color: #fff;
   border-radius: 50%;
   font-size: 12px;
@@ -381,7 +381,7 @@
   -webkit-transition: all 300ms ease;
   transition: all 300ms ease;
 }
-.btn-style5 .dot-box .dot-item {
+a.elementor-button.btn-style5 .dot-box .dot-item {
   background-color: #fff;
   border-radius: 50%;
   height: 5px;
@@ -393,7 +393,7 @@
   -webkit-transition: all 300ms ease;
   transition: all 300ms ease;
 }
-.btn-style5 .dot-box .dot-item:before {
+a.elementor-button.btn-style5 .dot-box .dot-item:before {
   background-color: #fff;
   border-radius: 50%;
   content: "";
@@ -405,7 +405,7 @@
   -webkit-transition: all 300ms ease;
   transition: all 300ms ease;
 }
-.btn-style5 .dot-box .dot-item:after {
+a.elementor-button.btn-style5 .dot-box .dot-item:after {
   background-color: #fff;
   border-radius: 50%;
   content: "";
@@ -417,7 +417,7 @@
   -webkit-transition: all 300ms ease;
   transition: all 300ms ease;
 }
-.btn-style5:before {
+a.elementor-button.btn-style5:before {
   position: absolute;
   right: 0;
   top: 0;

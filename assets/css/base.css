@@ -15,6 +15,8 @@
   --text-color-bg-theme-color2: #ffffff;
   --text-color-bg-theme-color3: #ffffff;
   --text-color-bg-theme-color4: #111827;
+  --gradient-1: linear-gradient(to right, rgba(var(--theme-color1-rgb), 1) 0%, rgba(var(--theme-color1-rgb), 0.37) 100%);
+  --gradient-2: linear-gradient(to left, rgba(var(--theme-color1-rgb), 1) 0%, rgba(var(--theme-color1-rgb), 0.7) 100%);
   --theme-color-white: #ffffff;
   --theme-color1-text-color: #ffffff;
   --theme-color2-text-color: #ffffff;
