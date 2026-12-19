@@ -23,6 +23,37 @@ class Skin_Style14 extends Elementor_Skin_Base {
 
 	public function register_layout_controls( Widget_Base $widget ) {
 		$this->parent = $widget;
+
+		$this->start_controls_section(
+			'style14_text_styling',
+			[
+				'label' => esc_html__( 'Title & Read More', 'kodely-widgets-for-elementor' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+		$this->add_control(
+			'style14_title_color',
+			[
+				'label' => esc_html__( 'Title Color', 'kodely-widgets-for-elementor' ),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .features-block-style14 .features-title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .features-block-style14 .features-title a' => 'color: {{VALUE}};',
+				],
+			]
+		);
+		$this->add_control(
+			'style14_read_more_color',
+			[
+				'label' => esc_html__( 'Read More Color', 'kodely-widgets-for-elementor' ),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .features-block-style14 .btn-view-details .btn-plain-text-with-arrow-right' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .features-block-style14 .btn-view-details .btn-plain-text-with-arrow-right:after' => 'color: {{VALUE}} !important;',
+				],
+			]
+		);
+		$this->end_controls_section();
 	}
 
 	public function render() {

@@ -1,6 +1,6 @@
 /**
  * Kodely Icons — curated Lucide subset (ISC License).
- * Business / UI focused (~253 icons).
+ * Business / UI focused (~273 icons).
  * https://lucide.dev
  */
 
@@ -84,6 +84,10 @@
   -webkit-mask-image: url(../icons/lucide/badge-check.svg);
   mask-image: url(../icons/lucide/badge-check.svg);
 }
+.ei-badge-dollar-sign:before {
+  -webkit-mask-image: url(../icons/lucide/badge-dollar-sign.svg);
+  mask-image: url(../icons/lucide/badge-dollar-sign.svg);
+}
 .ei-badge-percent:before {
   -webkit-mask-image: url(../icons/lucide/badge-percent.svg);
   mask-image: url(../icons/lucide/badge-percent.svg);
@@ -112,13 +116,17 @@
   -webkit-mask-image: url(../icons/lucide/book.svg);
   mask-image: url(../icons/lucide/book.svg);
 }
-.ei-bookmark:before {
-  -webkit-mask-image: url(../icons/lucide/bookmark.svg);
-  mask-image: url(../icons/lucide/bookmark.svg);
+.ei-book-heart:before {
+  -webkit-mask-image: url(../icons/lucide/book-heart.svg);
+  mask-image: url(../icons/lucide/book-heart.svg);
 }
 .ei-book-open:before {
   -webkit-mask-image: url(../icons/lucide/book-open.svg);
   mask-image: url(../icons/lucide/book-open.svg);
+}
+.ei-bookmark:before {
+  -webkit-mask-image: url(../icons/lucide/bookmark.svg);
+  mask-image: url(../icons/lucide/bookmark.svg);
 }
 .ei-bot:before {
   -webkit-mask-image: url(../icons/lucide/bot.svg);
@@ -127,6 +135,14 @@
 .ei-boxes:before {
   -webkit-mask-image: url(../icons/lucide/boxes.svg);
   mask-image: url(../icons/lucide/boxes.svg);
+}
+.ei-brain:before {
+  -webkit-mask-image: url(../icons/lucide/brain.svg);
+  mask-image: url(../icons/lucide/brain.svg);
+}
+.ei-brain-circuit:before {
+  -webkit-mask-image: url(../icons/lucide/brain-circuit.svg);
+  mask-image: url(../icons/lucide/brain-circuit.svg);
 }
 .ei-briefcase:before {
   -webkit-mask-image: url(../icons/lucide/briefcase.svg);
@@ -200,6 +216,10 @@
   -webkit-mask-image: url(../icons/lucide/chart-no-axes-column.svg);
   mask-image: url(../icons/lucide/chart-no-axes-column.svg);
 }
+.ei-chart-no-axes-combined:before {
+  -webkit-mask-image: url(../icons/lucide/chart-no-axes-combined.svg);
+  mask-image: url(../icons/lucide/chart-no-axes-combined.svg);
+}
 .ei-chart-pie:before {
   -webkit-mask-image: url(../icons/lucide/chart-pie.svg);
   mask-image: url(../icons/lucide/chart-pie.svg);
@@ -224,6 +244,10 @@
   -webkit-mask-image: url(../icons/lucide/chevron-right.svg);
   mask-image: url(../icons/lucide/chevron-right.svg);
 }
+.ei-chevron-up:before {
+  -webkit-mask-image: url(../icons/lucide/chevron-up.svg);
+  mask-image: url(../icons/lucide/chevron-up.svg);
+}
 .ei-chevrons-down:before {
   -webkit-mask-image: url(../icons/lucide/chevrons-down.svg);
   mask-image: url(../icons/lucide/chevrons-down.svg);
@@ -239,10 +263,6 @@
 .ei-chevrons-up:before {
   -webkit-mask-image: url(../icons/lucide/chevrons-up.svg);
   mask-image: url(../icons/lucide/chevrons-up.svg);
-}
-.ei-chevron-up:before {
-  -webkit-mask-image: url(../icons/lucide/chevron-up.svg);
-  mask-image: url(../icons/lucide/chevron-up.svg);
 }
 .ei-circle-check:before {
   -webkit-mask-image: url(../icons/lucide/circle-check.svg);
@@ -287,6 +307,10 @@
 .ei-clipboard-list:before {
   -webkit-mask-image: url(../icons/lucide/clipboard-list.svg);
   mask-image: url(../icons/lucide/clipboard-list.svg);
+}
+.ei-clipboard-pen:before {
+  -webkit-mask-image: url(../icons/lucide/clipboard-pen.svg);
+  mask-image: url(../icons/lucide/clipboard-pen.svg);
 }
 .ei-clock:before {
   -webkit-mask-image: url(../icons/lucide/clock.svg);
@@ -368,6 +392,10 @@
   -webkit-mask-image: url(../icons/lucide/droplet.svg);
   mask-image: url(../icons/lucide/droplet.svg);
 }
+.ei-ear:before {
+  -webkit-mask-image: url(../icons/lucide/ear.svg);
+  mask-image: url(../icons/lucide/ear.svg);
+}
 .ei-earth:before {
   -webkit-mask-image: url(../icons/lucide/earth.svg);
   mask-image: url(../icons/lucide/earth.svg);
@@ -412,13 +440,13 @@
   -webkit-mask-image: url(../icons/lucide/file-plus.svg);
   mask-image: url(../icons/lucide/file-plus.svg);
 }
-.ei-files:before {
-  -webkit-mask-image: url(../icons/lucide/files.svg);
-  mask-image: url(../icons/lucide/files.svg);
-}
 .ei-file-text:before {
   -webkit-mask-image: url(../icons/lucide/file-text.svg);
   mask-image: url(../icons/lucide/file-text.svg);
+}
+.ei-files:before {
+  -webkit-mask-image: url(../icons/lucide/files.svg);
+  mask-image: url(../icons/lucide/files.svg);
 }
 .ei-film:before {
   -webkit-mask-image: url(../icons/lucide/film.svg);
@@ -468,6 +496,10 @@
   -webkit-mask-image: url(../icons/lucide/globe.svg);
   mask-image: url(../icons/lucide/globe.svg);
 }
+.ei-goal:before {
+  -webkit-mask-image: url(../icons/lucide/goal.svg);
+  mask-image: url(../icons/lucide/goal.svg);
+}
 .ei-graduation-cap:before {
   -webkit-mask-image: url(../icons/lucide/graduation-cap.svg);
   mask-image: url(../icons/lucide/graduation-cap.svg);
@@ -479,6 +511,14 @@
 .ei-hand-coins:before {
   -webkit-mask-image: url(../icons/lucide/hand-coins.svg);
   mask-image: url(../icons/lucide/hand-coins.svg);
+}
+.ei-hand-heart:before {
+  -webkit-mask-image: url(../icons/lucide/hand-heart.svg);
+  mask-image: url(../icons/lucide/hand-heart.svg);
+}
+.ei-hand-helping:before {
+  -webkit-mask-image: url(../icons/lucide/hand-helping.svg);
+  mask-image: url(../icons/lucide/hand-helping.svg);
 }
 .ei-handshake:before {
   -webkit-mask-image: url(../icons/lucide/handshake.svg);
@@ -499,6 +539,10 @@
 .ei-heart-handshake:before {
   -webkit-mask-image: url(../icons/lucide/heart-handshake.svg);
   mask-image: url(../icons/lucide/heart-handshake.svg);
+}
+.ei-heart-plus:before {
+  -webkit-mask-image: url(../icons/lucide/heart-plus.svg);
+  mask-image: url(../icons/lucide/heart-plus.svg);
 }
 .ei-heart-pulse:before {
   -webkit-mask-image: url(../icons/lucide/heart-pulse.svg);
@@ -640,6 +684,10 @@
   -webkit-mask-image: url(../icons/lucide/message-circle.svg);
   mask-image: url(../icons/lucide/message-circle.svg);
 }
+.ei-message-circle-heart:before {
+  -webkit-mask-image: url(../icons/lucide/message-circle-heart.svg);
+  mask-image: url(../icons/lucide/message-circle-heart.svg);
+}
 .ei-message-square:before {
   -webkit-mask-image: url(../icons/lucide/message-square.svg);
   mask-image: url(../icons/lucide/message-square.svg);
@@ -684,9 +732,17 @@
   -webkit-mask-image: url(../icons/lucide/navigation.svg);
   mask-image: url(../icons/lucide/navigation.svg);
 }
+.ei-network:before {
+  -webkit-mask-image: url(../icons/lucide/network.svg);
+  mask-image: url(../icons/lucide/network.svg);
+}
 .ei-newspaper:before {
   -webkit-mask-image: url(../icons/lucide/newspaper.svg);
   mask-image: url(../icons/lucide/newspaper.svg);
+}
+.ei-notebook-pen:before {
+  -webkit-mask-image: url(../icons/lucide/notebook-pen.svg);
+  mask-image: url(../icons/lucide/notebook-pen.svg);
 }
 .ei-notepad-text:before {
   -webkit-mask-image: url(../icons/lucide/notepad-text.svg);
@@ -728,13 +784,13 @@
   -webkit-mask-image: url(../icons/lucide/pause.svg);
   mask-image: url(../icons/lucide/pause.svg);
 }
-.ei-pencil:before {
-  -webkit-mask-image: url(../icons/lucide/pencil.svg);
-  mask-image: url(../icons/lucide/pencil.svg);
-}
 .ei-pen-line:before {
   -webkit-mask-image: url(../icons/lucide/pen-line.svg);
   mask-image: url(../icons/lucide/pen-line.svg);
+}
+.ei-pencil:before {
+  -webkit-mask-image: url(../icons/lucide/pencil.svg);
+  mask-image: url(../icons/lucide/pencil.svg);
 }
 .ei-percent:before {
   -webkit-mask-image: url(../icons/lucide/percent.svg);
@@ -772,6 +828,14 @@
   -webkit-mask-image: url(../icons/lucide/plus.svg);
   mask-image: url(../icons/lucide/plus.svg);
 }
+.ei-podium:before {
+  -webkit-mask-image: url(../icons/lucide/podium.svg);
+  mask-image: url(../icons/lucide/podium.svg);
+}
+.ei-presentation:before {
+  -webkit-mask-image: url(../icons/lucide/presentation.svg);
+  mask-image: url(../icons/lucide/presentation.svg);
+}
 .ei-printer:before {
   -webkit-mask-image: url(../icons/lucide/printer.svg);
   mask-image: url(../icons/lucide/printer.svg);
@@ -779,6 +843,10 @@
 .ei-projector:before {
   -webkit-mask-image: url(../icons/lucide/projector.svg);
   mask-image: url(../icons/lucide/projector.svg);
+}
+.ei-puzzle:before {
+  -webkit-mask-image: url(../icons/lucide/puzzle.svg);
+  mask-image: url(../icons/lucide/puzzle.svg);
 }
 .ei-quote:before {
   -webkit-mask-image: url(../icons/lucide/quote.svg);
@@ -891,6 +959,10 @@
 .ei-smartphone:before {
   -webkit-mask-image: url(../icons/lucide/smartphone.svg);
   mask-image: url(../icons/lucide/smartphone.svg);
+}
+.ei-smile:before {
+  -webkit-mask-image: url(../icons/lucide/smile.svg);
+  mask-image: url(../icons/lucide/smile.svg);
 }
 .ei-sparkles:before {
   -webkit-mask-image: url(../icons/lucide/sparkles.svg);
@@ -1008,6 +1080,10 @@
   -webkit-mask-image: url(../icons/lucide/users.svg);
   mask-image: url(../icons/lucide/users.svg);
 }
+.ei-users-round:before {
+  -webkit-mask-image: url(../icons/lucide/users-round.svg);
+  mask-image: url(../icons/lucide/users-round.svg);
+}
 .ei-utensils:before {
   -webkit-mask-image: url(../icons/lucide/utensils.svg);
   mask-image: url(../icons/lucide/utensils.svg);
@@ -1031,6 +1107,10 @@
 .ei-wifi:before {
   -webkit-mask-image: url(../icons/lucide/wifi.svg);
   mask-image: url(../icons/lucide/wifi.svg);
+}
+.ei-workflow:before {
+  -webkit-mask-image: url(../icons/lucide/workflow.svg);
+  mask-image: url(../icons/lucide/workflow.svg);
 }
 .ei-wrench:before {
   -webkit-mask-image: url(../icons/lucide/wrench.svg);

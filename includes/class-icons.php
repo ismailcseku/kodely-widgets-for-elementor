@@ -16,7 +16,7 @@ if ( ! class_exists( 'Kodely_Widgets_Icons' ) ) {
 	class Kodely_Widgets_Icons {
 
 		const LIBRARY = 'kodely-icons';
-		const VER     = '1.1.0';
+		const VER     = '1.2.0';
 
 		public static function init() {
 			add_filter( 'elementor/icons_manager/additional_tabs', array( __CLASS__, 'register_tab' ) );
