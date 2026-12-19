@@ -4,7 +4,7 @@ Tags: elementor, addons, widgets, gallery, team
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.7
+Stable tag: 1.2.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,9 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 
 == Changelog ==
 
+= 1.2.8 =
+* Updated Blog skin Style1 and Team Block skin 1 stylesheets.
+
 = 1.2.7 =
 * Blog skin Style1 uses the same image hover treatment as Style2.
 
@@ -142,6 +145,9 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.8 =
+Updated Blog skin Style1 and Team Block skin 1 stylesheets.
 
 = 1.2.7 =
 Blog skin Style1 image hover matches Style2.
