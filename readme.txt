@@ -4,7 +4,7 @@ Tags: elementor, addons, widgets, gallery, team
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,9 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 
 == Changelog ==
 
+= 1.2.7 =
+* Blog skin Style1 uses the same image hover treatment as Style2.
+
 = 1.2.6 =
 * Theme color variables are also set on the page body, so they follow the live Elementor Site Settings colors.
 
@@ -139,6 +142,9 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.7 =
+Blog skin Style1 image hover matches Style2.
 
 = 1.2.6 =
 Widget colors follow the live Elementor Site Settings colors.
