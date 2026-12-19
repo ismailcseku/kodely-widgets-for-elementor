@@ -25,10 +25,21 @@ class Skin_Style14 extends Elementor_Skin_Base {
 		$this->parent = $widget;
 
 		$this->start_controls_section(
-			'style14_text_styling',
+			'style14_card_styling',
 			[
-				'label' => esc_html__( 'Title & Read More', 'kodely-widgets-for-elementor' ),
+				'label' => esc_html__( 'Card', 'kodely-widgets-for-elementor' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+		$this->add_control(
+			'style14_card_bg_color',
+			[
+				'label' => esc_html__( 'Background Color', 'kodely-widgets-for-elementor' ),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'default' => '#eef5f3',
+				'selectors' => [
+					'{{WRAPPER}} .features-block-style14 .inner' => 'background-color: {{VALUE}};',
+				],
 			]
 		);
 		$this->add_control(
