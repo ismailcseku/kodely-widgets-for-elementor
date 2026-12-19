@@ -5,17 +5,15 @@
 
 .team-skin-style1 {
   /* team-social defaults */
-}
-.team-skin-style1 .team-social {
-  padding: 0;
-  list-style: none;
-}
-.team-skin-style1 {
   padding: 10px;
   background-color: var(--theme-color-white);
   border-radius: 20px;
   position: relative;
   z-index: 9;
+}
+.team-skin-style1 .team-social {
+  padding: 0;
+  list-style: none;
 }
 .team-skin-style1 .team-media {
   overflow: hidden;
@@ -147,7 +145,7 @@
   }
 }
 .team-skin-style1 .team-content .team-social a:hover {
-  background: #ffffff;
+  background: #111;
   background-position: 0% 0;
 }
 .team-skin-style1:hover .team-media img:first-child {
@@ -416,14 +414,12 @@
 
 .team-skin-style4 {
   /* team-social defaults */
+  position: relative;
+  margin-bottom: 40px !important;
 }
 .team-skin-style4 .team-social {
   padding: 0;
   list-style: none;
-}
-.team-skin-style4 {
-  position: relative;
-  margin-bottom: 40px !important;
 }
 .team-skin-style4 .inner-box {
   position: relative;
@@ -714,15 +710,13 @@
 
 .team-skin-style6 {
   /* team-social defaults */
+  position: relative;
+  margin-bottom: 45px;
+  transition: all 300ms ease-in-out 0s;
 }
 .team-skin-style6 .team-social {
   padding: 0;
   list-style: none;
-}
-.team-skin-style6 {
-  position: relative;
-  margin-bottom: 45px;
-  transition: all 300ms ease-in-out 0s;
 }
 .team-skin-style6 .team-thumb {
   overflow: hidden;
@@ -810,14 +804,12 @@
 
 .team-skin-style7 {
   /* team-social defaults */
+  position: relative;
+  z-index: 1;
 }
 .team-skin-style7 .team-social {
   padding: 0;
   list-style: none;
-}
-.team-skin-style7 {
-  position: relative;
-  z-index: 1;
 }
 .team-skin-style7 .inner-block {
   background-color: #131420;
@@ -1070,15 +1062,13 @@
 
 .team-skin-style9 {
   /* team-social defaults */
+  position: relative;
+  margin-bottom: 30px;
+  z-index: 1;
 }
 .team-skin-style9 .team-social {
   padding: 0;
   list-style: none;
-}
-.team-skin-style9 {
-  position: relative;
-  margin-bottom: 30px;
-  z-index: 1;
 }
 .team-skin-style9 .inner {
   position: relative;
@@ -1289,14 +1279,12 @@
 
 .team-skin-style11 {
   /* team-social defaults */
+  position: relative;
+  margin-bottom: 30px;
 }
 .team-skin-style11 .team-social {
   padding: 0;
   list-style: none;
-}
-.team-skin-style11 {
-  position: relative;
-  margin-bottom: 30px;
 }
 .team-skin-style11 .inner-box {
   position: relative;
@@ -1525,14 +1513,12 @@
 
 .team-skin-style12 {
   /* team-social defaults */
+  position: relative;
+  margin-bottom: 50px;
 }
 .team-skin-style12 .team-social {
   padding: 0;
   list-style: none;
-}
-.team-skin-style12 {
-  position: relative;
-  margin-bottom: 50px;
 }
 .team-skin-style12 .inner-box {
   position: relative;
@@ -1851,15 +1837,13 @@
 }
 .team-skin-style14 .inner-box:hover .image-box .thumb .team-social {
   background-color: #fff;
+  opacity: 1;
 }
 .team-skin-style14 .inner-box:hover .image-box .thumb .team-social a {
   color: var(--theme-color1);
 }
 .team-skin-style14 .inner-box:hover .image-box .thumb .team-social a:hover {
   color: var(--theme-color1);
-}
-.team-skin-style14 .inner-box:hover .image-box .thumb .team-social {
-  opacity: 1;
 }
 .team-skin-style14 .inner-box:hover .image-box .thumb .team-social ul {
   transform: scaleX(1);
@@ -2038,12 +2022,10 @@
   padding: 17px 30px;
   border-radius: 20px;
   background-color: #fcf2ea;
+  text-align: center;
 }
 body.tm-dark-layout .team-skin-style15 .inner-box .content-box {
   background-color: #1c1c1c;
-}
-.team-skin-style15 .inner-box .content-box {
-  text-align: center;
 }
 @media (max-width: 767.98px) {
   .team-skin-style15 .inner-box .content-box {
@@ -2306,14 +2288,12 @@ body.tm-dark-layout .team-skin-style15 .inner-box .content-box {
 
 .team-skin-style18 {
   /* team-social defaults */
+  position: relative;
+  margin-bottom: 40px;
 }
 .team-skin-style18 .team-social {
   padding: 0;
   list-style: none;
-}
-.team-skin-style18 {
-  position: relative;
-  margin-bottom: 40px;
 }
 .team-skin-style18 .inner-box {
   position: relative;
@@ -2401,14 +2381,12 @@ body.tm-dark-layout .team-skin-style15 .inner-box .content-box {
 
 .team-skin-style19 {
   /* team-social defaults */
+  position: relative;
+  margin-bottom: 40px;
 }
 .team-skin-style19 .team-social {
   padding: 0;
   list-style: none;
-}
-.team-skin-style19 {
-  position: relative;
-  margin-bottom: 40px;
 }
 .team-skin-style19 .inner-box {
   box-shadow: 0px 0px 50px 0px rgba(135, 140, 143, 0.08);
@@ -2542,18 +2520,16 @@ body.tm-dark-layout .team-skin-style15 .inner-box .content-box {
 
 .team-skin-style20 {
   /* team-social defaults */
-}
-.team-skin-style20 .team-social {
-  padding: 0;
-  list-style: none;
-}
-.team-skin-style20 {
   position: relative;
   border-radius: 40px;
   background-color: #000000;
   overflow: hidden;
   transition: all 0.2s ease-in-out;
   z-index: 1;
+}
+.team-skin-style20 .team-social {
+  padding: 0;
+  list-style: none;
 }
 .team-skin-style20::after {
   position: absolute;
@@ -2850,10 +2826,10 @@ body.tm-dark-layout .team-skin-style15 .inner-box .content-box {
   opacity: 1;
   visibility: visible;
 }
-.team-skin-style21 .team-info:hover .content .team-title a {
+.team-skin-style21 .team-info:hover .content .team-title {
   color: #fff;
 }
-.team-skin-style21 .team-info:hover .content .team-title {
+.team-skin-style21 .team-info:hover .content .team-title a {
   color: #fff;
 }
 .team-skin-style21 .team-info:hover .content .team-title:before {
@@ -2878,13 +2854,11 @@ body.tm-dark-layout .team-skin-style15 .inner-box .content-box {
   padding: 25px;
   background-color: #fff;
   transition: all 300ms ease;
+  text-align: center;
+  margin: 0 auto;
 }
 body.tm-dark-layout .team-skin-style21 .team-info .content {
   background-color: #16202b;
-}
-.team-skin-style21 .team-info .content {
-  text-align: center;
-  margin: 0 auto;
 }
 .team-skin-style21 .team-info .content .team-title {
   margin: 0;
@@ -2904,13 +2878,11 @@ body.tm-dark-layout .team-skin-style21 .team-info .content {
   opacity: 0;
   color: #fff;
   list-style: none;
+  transition: all 300ms ease;
 }
 .team-skin-style21 .team-info .content .team-social li {
   margin-bottom: 0;
   list-style: none;
-}
-.team-skin-style21 .team-info .content .team-social {
-  transition: all 300ms ease;
 }
 .team-skin-style21 .team-info .content .team-social a:hover {
   transform: translateY(-3px);
@@ -3335,14 +3307,12 @@ body.tm-dark-layout .team-skin-style21 .team-info .content {
 
 .team-skin-style24 {
   /* team-social defaults */
+  position: relative;
+  margin-bottom: 40px !important;
 }
 .team-skin-style24 .team-social {
   padding: 0;
   list-style: none;
-}
-.team-skin-style24 {
-  position: relative;
-  margin-bottom: 40px !important;
 }
 .team-skin-style24 .inner-box {
   position: relative;
@@ -3376,13 +3346,11 @@ body.tm-dark-layout .team-skin-style21 .team-info .content {
   height: 50%;
   content: "";
   background-color: #ecf0f4;
+  border-radius: 300px 300px 0 0;
+  transition: all 700ms ease;
 }
 body.tm-dark-layout .team-skin-style24 .image-box:before {
   background-color: #1d1d1d;
-}
-.team-skin-style24 .image-box:before {
-  border-radius: 300px 300px 0 0;
-  transition: all 700ms ease;
 }
 .team-skin-style24 .image-box:after {
   position: absolute;
@@ -4379,13 +4347,11 @@ body.tm-dark-layout .team-skin-style24 .image-box:before {
 
 .team-margin .owl-stage-outer .owl-item:nth-child(even) .team-skin-style30 {
   /* team-social defaults */
+  margin-top: 40px;
 }
 .team-margin .owl-stage-outer .owl-item:nth-child(even) .team-skin-style30 .team-social {
   padding: 0;
   list-style: none;
-}
-.team-margin .owl-stage-outer .owl-item:nth-child(even) .team-skin-style30 {
-  margin-top: 40px;
 }
 @media (max-width: 575.98px) {
   .team-margin .owl-stage-outer .owl-item:nth-child(even) .team-skin-style30 {
@@ -4395,16 +4361,14 @@ body.tm-dark-layout .team-skin-style24 .image-box:before {
 
 .team-skin-style31 {
   /* team-social defaults */
-}
-.team-skin-style31 .team-social {
-  padding: 0;
-  list-style: none;
-}
-.team-skin-style31 {
   border-radius: 8px;
   overflow: hidden;
   position: relative;
   z-index: 1;
+}
+.team-skin-style31 .team-social {
+  padding: 0;
+  list-style: none;
 }
 .team-skin-style31 .social {
   color: var(--theme-color2);

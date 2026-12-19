@@ -72,6 +72,7 @@
   border-radius: 20px;
   position: relative;
   overflow: hidden;
+  margin-bottom: 10px;
 }
 .blog-item-current-style1 .thumb .date {
   display: inline-block;
