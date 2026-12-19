@@ -4,7 +4,7 @@ Tags: elementor, addons, widgets, gallery, team
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,10 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 
 == Changelog ==
 
+= 1.2.9 =
+* Added business consulting and psychology counseling icons to the Kodely Icons pack.
+* Added title and Read More color options for Features Block skin 14.
+
 = 1.2.8 =
 * Updated Blog skin Style1 and Team Block skin 1 stylesheets.
 
@@ -145,6 +149,9 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.9 =
+Adds consulting and counseling icons, plus Features Block skin 14 text color options.
 
 = 1.2.8 =
 Updated Blog skin Style1 and Team Block skin 1 stylesheets.
