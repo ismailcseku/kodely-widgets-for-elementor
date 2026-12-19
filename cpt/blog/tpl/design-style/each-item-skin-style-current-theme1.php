@@ -8,7 +8,7 @@ return static function ( array $kodely_widgets_for_elementor_template_args ) {
 	}
 ?>
 <div class="blog-item-current-style1">
-  <div class="image">
+  <div class="thumb">
     <?php kodely_widgets_get_post_thumbnail_img( $post_format, $featured_image_size ); ?>
     <?php kodely_widgets_get_post_thumbnail_img( $post_format, $featured_image_size ); ?>
   </div>

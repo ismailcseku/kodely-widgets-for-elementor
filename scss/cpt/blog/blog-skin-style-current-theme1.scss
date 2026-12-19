@@ -1,32 +1,48 @@
 @import "../../bootstrap-loader";
 @import "blog-common";
 .blog-item-current-style1 {
-  .image {
+  .thumb {
     border-radius: 20px;
-    width: 100%;
     position: relative;
     overflow: hidden;
-    img {
-      @include imgw;
-      @include transition(all 400ms ease);
+
+    .date {
+      display: inline-block;
+      width: 60px;
+      height: 60px;
+      line-height: 60px;
+      text-align: center;
+      background-color: var(--theme-color1);
+      color: var(--theme-color3);
+      font-size: 30px;
+      border-radius: 10px;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 2;
     }
+
     img {
-      border-radius: 20px;
-      background-size: cover;
-      transition: 0.5s;
       width: 100%;
-      &:nth-child(1) {
-        transform: translatex(50%) scalex(2);
-        opacity: 0;
-        filter: blur(10px);
-      }
-      &:nth-child(2) {
+      height: 100%;
+      border-radius: 20px;
+      display: block;
+      object-fit: cover;
+      -webkit-transition: all 500ms ease;
+      transition: all 500ms ease;
+
+      &:first-child {
         position: absolute;
-        top: 0;
         left: 0;
-        bottom: 0;
+        top: 0;
         right: 0;
-        object-fit: cover;
+        bottom: 0;
+        z-index: 1;
+        -webkit-transform: translateX(50%) scaleX(2);
+        transform: translate(50%) scaleX(2);
+        opacity: 0;
+        -webkit-filter: blur(10px);
+        filter: blur(10px);
       }
     }
   }
@@ -135,17 +151,22 @@
     }
   }
   &:hover {
-    .image {
+    .thumb {
       img {
-        &:nth-child(1) {
-          filter: blur(0);
+        &:first-child {
+          -webkit-transform: translateX(0) scaleX(1);
+          transform: translate(0) scaleX(1);
           opacity: 1;
-          transform: translatex(0) scalex(1);
+          -webkit-filter: blur(0);
+          filter: blur(0);
         }
+
         &:nth-child(2) {
-          filter: blur(10px);
+          -webkit-transform: translateX(-50%) scaleX(2);
+          transform: translateX(-50%) scaleX(2);
           opacity: 0;
-          transform: translatex(-50%) scalex(2);
+          -webkit-filter: blur(10px);
+          filter: blur(10px);
         }
       }
     }

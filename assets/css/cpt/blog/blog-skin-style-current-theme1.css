@@ -33,36 +33,47 @@
   margin-bottom: 0;
 }
 
-.blog-item-current-style1 .image {
+.blog-item-current-style1 .thumb {
   border-radius: 20px;
-  width: 100%;
   position: relative;
   overflow: hidden;
 }
-.blog-item-current-style1 .image img {
+.blog-item-current-style1 .thumb .date {
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  text-align: center;
+  background-color: var(--theme-color1);
+  color: var(--theme-color3);
+  font-size: 30px;
+  border-radius: 10px;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+}
+.blog-item-current-style1 .thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: all 400ms ease;
-}
-.blog-item-current-style1 .image img {
   border-radius: 20px;
-  background-size: cover;
-  transition: 0.5s;
-  width: 100%;
-}
-.blog-item-current-style1 .image img:nth-child(1) {
-  transform: translatex(50%) scalex(2);
-  opacity: 0;
-  filter: blur(10px);
-}
-.blog-item-current-style1 .image img:nth-child(2) {
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
+  display: block;
   object-fit: cover;
+  -webkit-transition: all 500ms ease;
+  transition: all 500ms ease;
+}
+.blog-item-current-style1 .thumb img:first-child {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  -webkit-transform: translateX(50%) scaleX(2);
+  transform: translate(50%) scaleX(2);
+  opacity: 0;
+  -webkit-filter: blur(10px);
+  filter: blur(10px);
 }
 .blog-item-current-style1 .content .entry-meta {
   display: flex;
@@ -178,13 +189,17 @@
   top: 1px;
   transition: all 300ms ease;
 }
-.blog-item-current-style1:hover .image img:nth-child(1) {
-  filter: blur(0);
+.blog-item-current-style1:hover .thumb img:first-child {
+  -webkit-transform: translateX(0) scaleX(1);
+  transform: translate(0) scaleX(1);
   opacity: 1;
-  transform: translatex(0) scalex(1);
+  -webkit-filter: blur(0);
+  filter: blur(0);
 }
-.blog-item-current-style1:hover .image img:nth-child(2) {
-  filter: blur(10px);
+.blog-item-current-style1:hover .thumb img:nth-child(2) {
+  -webkit-transform: translateX(-50%) scaleX(2);
+  transform: translateX(-50%) scaleX(2);
   opacity: 0;
-  transform: translatex(-50%) scalex(2);
+  -webkit-filter: blur(10px);
+  filter: blur(10px);
 }

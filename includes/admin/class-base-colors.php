@@ -310,7 +310,10 @@ if ( ! class_exists( 'Kodely_Widgets_Base_Colors' ) ) {
 		 */
 		public static function css_variables() {
 			$settings = self::get_settings();
-			$lines    = array( ':root{' );
+			// Elementor defines --e-global-color-* on .elementor-kit-N, which is the <body>
+			// element. A :root-only declaration can never see them, so body gets the same
+			// block and resolves the live Site Settings colors (:root keeps the hex fallback).
+			$lines    = array( ':root,body{' );
 
 			foreach ( $settings as $key => $entry ) {
 				$n          = substr( $key, -1 ); // 1..4
