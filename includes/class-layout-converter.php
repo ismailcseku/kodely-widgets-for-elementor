@@ -33,6 +33,7 @@ if ( ! class_exists( 'Kodely_Widgets_Layout_Converter' ) ) {
 				'kodely-text-editor-advanced'   => 'tm-ele-text-editor-advanced',
 				'kodely-counter-block'          => 'tm-ele-counter-block',
 				'kodely-working-block'          => 'tm-ele-working-block',
+				'kodely-award-block'            => 'tm-ele-award-block',
 				'kodely-funfact-counter'        => 'tm-ele-funfact-counter',
 				'kodely-pricing-block'          => 'tm-ele-pricing-block',
 				'kodely-pricing-plan'           => 'tm-ele-pricing-plan',

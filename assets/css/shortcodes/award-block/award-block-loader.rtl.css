@@ -1,0 +1,99 @@
+.award-block-current-item-style1 .inner-block {
+  margin-left: 40px;
+  position: relative;
+  z-index: 9;
+  display: flex;
+  gap: 30px;
+  align-items: end;
+  border-radius: 40px;
+  padding: 60px;
+  padding-top: 0;
+  margin-bottom: 40px;
+}
+.award-block-current-item-style1 .inner-block::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  content: "";
+  top: 20px;
+  z-index: -1;
+  height: initial;
+  background: #151515;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 40px;
+}
+@media (max-width: 1399.98px) {
+  .award-block-current-item-style1 .inner-block {
+    margin-left: 0;
+    padding: 30px;
+    padding-top: 0;
+    margin-bottom: 30px;
+  }
+}
+@media (max-width: 575.98px) {
+  .award-block-current-item-style1 .inner-block {
+    display: grid;
+    text-align: center;
+  }
+}
+.award-block-current-item-style1 .inner-block .icon-box {
+  text-align: center;
+}
+.award-block-current-item-style1 .inner-block .icon-box img {
+  transition: all 900ms ease;
+}
+.award-block-current-item-style1 .inner-block .icon-box .year {
+  height: 40px;
+  background-color: var(--theme-color1);
+  border-radius: 72px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  color: var(--theme-color1-text-color);
+  padding: 2px 20px 0px;
+  margin-bottom: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 1399.98px) {
+  .award-block-current-item-style1 .inner-block .icon-box .year {
+    margin-bottom: 30px;
+  }
+}
+.award-block-current-item-style1 .inner-block .icon-box .icon {
+  width: 163px;
+  height: 163px;
+  line-height: 163px;
+  text-align: center;
+  background: #0D0D0D;
+  border-radius: 50%;
+}
+@media (max-width: 575.98px) {
+  .award-block-current-item-style1 .inner-block .icon-box .icon {
+    display: grid;
+    margin: 0 auto;
+  }
+}
+.award-block-current-item-style1 .inner-block .content-box .award-title {
+  margin: 0;
+}
+@media (max-width: 1199.98px) {
+  .award-block-current-item-style1 .inner-block .content-box .award-title {
+    font-size: 20px;
+  }
+}
+.award-block-current-item-style1 .inner-block .content-box .feature-details {
+  margin-top: 15px;
+}
+.award-block-current-item-style1 .inner-block:hover .icon-box img {
+  -webkit-transform: rotateY(-360deg);
+  -moz-transform: rotateY(-360deg);
+  -ms-transform: rotateY(-360deg);
+  transform: rotateY(-360deg);
+}

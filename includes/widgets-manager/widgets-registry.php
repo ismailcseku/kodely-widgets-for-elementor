@@ -53,6 +53,11 @@ return ( static function () {
 				'class'  => $ns . 'WorkingBlock\\TM_Elementor_WorkingBlock',
 				'folder' => 'widgets/working-block',
 			),
+			'award-block' => array(
+				'label'  => esc_html__( 'Award Block', 'kodely-widgets-for-elementor' ),
+				'class'  => $ns . 'AwardBlock\\TM_Elementor_AwardBlock',
+				'folder' => 'widgets/award-block',
+			),
 			'pricing-block' => array(
 				'label'  => esc_html__( 'Pricing Block', 'kodely-widgets-for-elementor' ),
 				'class'  => $ns . 'PricingBlock\\TM_Elementor_PricingBlock',

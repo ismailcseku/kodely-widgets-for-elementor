@@ -1,0 +1,102 @@
+@import "../../bootstrap-loader";
+.award-block-current-item-style1 {
+  .inner-block {
+    margin-right: 40px;
+    position: relative;
+    z-index: 9;
+    display: flex;
+    gap: 30px;
+    align-items: end;
+    border-radius: 40px;
+    padding: 60px;
+    padding-top: 0;
+    margin-bottom: 40px;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      content: "";
+      top: 20px;
+      z-index: -1;
+      height: initial;
+      background: #151515;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 40px;
+    }
+
+    @include media-breakpoint-down(xxl) {
+      margin-right: 0;
+      padding: 30px;
+      padding-top: 0;
+      margin-bottom: 30px;
+    }
+
+    @include media-breakpoint-down(sm) {
+      display: grid;
+      text-align: center;
+    }
+    .icon-box {
+      text-align: center;
+
+      img {
+        @include transition(all 900ms ease);
+      }
+      .year {
+        height: 40px;
+        background-color: var(--theme-color1);
+        border-radius: 72px;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1;
+        text-align: center;
+        color: var(--theme-color1-text-color);
+        padding: 2px 20px 0px;
+        margin-bottom: 45px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        @include media-breakpoint-down(xxl) {
+          margin-bottom: 30px;
+        }
+      }
+
+      .icon {
+        width: 163px;
+        height: 163px;
+        line-height: 163px;
+        text-align: center;
+        background: #0D0D0D;
+        border-radius: 50%;
+        @include media-breakpoint-down(sm) {
+          display: grid;
+          margin: 0 auto;
+        }
+      }
+    }
+
+    .content-box {
+      .award-title {
+        margin: 0;
+        @include media-breakpoint-down(xl) {
+          font-size: 20px;
+        }
+      }
+      .feature-details {
+        margin-top: 15px;
+      }
+    }
+
+    &:hover {
+      .icon-box {
+        img {
+          @include transform(rotateY(360deg));
+        }
+      }
+    }
+  }
+}

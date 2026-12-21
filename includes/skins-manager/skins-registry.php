@@ -860,4 +860,17 @@ return array(
 		),
 	),
 
+	'award-block' => array(
+		'label' => esc_html__( 'Award Block', 'kodely-widgets-for-elementor' ),
+		'skins' => array(
+			'skin-style1' => array(
+				'label'   => esc_html__( 'Skin Style1', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\AwardBlock\\Skins\\Skin_Style1',
+				'file'    => 'widgets/award-block/skins/skin-style1.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/award-block/skin-style1.svg',
+			),
+		),
+	),
+
 );
