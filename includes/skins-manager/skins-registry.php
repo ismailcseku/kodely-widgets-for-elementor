@@ -692,6 +692,13 @@ return array(
 				'default' => false,
 				'preview' => 'assets/images/skins/team-block/skin-style31.svg',
 			),
+			'skin-style32' => array(
+				'label'   => esc_html__( 'Skin Style32', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\TeamBlock\\Skins\\Skin_Style32',
+				'file'    => 'widgets/team-block/skins/skin-style32.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/team-block/skin-style32.svg',
+			),
 		),
 	),
 
@@ -842,6 +849,13 @@ return array(
 				'file'    => 'widgets/working-block/skins/skin-style4.php',
 				'default' => true,
 				'preview' => 'assets/images/skins/working-block/skin-style4.svg',
+			),
+			'skin-style5' => array(
+				'label'   => esc_html__( 'Skin Style5', 'kodely-widgets-for-elementor' ),
+				'class'   => 'KodelyAddons\\Widgets\\WorkingBlock\\Skins\\Skin_Style5',
+				'file'    => 'widgets/working-block/skins/skin-style5.php',
+				'default' => true,
+				'preview' => 'assets/images/skins/working-block/skin-style5.svg',
 			),
 		),
 	),
