@@ -4,7 +4,7 @@ Tags: elementor, addons, widgets, gallery, team
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.9
+Stable tag: 1.2.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,7 @@ Widgets included:
 * Text Editor Advanced
 * Counter Block
 * Working Process Block
+* Award Block
 * Funfact Counter
 * Theme Button
 * List
@@ -88,6 +89,10 @@ No. It runs with Elementor on any theme.
 No. Install and activate Contact Form 7, create a form, then select that form in the Contact Form 7 widget.
 
 == Changelog ==
+
+= 1.2.10 =
+* Added the Award Block widget.
+* Added Team Block skin 32 and Working Process Block skin 5.
 
 = 1.2.9 =
 * Added business consulting and psychology counseling icons to the Kodely Icons pack.
@@ -149,6 +154,9 @@ No. Install and activate Contact Form 7, create a form, then select that form in
 * First release.
 
 == Upgrade Notice ==
+
+= 1.2.10 =
+Adds the Award Block widget, Team Block skin 32, and Working Process Block skin 5.
 
 = 1.2.9 =
 Adds consulting and counseling icons, plus Features Block skin 14 text color options.
