@@ -6,7 +6,7 @@
       return;
     }
 
-    var $items = $scope.find(".team-current-theme1");
+    var $items = $scope.find(".team-skin-style32");
     if (!$items.length) {
       return;
     }

@@ -25,6 +25,60 @@ class Skin_Style5 extends Elementor_Skin_Base {
 
 	public function register_layout_controls( Widget_Base $widget ) {
 		$this->parent = $widget;
+
+		$this->start_controls_section(
+			'style5_counter_styling',
+			[
+				'label' => esc_html__( 'Counter', 'kodely-widgets-for-elementor' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+		$this->add_control(
+			'style5_counter_bg_color',
+			[
+				'label' => esc_html__( 'Background Color', 'kodely-widgets-for-elementor' ),
+				'type'  => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .working-block-style5 .counter' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+		$this->add_control(
+			'style5_counter_text_color',
+			[
+				'label' => esc_html__( 'Text Color', 'kodely-widgets-for-elementor' ),
+				'type'  => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .working-block-style5 .counter' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .working-block-style5 .counter span' => 'color: {{VALUE}};',
+				],
+			]
+		);
+		$this->add_control(
+			'style5_counter_bg_color_hover',
+			[
+				'label' => esc_html__( 'Hover Background Color', 'kodely-widgets-for-elementor' ),
+				'type'  => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .working-block-style5 .inner-block:hover .counter:before' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .working-block-style5 .inner-block.active .counter:before' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+		$this->add_control(
+			'style5_counter_text_color_hover',
+			[
+				'label' => esc_html__( 'Hover Text Color', 'kodely-widgets-for-elementor' ),
+				'type'  => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .working-block-style5 .inner-block:hover .counter' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .working-block-style5 .inner-block:hover .counter span' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .working-block-style5 .inner-block.active .counter' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .working-block-style5 .inner-block.active .counter span' => 'color: {{VALUE}};',
+				],
+			]
+		);
+		$this->end_controls_section();
 	}
 
 	public function render() {

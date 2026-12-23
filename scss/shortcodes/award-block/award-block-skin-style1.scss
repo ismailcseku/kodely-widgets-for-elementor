@@ -72,9 +72,17 @@
         text-align: center;
         background: #0D0D0D;
         border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         @include media-breakpoint-down(sm) {
           display: grid;
           margin: 0 auto;
+        }
+        .award-featured-img {
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
       }
     }
